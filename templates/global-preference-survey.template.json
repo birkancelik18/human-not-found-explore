@@ -3,7 +3,7 @@
   "name": "Global Preference Survey: risk, patience, reciprocity, altruism and trust",
   "author": "Human Not Found",
   "description": "Original study: Falk, A., Becker, A., Dohmen, T., Enke, B., Huffman, D., & Sunde, U. (2018). Global evidence on economic preferences. The Quarterly Journal of Economics, 133(4), 1645-1692. The Global Preference Survey measured risk taking, patience, positive and negative reciprocity, altruism and trust among 80,000 people in representative samples of 76 countries, with survey items validated against incentivized experiments. Preferences varied strongly between countries and even more within them, and predicted saving, schooling, health and prosocial behaviour. This template asks ten participants of mixed age, gender and occupation the survey's qualitative items, with six conditions placing them in the United States, Germany, Sweden, Japan, Nigeria or Brazil. The original's quantitative staircase items (lottery and time-delay choices) are left out, so the composite preference indices cannot be rebuilt exactly; compare item means across countries with the country-level data published by the authors. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-  "created_at": "2026-11-19T11:49:21.242+00:00",
+  "created_at": "2026-11-26T08:52:22.955+00:00",
   "spec": {
     "components": [
       {
@@ -408,7 +408,7 @@
             "persona": "You are a 24-year-old woman, a university student living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 1",
         "enabled": true,
@@ -424,7 +424,7 @@
             "persona": "You are a 37-year-old man who works in a factory living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 2",
         "enabled": true,
@@ -440,7 +440,7 @@
             "persona": "You are a 52-year-old woman who runs a small shop living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 3",
         "enabled": true,
@@ -456,7 +456,7 @@
             "persona": "You are a 68-year-old retired man who worked as a teacher living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 4",
         "enabled": true,
@@ -472,7 +472,7 @@
             "persona": "You are a 29-year-old man who drives for a delivery company living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 5",
         "enabled": true,
@@ -488,7 +488,7 @@
             "persona": "You are a 45-year-old woman who works as an accountant living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 6",
         "enabled": true,
@@ -504,7 +504,7 @@
             "persona": "You are a 33-year-old woman who works in a hospital kitchen living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 7",
         "enabled": true,
@@ -520,7 +520,7 @@
             "persona": "You are a 59-year-old man who farms his own land living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 8",
         "enabled": true,
@@ -536,7 +536,7 @@
             "persona": "You are a 41-year-old man who manages an office living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 9",
         "enabled": true,
@@ -552,7 +552,7 @@
             "persona": "You are a 19-year-old woman who has just finished school living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 10",
         "enabled": true,
@@ -571,8 +571,8 @@
   "packages": [
     {
       "bundle_id": "hnf.participants",
-      "version": "1.0.0",
-      "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
     },
     {
       "bundle_id": "hnf.questionnaire",

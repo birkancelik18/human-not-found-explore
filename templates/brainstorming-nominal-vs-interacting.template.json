@@ -3,7 +3,7 @@
   "name": "Brainstorming: nominal versus interacting groups",
   "author": "Human Not Found",
   "description": "Original study: Diehl, M., & Stroebe, W. (1987). Productivity loss in brainstorming groups: Toward the solution of a riddle. Journal of Personality and Social Psychology, 53(3), 497-509. Participants generated ideas on a problem either in interacting groups of four or alone; the ideas of four people working alone were pooled as a 'nominal group' and their non-redundant ideas counted. The studies examined why interacting groups produce fewer ideas than nominal groups. Idea generation appears in 48 of the 500 studies in our survey. In this template both conditions have four participants who submit lists of ideas over three rounds (standing in for the session time): in the interacting condition everyone sees the others' ideas; in the nominal condition each works alone and only the analysis pools the ideas. Participants do not speak or wait for each other, so this design does not reproduce production blocking. The brainstorming problem is new, not the original. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-  "created_at": "2026-11-18T01:13:22.325+00:00",
+  "created_at": "2026-11-26T08:52:22.492+00:00",
   "spec": {
     "components": [
       {
@@ -80,7 +80,7 @@
             "persona": ""
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 1",
         "enabled": true,
@@ -96,7 +96,7 @@
             "persona": ""
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 2",
         "enabled": true,
@@ -112,7 +112,7 @@
             "persona": ""
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 3",
         "enabled": true,
@@ -128,7 +128,7 @@
             "persona": ""
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 4",
         "enabled": true,
@@ -152,8 +152,8 @@
     },
     {
       "bundle_id": "hnf.participants",
-      "version": "1.0.0",
-      "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
     }
   ]
 }

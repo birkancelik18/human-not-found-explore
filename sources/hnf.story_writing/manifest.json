@@ -1,0 +1,148 @@
+{
+  "bundle_id": "hnf.story_writing",
+  "version": "1.0.0",
+  "author": "Human Not Found",
+  "description": "Short-story writing with optional AI story ideas, after Doshi & Hauser (2024): the writing task, an AI tool participant, LLM-judge story ratings and a writing summary.",
+  "permissions": [
+    "read_shared_state",
+    "read_private_actions",
+    "write_state",
+    "emit_event",
+    "model_call"
+  ],
+  "options": {
+    "hnf.story_writing.ai_tool": {
+      "model": true
+    },
+    "hnf.story_writing.story_ratings": {
+      "model": true
+    }
+  },
+  "components": [
+    {
+      "id": "hnf.story_writing.writing",
+      "family": "mechanic",
+      "entrypoint": "story_writing",
+      "description": "Story writing with AI ideas",
+      "about": {
+        "summary": "Each writer lists 10 words for the Divergent Association Task, writes an exactly eight-sentence story on a randomly assigned topic, optionally asking an AI tool for story ideas, then rates their own story.",
+        "how_it_works": "Participants with the role 'writer' work alone and privately. The three topics (an adventure on the open seas, in the jungle, on a different planet) are shared out evenly in a random order drawn from the run's seed. First each writer enters 10 words that are as different from each other as possible. Then the writer sees the story instructions and, when AI ideas are allowed, may click 'Generate Story Idea' up to the allowed number of times: each click sends the participant with the role 'ai_tool' the prompt 'Write a three-sentence summary of a story about <topic>.', and its answer is shown to that writer only, in the story offer. A story is accepted when it has exactly eight sentences (counting runs of full stops, question marks and exclamation marks); otherwise the writer is told the count and asked again, up to the set number of attempts, after which the last attempt is kept and flagged. Finally the writer rates their own story on the paper's 1-9 items. Words, topics, ideas, stories and self-ratings are kept in the shared run state under 'story_writing', which participants never see and the measures read.",
+        "actions": [
+          {"type": "dat.words", "description": "Enter 10 words that are as different from each other as possible."},
+          {"type": "story.generate_idea", "description": "Ask the AI tool for a story idea (when allowed)."},
+          {"type": "ai.idea", "description": "The AI tool's three-sentence story idea, shown only to the writer who asked."},
+          {"type": "story.submit", "description": "Submit the eight-sentence story."},
+          {"type": "story.self_ratings", "description": "Rate one's own story on the 1-9 items."}
+        ],
+        "ends_when": "When every writer has rated their own story."
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "max_ideas": {
+            "type": "integer",
+            "title": "AI story ideas a writer may ask for (0: none)",
+            "minimum": 0,
+            "maximum": 5,
+            "default": 0
+          },
+          "max_attempts": {
+            "type": "integer",
+            "title": "Story attempts before a story without eight sentences is kept anyway",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5
+          }
+        },
+        "required": ["max_ideas", "max_attempts"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.story_writing.ai_tool",
+      "family": "agent",
+      "entrypoint": "ai_tool",
+      "description": "AI tool (one prompt per request)",
+      "about": {
+        "summary": "A participant that stands for a generative AI tool: it sends the offered prompt to the model and returns the reply, like one API call.",
+        "how_it_works": "For each offer, the model receives only the offered prompt (for story ideas, 'Write a three-sentence summary of a story about <topic>.'): no persona, no instructions, no memory of earlier requests. The host still adds its one sentence asking for the reply as JSON. With the free test model it returns the action's sample."
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "model_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "Model",
+            "default": "default",
+            "x-hnf-reference": "model"
+          }
+        },
+        "required": ["model_ref"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.story_writing.story_ratings",
+      "family": "evaluator",
+      "entrypoint": "story_ratings",
+      "description": "Story ratings by LLM judges",
+      "about": {
+        "summary": "Language-model judges rate the run's stories on Doshi & Hauser's evaluator items, without knowing the condition.",
+        "how_it_works": "Each judge is one independent model request that shows the stories grouped by topic, topics and stories in a random order per judge, with the paper's evaluator instructions and items. Part 'ratings' asks the six statements (1 not at all to 9 extremely, in a random order per judge), the three novelty items and the three usefulness items; part 'ai_likelihood' asks how far each story was based on inputs from an AI tool (0-100%); part 'ownership' first tells the judge, per story, whether the writer had AI assistance and which ideas it gave (the paper's disclosure texts), then asks the two ownership items and, for stories that used AI ideas, the author's share of the profit. The judges are language models, not the paper's human raters, and each part is a separate request, so a judge does not remember its earlier answers.",
+        "outputs": [
+          {"label": "Ratings", "unit": "novelty index (1-9)", "description": "Mean novelty index; details give the usefulness index, each statement's mean and per-story values."},
+          {"label": "AI likelihood", "unit": "%", "description": "Mean judged share based on AI inputs, and per story."},
+          {"label": "Ownership", "unit": "ownership index (1-9)", "description": "Mean of the two ownership items; details give the author's profit share for stories that used AI ideas."}
+        ]
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "model_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "Judge model",
+            "default": "default",
+            "x-hnf-reference": "model"
+          },
+          "part": {
+            "type": "string",
+            "enum": ["ratings", "ai_likelihood", "ownership"],
+            "title": "What the judges answer",
+            "default": "ratings"
+          },
+          "judges": {
+            "type": "integer",
+            "title": "Independent judges per run",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 3
+          }
+        },
+        "required": ["model_ref", "part", "judges"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.story_writing.writing_summary",
+      "family": "evaluator",
+      "entrypoint": "writing_summary",
+      "description": "Writing summary",
+      "about": {
+        "summary": "Idea uptake and writers' self-ratings, with every writer's topic, DAT words, AI ideas and story.",
+        "how_it_works": "Reads the shared run state written by the story-writing task. The value is the share of writers who asked for at least one AI idea (0 when none were allowed). Details give the mean number of ideas, the share who took all of them, the share of stories with exactly eight sentences, the writers' self-rated novelty and usefulness indices and statements, and per writer the topic, the 10 DAT words, the ideas and the story, so DAT scores and embedding similarities can be computed offline.",
+        "outputs": [
+          {"label": "Idea uptake", "unit": "share of writers", "description": "Share of writers who asked for at least one AI idea."}
+        ]
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}

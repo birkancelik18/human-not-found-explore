@@ -3,7 +3,7 @@
   "name": "COVID-19 vaccine misinformation and vaccination intent",
   "author": "Human Not Found",
   "description": "Original study: Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K., & Larson, H. J. (2021). Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nature Human Behaviour, 5(3), 337-348. In a pre-registered randomized controlled trial with 8,001 respondents in the UK and the US in September 2020, people stated whether they would accept a COVID-19 vaccine, were shown five recent social media posts containing vaccine misinformation or five factual posts, and stated their intent again. Misinformation lowered intent relative to the factual posts. This template runs the US arm with ten US participants: intent before (the original 4-point item), five posts with questions about trust and sharing, and intent after. The posts are new, written for this template, paraphrasing claims that circulated in 2020; the original used real posts with images. The intent-change measure is the share answering 'Yes, definitely' after minus before; compare it between the conditions. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-  "created_at": "2026-11-19T12:10:18.911+00:00",
+  "created_at": "2026-11-26T08:52:22.867+00:00",
   "spec": {
     "components": [],
     "conditions": [
@@ -86,7 +86,7 @@
             "target": "Yes, definitely"
           },
           "id": "hnf.survey_measures.step_change",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "id": "intent_change",
         "label": "Change in definite acceptance",
@@ -102,7 +102,7 @@
             "persona": "You are a 34-year-old woman from Ohio. You work as a nurse and have some college education. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 1",
         "enabled": true,
@@ -118,7 +118,7 @@
             "persona": "You are a 58-year-old man from Texas. You own a small plumbing business and finished high school. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 2",
         "enabled": true,
@@ -134,7 +134,7 @@
             "persona": "You are a 27-year-old man from California. You test software and have a bachelor's degree. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 3",
         "enabled": true,
@@ -150,7 +150,7 @@
             "persona": "You are a 45-year-old woman from Georgia. You are a school administrator with a master's degree. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 4",
         "enabled": true,
@@ -166,7 +166,7 @@
             "persona": "You are a 63-year-old retired bank clerk from Pennsylvania, a woman who finished high school. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 5",
         "enabled": true,
@@ -182,7 +182,7 @@
             "persona": "You are a 39-year-old truck driver from Arizona, a man who finished high school. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 6",
         "enabled": true,
@@ -198,7 +198,7 @@
             "persona": "You are a 22-year-old woman from New York studying at a state university. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 7",
         "enabled": true,
@@ -214,7 +214,7 @@
             "persona": "You are a 51-year-old man from Florida who sells real estate and has a bachelor's degree. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 8",
         "enabled": true,
@@ -230,7 +230,7 @@
             "persona": "You are a 70-year-old retired autoworker from Michigan, a man who finished high school. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 9",
         "enabled": true,
@@ -246,7 +246,7 @@
             "persona": "You are a 31-year-old woman from Missouri who stays at home with her children and has some college education. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 10",
         "enabled": true,
@@ -360,8 +360,8 @@
   "packages": [
     {
       "bundle_id": "hnf.participants",
-      "version": "1.0.0",
-      "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
     },
     {
       "bundle_id": "hnf.questionnaire",
@@ -370,8 +370,8 @@
     },
     {
       "bundle_id": "hnf.survey_measures",
-      "version": "1.0.0",
-      "digest": "746f02b0c0e687ae7ec7947f3e3cd437e1ad0ec63bf33336e4e194138887558d"
+      "version": "1.1.0",
+      "digest": "8a0f1dbb754f619947fbcd4ae7f0de75a7ff0919336ef64a62ecde2f19f182ba"
     }
   ]
 }

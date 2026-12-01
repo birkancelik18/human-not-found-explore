@@ -3,7 +3,7 @@
   "name": "Prior exposure and belief in fake news",
   "author": "Human Not Found",
   "description": "Original study: Pennycook, G., Cannon, T. D., & Rand, D. G. (2018). Prior exposure increases perceived accuracy of fake news. Journal of Experimental Psychology: General, 147(12), 1865-1880. Mechanical Turk participants first saw a set of real and fake headlines and said whether they would share them; after a distractor task they rated the accuracy of those headlines and new ones. A single prior exposure raised the perceived accuracy of fake news, even when the fake headlines had carried a 'Disputed by 3rd Party Fact-Checkers' warning, and even for headlines against the participant's politics. In this template ten US participants see four headlines (two true, two false) and say whether they would share each, then rate the accuracy of all twelve headlines (the four seen and eight new). The warning condition labels the false headlines as disputed during exposure. There is no distractor task, and the headlines are new, written for this template. The illusory-truth measure is the mean accuracy of the seen false headlines minus the new false ones; above zero means prior exposure raised belief. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-  "created_at": "2026-11-19T12:10:18.867+00:00",
+  "created_at": "2026-11-26T08:52:22.755+00:00",
   "spec": {
     "components": [],
     "conditions": [
@@ -73,7 +73,7 @@
             "step": "rate"
           },
           "id": "hnf.survey_measures.item_contrast",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "id": "illusory_truth",
         "label": "Seen minus new false headlines",
@@ -89,7 +89,7 @@
             "persona": "You are a 34-year-old woman from Ohio. You work as a nurse and have some college education. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 1",
         "enabled": true,
@@ -105,7 +105,7 @@
             "persona": "You are a 58-year-old man from Texas. You own a small plumbing business and finished high school. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 2",
         "enabled": true,
@@ -121,7 +121,7 @@
             "persona": "You are a 27-year-old man from California. You test software and have a bachelor's degree. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 3",
         "enabled": true,
@@ -137,7 +137,7 @@
             "persona": "You are a 45-year-old woman from Georgia. You are a school administrator with a master's degree. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 4",
         "enabled": true,
@@ -153,7 +153,7 @@
             "persona": "You are a 63-year-old retired bank clerk from Pennsylvania, a woman who finished high school. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 5",
         "enabled": true,
@@ -169,7 +169,7 @@
             "persona": "You are a 39-year-old truck driver from Arizona, a man who finished high school. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 6",
         "enabled": true,
@@ -185,7 +185,7 @@
             "persona": "You are a 22-year-old woman from New York studying at a state university. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 7",
         "enabled": true,
@@ -201,7 +201,7 @@
             "persona": "You are a 51-year-old man from Florida who sells real estate and has a bachelor's degree. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 8",
         "enabled": true,
@@ -217,7 +217,7 @@
             "persona": "You are a 70-year-old retired autoworker from Michigan, a man who finished high school. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 9",
         "enabled": true,
@@ -233,7 +233,7 @@
             "persona": "You are a 31-year-old woman from Missouri who stays at home with her children and has some college education. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 10",
         "enabled": true,
@@ -428,8 +428,8 @@
   "packages": [
     {
       "bundle_id": "hnf.participants",
-      "version": "1.0.0",
-      "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
     },
     {
       "bundle_id": "hnf.questionnaire",
@@ -438,8 +438,8 @@
     },
     {
       "bundle_id": "hnf.survey_measures",
-      "version": "1.0.0",
-      "digest": "746f02b0c0e687ae7ec7947f3e3cd437e1ad0ec63bf33336e4e194138887558d"
+      "version": "1.1.0",
+      "digest": "8a0f1dbb754f619947fbcd4ae7f0de75a7ff0919336ef64a62ecde2f19f182ba"
     }
   ]
 }

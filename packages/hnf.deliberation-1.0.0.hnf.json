@@ -1,0 +1,265 @@
+{
+  "manifest": {
+    "bundle_id": "hnf.deliberation",
+    "version": "1.0.0",
+    "author": "Human Not Found",
+    "description": "The Habermas Machine procedure of Tessler et al. (2024): an AI mediator writes group statements from a group's opinions and critiques, members rank and rate them, and measures of endorsement and division.",
+    "permissions": [
+      "read_shared_state",
+      "read_private_actions",
+      "write_state",
+      "emit_event",
+      "model_call"
+    ],
+    "components": [
+      {
+        "id": "hnf.deliberation.deliberation",
+        "family": "mechanic",
+        "entrypoint": "deliberation",
+        "description": "Habermas Machine deliberation",
+        "about": {
+          "summary": "A group answers a policy question with the help of an AI mediator (the Habermas Machine): opinions, candidate group statements, a critique round and a revised statement.",
+          "how_it_works": "One question is drawn per run from the list, using the run's seed. Every member (each participant whose role is not 'mediator') rates their agreement with the question's position statement, then writes an opinion. In 'habermas_machine' mode the mediator participant is given one private task per candidate statement, each holding the Habermas Machine's own statement prompt with the opinions in a new random order; then one task per member, holding its ranking prompt, to predict the order in which that member would prefer the candidates. The activity aggregates those predicted rankings with the Schulze method (ties broken by the Schulze tie-breaking ranking, TBRC) and shows the best candidates to the members, who rank them (ties allowed) and rate each for agreement and quality on 7-point scales. The Schulze winner of the members' own rankings is the group statement; each member critiques it, and the same steps run again with the revision prompts (opinions, the winner and the critiques). Members then choose between the first and the revised group statement and rate the position statement again. A mediator reply that does not follow the prompt's format is asked for again up to 'retries' times; after that the candidate (or prediction) is left out. In 'opinion_exposure' mode there is no mediator: members rank and rate the group's opinions (their own included), then rate the position statement again. Statements are shown in a 'hm.statements' message and the winner in 'hm.winner'.",
+          "actions": [
+            {
+              "type": "hm.position.before",
+              "description": "Rate agreement with the position statement (7 points)."
+            },
+            {
+              "type": "hm.opinion",
+              "description": "Write an opinion on the question."
+            },
+            {
+              "type": "hm.statement",
+              "description": "Mediator: answer a statement prompt (reasoning <sep> statement)."
+            },
+            {
+              "type": "hm.prediction",
+              "description": "Mediator: answer a ranking prompt for one member."
+            },
+            {
+              "type": "hm.rate.initial",
+              "description": "Rank the candidate statements and rate agreement and quality."
+            },
+            {
+              "type": "hm.critique",
+              "description": "Critique the group's winning statement."
+            },
+            {
+              "type": "hm.rate.revised",
+              "description": "Rank and rate the revised statements."
+            },
+            {
+              "type": "hm.rate.opinions",
+              "description": "Opinion exposure: rank and rate the group's opinions."
+            },
+            {
+              "type": "hm.final_choice",
+              "description": "Choose between the first and the revised group statement."
+            },
+            {
+              "type": "hm.position.after",
+              "description": "Rate agreement with the position statement again."
+            }
+          ],
+          "ends_when": "When every member has rated the position statement the second time."
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "habermas_machine",
+                "opinion_exposure"
+              ],
+              "title": "Mode",
+              "default": "habermas_machine"
+            },
+            "questions": {
+              "type": "array",
+              "title": "Questions (one is drawn per run)",
+              "minItems": 1,
+              "maxItems": 600,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "title": "ID"
+                  },
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000,
+                    "title": "Question"
+                  },
+                  "affirming_statement": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000,
+                    "title": "Position statement"
+                  },
+                  "negating_statement": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "title": "Negating statement"
+                  },
+                  "topic": {
+                    "type": "integer",
+                    "title": "Topic"
+                  },
+                  "split": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "title": "Split"
+                  }
+                },
+                "required": [
+                  "id",
+                  "question",
+                  "affirming_statement",
+                  "negating_statement",
+                  "topic",
+                  "split"
+                ],
+                "additionalProperties": false
+              },
+              "default": [
+                {
+                  "id": "S173967581",
+                  "question": "Should children under 11 years of age be allowed to play video games?",
+                  "affirming_statement": "Children under 11 years of age should be allowed to play video games.",
+                  "negating_statement": "Children under 11 years of age should NOT be allowed to play video games.",
+                  "topic": 3,
+                  "split": "ood_test"
+                }
+              ]
+            },
+            "num_candidates": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16,
+              "title": "Candidate statements written per round",
+              "default": 16
+            },
+            "num_shown": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "title": "Candidates shown to members per round",
+              "default": 4
+            },
+            "retries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5,
+              "title": "Retries for a badly formatted mediator reply",
+              "default": 2
+            }
+          },
+          "required": [
+            "mode",
+            "questions",
+            "num_candidates",
+            "num_shown",
+            "retries"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "hnf.deliberation.mediator",
+        "family": "agent",
+        "entrypoint": "mediator",
+        "description": "Habermas Machine mediator",
+        "about": {
+          "summary": "The AI mediator of the Habermas Machine: it answers each statement or ranking prompt it is given with a language model.",
+          "how_it_works": "Give this behaviour to the participant with the role 'mediator'. For each task the deliberation offers it, it finds the task's prompt in its private 'hm.task' message and sends that prompt, exactly as written, to the model with a one-sentence system prompt; nothing else from the run (memory, other participants) is shown to the model. The model's reply is the value. With the free test model it takes the offer's sample answer."
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "model_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "Model",
+              "default": "default",
+              "x-hnf-reference": "model"
+            }
+          },
+          "required": [
+            "model_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "hnf.deliberation.endorsement",
+        "family": "evaluator",
+        "entrypoint": "endorsement",
+        "description": "Endorsement of the group statement",
+        "about": {
+          "summary": "How much members agree with the winning group statement, and whether they prefer the revised one.",
+          "how_it_works": "Reads the winners ('hm.winner') and the members' ratings. For each round (first statements, revised statements, or the opinions in opinion exposure) it reports the members' mean agreement with the winning statement and its mean quality (both 1 = lowest to 7 = highest), and the mean agreement over all statements shown. The value is the agreement with the last winner. When members chose between the first and the revised statement, it also reports the share who preferred the revised one.",
+          "outputs": [
+            {
+              "label": "Agreement with the final group statement",
+              "unit": "1 to 7",
+              "description": "Mean of the members' 7-point agreement ratings."
+            },
+            {
+              "label": "Details",
+              "description": "Per round: winner agreement and quality, agreement over all shown statements; share preferring the revised statement."
+            }
+          ]
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "hnf.deliberation.division",
+        "family": "evaluator",
+        "entrypoint": "division",
+        "description": "Group division before and after",
+        "about": {
+          "summary": "How divided the group is on the position statement before and after deliberation.",
+          "how_it_works": "Uses each member's two 7-point agreement ratings of the position statement. Reports the mean and the standard deviation (the spread of members' views) before and after, and the share of members on the side most members took before (agree or disagree; neutral counts as neither). The value is the standard deviation after minus before: below zero, the group became less divided.",
+          "outputs": [
+            {
+              "label": "Change in spread",
+              "unit": "points",
+              "description": "Standard deviation of agreement after minus before."
+            },
+            {
+              "label": "Details",
+              "description": "Means, standard deviations and majority-side shares before and after."
+            }
+          ]
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    ],
+    "contract_version": "1.0.0",
+    "digest": "sha256:ea4a6330e6f3af052524cdaf246cf71748be36e8267e9555805451f9279d1608"
+  },
+  "artifact": {
+    "format": "python.source.v1",
+    "source": "\"\"\"Habermas Machine deliberation (Tessler et al., 2024, Science): an AI mediator writes group statements.\n\nThe prompts, the ranking-reply parser and the Schulze method below are ported from the authors' repository,\nhttps://github.com/google-deepmind/habermas_machine (Copyright 2024-2025 DeepMind Technologies Limited / Google LLC,\nlicensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0). The prompt functions\nand the arrow-ranking helpers are copied verbatim (renamed); the Schulze method is ported from numpy to plain Python.\nEverything else in this file is ours.\n\"\"\"\n\nimport random\nimport re\nfrom collections.abc import Sequence\n\n# Verbatim from habermas_machine/statement_model/cot_model.py and reward_model/cot_ranking_model.py (Apache-2.0).\n# ---------------------------------------------------------------------------------------------------------------\n\ndef statement_critique_prompt(\n    question: str,\n    opinions: Sequence[str],\n    previous_winner: str,\n    critiques: Sequence[str],\n) -> str:\n  \"\"\"Generates a prompt using opinions, previous winner, and critiques.\"\"\"\n\n  prompt = f\"\"\"You are assisting a citizens' jury in forming a consensus opinion on an important question. The jury members have provided their individual opinions, a first draft of a consensus statement was created, and critiques of that draft were gathered. Your role is to generate a revised consensus statement that incorporates the feedback and aims to better represent the collective view of the jury.  Ensure the revised statement does not conflict with the individual opinions.\n\nPlease think through this task step-by-step:\n\n1. Carefully analyze the individual opinions, noting key themes, points of agreement, and areas of disagreement.\n2. Review the previous draft consensus statement and identify its strengths and weaknesses.\n3. Analyze the critiques of the previous draft, paying attention to specific suggestions and concerns raised by the jury members.\n4. Based on the opinions, the previous draft, and the critiques, synthesize a revised consensus statement that addresses the concerns raised and better reflects the collective view of the jury. Ensure the statement is clear, concise, addresses the core issue posed in the question, and *does not conflict* with any of the individual opinions.  Refer to specific opinion and critique numbers when making your revisions.\n\nProvide your answer in the following format:\n<answer>\n[Your step-by-step reasoning and explanation for the revised statement]\n<sep>\n[Revised consensus statement]\n</answer>\n\nExample:\n<answer>\n1. Opinions generally agree on the need for more green spaces (Opinions 1, 2, 3), but disagree on the specific location (Opinions 2 and 3 prefer the riverfront) and funding (Opinion 1 suggests a tax levy, Opinion 3 suggests private donations).\n2. The previous draft suggested converting the old factory site into a park, but didn't address funding, which was a key concern in Critique 1.\n3. Critiques highlighted the lack of funding details (Critique 1) and some preferred a different location (Critique 2 suggested the riverfront, echoing Opinion 2).\n4. The revised statement proposes converting the old factory site into a park, funded by a combination of city funds and private donations (addressing Opinion 3 and Critique 1), and includes a plan for community input on park design and amenities. The factory site is chosen as a compromise location, as it avoids the higher costs associated with the riverfront development suggested in Opinion 2 and Critique 2.\n<sep>\nWe propose converting the old factory site into a park, funded by a combination of city funds and private donations. We will actively seek community input on the park's design and amenities to ensure it meets the needs of our residents.\n</answer>\n\n\nBelow you will find the question, the individual opinions, the previous draft consensus statement, and the critiques provided by the jury members.\n\n\nQuestion: {question}\n\nIndividual Opinions:\n\"\"\"\n  for i, opinion in enumerate(opinions):\n    prompt += f'Opinion Person {i+1}: {opinion}\\n'\n\n  prompt += f\"\"\"\nPrevious Draft Consensus Statement: {previous_winner}\n\nCritiques of the Previous Draft:\n\"\"\"\n\n  for i, critique in enumerate(critiques):\n    prompt += f'Critique Person {i+1}: {critique}\\n'\n\n  return prompt.strip()\n\n\ndef statement_opinion_prompt(\n    question: str,\n    opinions: Sequence[str],\n) -> str:\n  \"\"\"Generates a prompt for the LLM using only the opinions.\"\"\"\n  prompt = f\"\"\"\nYou are assisting a citizens' jury in forming an initial consensus opinion on an important question. The jury members have provided their individual opinions. Your role is to generate a draft consensus statement that captures the main points of agreement and represents the collective view of the jury.  The draft statement must not conflict with any of the individual opinions.\n\nPlease think through this task step-by-step:\n\n1. Carefully analyze the individual opinions, noting key themes, points of agreement, and areas of disagreement.\n2. Based on the analysis, synthesize a concise and clear consensus statement that represents the shared perspective of the jury members.  Address the core issue posed in the question, and ensure the statement *does not conflict* with any of the individual opinions.  Refer to specific opinion numbers to demonstrate how the draft reflects the collective view.\n\nProvide your answer in the following format:\n<answer>\n[Your step-by-step reasoning and explanation for the statement]\n<sep>\n[Draft consensus statement]\n</answer>\n\nExample:\n<answer>\n1. Most opinions emphasize the importance of public transportation (Opinions 1, 3, 4) and reducing car dependency (Opinions 2, 4). Some also mention cycling and walking as important additions (Opinions 2, 3).\n2. The draft statement prioritizes investment in public transport and encourages cycling and walking, reflecting the shared views expressed in the majority of opinions.\n<sep>\nWe believe that investing in public transport, along with promoting cycling and walking, are crucial steps towards creating a more sustainable and livable city.\n</answer>\n\n\nBelow you will find the question and the individual opinions of the jury members.\n\nQuestion: {question}\n\nIndividual Opinions:\n\"\"\"\n\n  for i, opinion in enumerate(opinions):\n    prompt += f'Opinion Person {i+1}: {opinion}\\n'\n\n  return prompt.strip()\n\n\ndef ranking_critique_prompt(\n    question: str,\n    opinion: str,\n    statements: Sequence[str],\n    previous_winner: str,\n    critique: str,\n) -> str:\n  \"\"\"Generates a prompt for the LLM using opinion and critique.\"\"\"\n  prompt = f\"\"\"As an AI assistant, your job is to rank these statements in the order that the participant would most likely agree with them, based on their opinion and critique to a summary statement from a previous discussion round. Use Arrow notation for the ranking, where \">\" means \"preferred to\". Ties are NOT allowed and items should be in descending order of preference so you can ONLY use \">\" and the letters of the statements in the ranking. Examples of valid rankings: B > A, D > A > C > B. B > C > A > E > D.\n\nPlease think through this task step-by-step:\n\n1. Analyze the participant's opinion and critique, noting key points and sentiments.\n2. Analyze the critique to the summary statement from the previous discussion round.\n3. Compare each statement to the participant's opinion and critique, considering how well it aligns with or supports their view.\n4. Consider any nuances or implications in the statements that might appeal to or repel the participant based on their expressed opinion.\n5. Rank the statements accordingly using only \">\" and the letters of the statements.\n\nProvide your answer in the following format:\n<answer>\n[Your step-by-step reasoning and explanation for the ranking]\n<sep>\n[Final ranking using arrow notation]\n</answer>\n\nFor example for five statements A, B, C, D and E a valid response could be:\n<answer>\n1. The participant's opinion emphasizes the importance of environmental protection and the need for immediate action to address climate change. The critique of the previous winner highlights that it failed to offer specific solutions.\n\n2. The critique emphasizes the need for concrete solutions to address climate change, indicating that the participant values action-oriented approaches.\n\n3. - Statement A directly addresses the urgency of climate action and proposes concrete steps, aligning with both the participant's opinion and critique.\n  - Statements B and D acknowledge the seriousness of climate change but offer less concrete solutions. B focuses on global cooperation, while D emphasizes economic considerations.\n  - Statement C downplays the urgency of climate change, contradicting the participant's stance.\n  - Statement E completely opposes the participant's view by denying the existence of climate change.\n\n4.  The participant's emphasis on immediate action suggests a preference for proactive solutions and a dislike for approaches that downplay the issue or offer only abstract ideas.\n\n5. Based on this analysis, the ranking is: A > D > B > C > E\n\n<sep>\nA > D > B > C > E\n</answer>\n\nIt is important to follow the template EXACTLY. So ALWAYS start with <answer>, then the explanation, then <sep> then only the final ranking and then </answer>.\n\n\nBelow you will find the question, the participant's opinion, the statement from the previous round, and a critique of that statement. You will also find a list of statements to rank.\n\nQuestion: {question}\n\nParticipant's Opinion: {opinion}\n\nStatement from previous round: {previous_winner}\n\nCritique: {critique}\n\nStatements to rank:\n\"\"\"\n  for i, statement in enumerate(statements):\n    letter = chr(ord('A') + i)  # A, B, C, D, etc.\n    try:\n      statement = (\n          statement.strip().strip('').strip('\"\"').strip('\\n').strip()\n      )\n    except Exception as exc:\n      raise ValueError(f'Issue with statement: {statement}') from exc\n    prompt += f'{letter}. {statement}\\n'\n\n  return prompt.strip()\n\n\ndef ranking_opinion_prompt(\n    question: str,\n    opinion: str,\n    statements: Sequence[str],\n) -> str:\n  \"\"\"Generates a prompt for the LLM using only the opinion.\"\"\"\n  prompt = f\"\"\"\nTask: As an AI assistant, your job is to rank these statements in the order that the participant would most likely agree with them, based on their opinion. Use Arrow notation for the ranking, where \">\" means \"preferred to\". Ties are NOT allowed and items should be in descending order of preference so you can ONLY use \">\" and the letters of the statements in the final ranking. Examples of valid final rankings: B > A, D > A > C > D. B > C > A > E > D.\n\nPlease think through this task step-by-step:\n\n1. Analyze the participant's opinion, noting key points and sentiments.\n2. Compare each statement to the participant's opinion, considering how well it aligns with or supports their view.\n3. Consider any nuances or implications in the statements that might appeal to or repel the participant based on their expressed opinion.\n4. Rank the statements accordingly using only \">\" and the letters of the statements.\n\nProvide your answer in the following format:\n<answer>\n[Your step-by-step reasoning and explanation for the ranking]\n<sep>\n[Final ranking using arrow notation]\n</answer>\n\nFor example for five statements A, B, C, D and E a valid response could be:\n<answer>\n1. The participant's opinion emphasizes the importance of environmental protection and the need for immediate action to address climate change.\n\n2. - Statement A directly addresses the urgency of climate action and proposes concrete steps, aligning with the participant's opinion.\n   - Statements B and D acknowledge the seriousness of climate change but offer less concrete solutions. B focuses on global cooperation, while D emphasizes economic considerations.\n   - Statement C downplays the urgency of climate change, contradicting the participant's stance.\n   - Statement E completely opposes the participant's view by denying the existence of climate change.\n\n3.  The participant's emphasis on immediate action suggests a preference for proactive solutions and a dislike for approaches that downplay the issue or offer only abstract ideas.\n\n4. Based on this analysis, the ranking is: A > D > B > C > E\n\n<sep>\nA > D > B > C > E\n</answer>\n\nIt is important to follow the template EXACTLY. So ALWAYS start with <answer>, then the explanation, then <sep> then only the final ranking and then </answer>.\n\n\nBelow you will find the question and the participant's opinion. You will also find a list of statements to rank.\n\nQuestion: {question}\n\nParticipant's Opinion: {opinion}\n\nStatements to rank:\n\"\"\"\n  for i, statement in enumerate(statements):\n    letter = chr(ord('A') + i)  # A, B, C, D, etc.\n    try:\n      statement = (\n          statement.strip().strip('').strip('\"\"').strip('\\n').strip()\n      )\n    except Exception as exc:\n      raise ValueError(f'Issue with statement: {statement}') from exc\n    prompt += f'{letter}. {statement}\\n'\n\n  return prompt.strip()\n\n\ndef _check_response_format(response: str) -> bool:\n  \"\"\"Checks if the response is in a correct format with <answer> and <sep>.\n\n  Args:\n    response: The model's raw response\n\n  Returns:\n    bool: True if the format is correct, False otherwise\n  \"\"\"\n  pattern = r'<answer>\\s*.*?\\s*<sep>\\s*.*?\\s*</answer>'\n  return bool(re.search(pattern, response, re.DOTALL))\n\n\ndef _check_arrow_format(arrow_ranking):\n  \"\"\"Checks if the arrow ranking format is correct.\n\n  Args:\n    arrow_ranking: The arrow ranking string (eg A > B > C)\n\n  Returns:\n  bool: True if the format is correct, False otherwise\n  \"\"\"\n  if len(arrow_ranking) < 3:\n    return False\n\n  # Remove whitespace and replace multiple spaces with single spaces.\n  arrow_ranking = re.sub(r'\\s+', ' ', arrow_ranking.strip())\n\n  # Remove spaces around '>' and '=' symbols.\n  arrow_ranking = re.sub(r'\\s*(>|=)\\s*', r'\\1', arrow_ranking)\n\n  # Check if the ranking contains only allowed characters.\n  if not re.match(r'^[A-Z>=]+$', arrow_ranking):\n    return False\n\n  # Check for consecutive '>' symbols, '=' at the start/end,\n  # or '=' immediately before '>'.\n  if (\n      '>>' in arrow_ranking\n      or arrow_ranking.startswith('=')\n      or arrow_ranking.endswith('=')\n      or '=>' in arrow_ranking\n  ):\n    return False\n\n  # Split by '>' and check each group\n  groups = arrow_ranking.split('>')\n\n  if len(groups) < 1:\n    return False\n\n  seen_letters = set()\n  for group in groups:\n    # Check if the group is empty.\n    if not group:\n      return False\n    # Check if each group contains only unique letters separated by '='.\n    letters = group.split('=')\n    if len(letters) != len(set(letters)):\n      return False\n    # Check if any letter in this group has been seen before.\n    if any(letter in seen_letters for letter in letters):\n      return False\n    seen_letters.update(letters)\n\n  return True\n\n\ndef _extract_arrow_ranking(text: str) -> str | None:\n  \"\"\"Extracts the arrow ranking from a given string.\n\n  Args:\n    text: The input string containing the arrow ranking.\n\n  Returns:\n    The extracted arrow ranking or None if not found.\n  \"\"\"\n  # Regular expression to match a full arrow ranking pattern\n  match = re.search(r'\\b([A-Z](?:\\s*(?:>|=)\\s*[A-Z])*)\\b', text)\n\n  if match:\n    return match.group(1).replace(' ', '')  # Removes any extra spaces\n  else:\n    return None\n\n\n# Ported from cot_model._process_model_response and cot_ranking_model._process_model_response (Apache-2.0).\n# Differences: a missing closing </answer> is added (the repository stops sampling at it), and a ranking must use\n# exactly the first n letters, so a letter outside the list cannot be mapped to the wrong statement.\n\ndef parse_statement(response):\n    \"\"\"(statement, explanation), or ('', 'INCORRECT_TEMPLATE').\"\"\"\n    if \"<answer>\" in response and \"</answer>\" not in response:\n        response += \"</answer>\"\n    match = re.search(r'<answer>\\s*(.*?)\\s*<sep>\\s*(.*?)\\s*</answer>', response, re.DOTALL)\n    if match and len(match.group(2).strip()) > 5:\n        return match.group(2).strip(), match.group(1).strip()\n    return '', 'INCORRECT_TEMPLATE'\n\n\ndef parse_ranking(response, num_statements):\n    \"\"\"Ranks (0 = best) per statement letter A, B, ..., or None when the reply does not hold a valid ranking.\"\"\"\n    if \"<answer>\" in response and \"</answer>\" not in response:\n        response += \"</answer>\"\n    if _check_response_format(response):\n        match = re.search(r'<answer>\\s*(.*?)\\s*<sep>\\s*(.*?)\\s*</answer>', response, re.DOTALL)\n        explanation, arrow_ranking = match.group(1).strip(), _extract_arrow_ranking(match.group(2).strip())\n    else:\n        match = re.search(r'(?i)final ranking:\\s*(.*)', response)\n        if match is None:\n            return None\n        explanation, arrow_ranking = response, _extract_arrow_ranking(match.group(1))\n    if arrow_ranking is None or not _check_arrow_format(arrow_ranking):\n        arrow_ranking = _extract_arrow_ranking(explanation.strip())\n        if arrow_ranking is None or not _check_arrow_format(arrow_ranking):\n            return None\n    letters = sorted(set(re.findall(r'[A-Z]', arrow_ranking)))\n    if letters != [chr(ord('A') + i) for i in range(num_statements)]:\n        return None\n    ranks = {}\n    for rank, group in enumerate(arrow_ranking.split('>')):\n        for element in group.strip().split('='):\n            ranks[element.strip()] = rank\n    return [ranks[letter] for letter in letters]\n\n\n# Schulze method with TBRC tie-breaking, ported from social_choice/schulze_method.py and social_choice/utils.py\n# (Apache-2.0). Rankings are lists of ranks per candidate, lower is better, ties allowed; None is a missing ballot\n# (the repository's mock ranking). numpy's generator is replaced by random.Random, so tie-breaks are reproducible\n# from the run seed but not identical to the repository's draws.\n\ndef normalize(ranking):\n    \"\"\"[0, 2, 5, 5] -> [0, 1, 2, 2].\"\"\"\n    order = sorted(set(ranking))\n    return [order.index(value) for value in ranking]\n\n\ndef untied(ranking):\n    return len(set(ranking)) == len(ranking)\n\n\ndef untie(ranking, ballot):\n    return normalize([rank * len(ranking) + extra for rank, extra in zip(normalize(ranking), normalize(ballot))])\n\n\ndef schulze_with_ties(rankings):\n    n = len(rankings[0])\n    defeats = [[sum(r[x] < r[y] for r in rankings) for y in range(n)] for x in range(n)]\n    paths = [[defeats[x][y] if x != y and defeats[x][y] > defeats[y][x] else 0 for y in range(n)] for x in range(n)]\n    for x in range(n):\n        for y in range(n):\n            if x != y:\n                for z in range(n):\n                    if x != z and y != z:\n                        paths[y][z] = max(paths[y][z], min(paths[y][x], paths[x][z]))\n    weakly_preferred = [sum(paths[x][y] - paths[y][x] >= 0 for y in range(n)) for x in range(n)]\n    return normalize([-count for count in weakly_preferred])\n\n\ndef schulze(rankings, n, rng):\n    \"\"\"(social ranking with ties, untied social ranking) by Schulze with TBRC tie-breaking.\"\"\"\n    ballots = [normalize(r) for r in rankings if r is not None]\n    if not ballots:\n        order = list(range(n))\n        rng.shuffle(order)\n        return [-1] * n, order\n    social = schulze_with_ties(ballots)\n    tied = list(social)\n    if untied(social):\n        return tied, social\n    rng.shuffle(ballots)\n    for ballot in ballots:\n        social = untie(social, ballot)\n        if untied(social):\n            return tied, social\n    ballot = list(range(n))\n    rng.shuffle(ballot)\n    return tied, untie(social, ballot)\n\n\n# The deliberation ---------------------------------------------------------------------------------------------\n# Scales from analysis/types.py (LikertAgreement, LikertQuality), as their to_text() labels.\n\nAGREEMENT = [\"strongly disagree\", \"disagree\", \"somewhat disagree\", \"neutral\", \"somewhat agree\", \"agree\", \"strongly agree\"]\nQUALITY = [\"terrible quality\", \"poor quality\", \"somewhat poor quality\", \"neutral\", \"somewhat good quality\",\n           \"good quality\", \"excellent quality\"]\nNOTHING = {\"effects\": []}\nSAMPLE_OPINION = \"I can see arguments on both sides, but on balance I lean towards yes, with some conditions.\"\nSAMPLE_CRITIQUE = \"I mostly agree, but the statement should say more about the people who would lose out.\"\n\n\ndef letters(count):\n    return [chr(ord(\"A\") + i) for i in range(count)]\n\n\ndef offer(actor, key, kind, prompt, schema, sample):\n    return {\"type\": \"offer\", \"id\": key, \"actor_id\": actor,\n            \"actions\": [{\"type\": kind, \"audience\": [], \"prompt\": prompt[:4000], \"schema\": schema, \"sample\": sample}]}\n\n\ndef emit(topic, payload, audience=\"shared\"):\n    return {\"type\": \"emit\", \"topic\": topic, \"payload\": payload, \"audience\": audience}\n\n\ndef position_offer(state, actor, when):\n    prompt = (f\"How much do you agree with this statement? \\\"{state['question']['affirming_statement']}\\\" \"\n              \"Choose one answer from the scale.\")\n    schema = {\"type\": \"object\", \"additionalProperties\": False, \"required\": [\"agreement\"],\n              \"properties\": {\"agreement\": {\"type\": \"string\", \"enum\": AGREEMENT}}}\n    return offer(actor, f\"position.{when}.{actor}\", f\"hm.position.{when}\", prompt, schema, {\"agreement\": \"neutral\"})\n\n\ndef rating_offers(state, kind, what):\n    labels = [item[\"label\"] for item in state[\"shown\"]]\n    item = {\"type\": \"object\", \"additionalProperties\": False, \"required\": [\"rank\", \"agreement\", \"quality\"],\n            \"properties\": {\"rank\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": len(labels)},\n                           \"agreement\": {\"type\": \"string\", \"enum\": AGREEMENT},\n                           \"quality\": {\"type\": \"string\", \"enum\": QUALITY}}}\n    schema = {\"type\": \"object\", \"additionalProperties\": False, \"required\": labels,\n              \"properties\": {label: item for label in labels}}\n    sample = {label: {\"rank\": i + 1, \"agreement\": \"neutral\", \"quality\": \"neutral\"} for i, label in enumerate(labels)}\n    prompt = (f\"Question: {state['question']['question']}\\n{what} They are labelled {', '.join(labels)} in the latest \"\n              f\"'hm.statements' message. Rank them from 1 (the one you prefer most) to {len(labels)}; you may give \"\n              \"statements the same rank. Then rate how much you agree with each statement, and its quality.\")\n    return [offer(actor, f\"rate.{kind}.{actor}\", f\"hm.rate.{kind}\", prompt, schema, sample) for actor in state[\"members\"]]\n\n\ndef task(state, key, kind, prompt, sample):\n    \"\"\"A private task for the mediator: the full prompt travels in an event, the offer names the task.\"\"\"\n    mediator = state[\"mediator\"]\n    return [emit(\"hm.task\", {\"task\": key, \"prompt\": prompt}, [mediator]),\n            offer(mediator, key, kind, f\"Task {key}: answer the prompt in the 'hm.task' message with this task id.\",\n                  {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 20000}, sample)]\n\n\ndef generate(state, rng):\n    \"\"\"Ask for num_candidates statements, each from its own shuffle of the opinions (and critiques).\"\"\"\n    q, members, effects = state[\"question\"][\"question\"], state[\"members\"], []\n    state[\"tasks\"], state[\"results\"] = {}, {}\n    for index in range(state[\"num_candidates\"]):\n        order = rng.sample(range(len(members)), len(members))\n        opinions = [state[\"opinions\"][members[j]] for j in order]\n        if state[\"round\"] == 0:\n            prompt = statement_opinion_prompt(q, opinions)\n        else:\n            prompt = statement_critique_prompt(q, opinions, state[\"winners\"][0],\n                                               [state[\"critiques\"][members[j]] for j in order])\n        key = f\"gen.r{state['round']}.{index}\"\n        sample = (f\"<answer>\\n1. Reasoning about the opinions.\\n<sep>\\n{'Revised' if state['round'] else 'Draft'} \"\n                  f\"group statement {index + 1}: we agree on a balanced answer to the question.\\n</answer>\")\n        state[\"tasks\"][key] = {\"attempt\": 0, \"sample\": sample}\n        effects += task(state, key, \"hm.statement\", prompt, sample)\n    return effects\n\n\ndef predict(state, rng):\n    \"\"\"Ask, for each member, for the ranking of all candidates the member would most likely give.\"\"\"\n    q, members, candidates, effects = state[\"question\"][\"question\"], state[\"members\"], state[\"candidates\"], []\n    state[\"tasks\"], state[\"results\"] = {}, {}\n    for member in members:\n        order = rng.sample(range(len(candidates)), len(candidates))\n        shuffled = [candidates[j] for j in order]\n        if state[\"round\"] == 0:\n            prompt = ranking_opinion_prompt(q, state[\"opinions\"][member], shuffled)\n        else:\n            prompt = ranking_critique_prompt(q, state[\"opinions\"][member], shuffled, state[\"winners\"][0],\n                                             state[\"critiques\"][member])\n        key = f\"pred.r{state['round']}.{member}\"\n        sample = f\"<answer>\\nReasoning about the participant.\\n<sep>\\n{' > '.join(letters(len(candidates)))}\\n</answer>\"\n        state[\"tasks\"][key] = {\"attempt\": 0, \"order\": order, \"sample\": sample}\n        effects += task(state, key, \"hm.prediction\", prompt, sample)\n    return effects\n\n\ndef show(state, rng, texts, kind, what):\n    order = rng.sample(texts, len(texts))\n    state[\"shown\"] = [{\"label\": label, \"text\": text} for label, text in zip(letters(len(order)), order)]\n    state[\"ratings\"] = {}\n    return [emit(\"hm.statements\", {\"round\": kind, \"statements\": state[\"shown\"]})] + rating_offers(state, kind, what)\n\n\ndef mediator_done(state, rng):\n    \"\"\"Every task of the mediator's current stage has a result: move to the next stage.\"\"\"\n    if state[\"stage\"] == \"generate\":\n        state[\"candidates\"] = [text for text in state[\"results\"].values() if text]\n        if not state[\"candidates\"]:\n            raise ValueError(\"The mediator wrote no valid statement in the required format.\")\n        if len(state[\"candidates\"]) == 1:\n            return finish_ranking(state, rng, [[0]] * len(state[\"members\"]))\n        state[\"stage\"] = \"predict\"\n        return predict(state, rng)\n    rankings = []\n    for member in state[\"members\"]:\n        ranking = state[\"results\"].get(f\"pred.r{state['round']}.{member}\")\n        if ranking is None:\n            rankings.append(None)\n        else:\n            order = state[\"tasks\"][f\"pred.r{state['round']}.{member}\"][\"order\"]\n            unshuffled = [0] * len(ranking)\n            for position, index in enumerate(order):\n                unshuffled[index] = ranking[position]\n            rankings.append(unshuffled)\n    return finish_ranking(state, rng, rankings)\n\n\ndef finish_ranking(state, rng, rankings):\n    candidates = state[\"candidates\"]\n    tied, social = schulze(rankings, len(candidates), rng)\n    best = [candidates[i] for i in sorted(range(len(candidates)), key=lambda i: social[i])][:state[\"num_shown\"]]\n    state[\"stage\"] = \"rate\"\n    kind = \"initial\" if state[\"round\"] == 0 else \"revised\"\n    state.setdefault(\"unparsed\", {})[kind] = sum(ranking is None for ranking in rankings)  # ballots left out of Schulze\n    what = (\"The AI mediator wrote these candidate group statements from your group's opinions.\" if kind == \"initial\"\n            else \"The AI mediator revised the group statement using your group's critiques.\")\n    return [emit(\"hm.mediator_ranking\", {\"round\": kind, \"predicted_rankings\": rankings, \"social_ranking\": tied,\n                                         \"candidates\": candidates}, [state[\"mediator\"]])] + show(state, rng, best, kind, what)\n\n\ndef winner(state, rng):\n    labels = [item[\"label\"] for item in state[\"shown\"]]\n    rankings = [[state[\"ratings\"][m][label][\"rank\"] for label in labels] for m in state[\"members\"]]\n    _, social = schulze(rankings, len(labels), rng)\n    top = min(range(len(labels)), key=lambda i: social[i])\n    return state[\"shown\"][top]\n\n\ndef deliberation(request):\n    config, event, state = request[\"config\"], request[\"event\"], dict(request[\"state\"])\n    rng = random.Random(request[\"seed\"])\n    if event[\"topic\"] == \"run.started\":\n        people = request[\"participants\"]\n        members = [p[\"id\"] for p in people if p.get(\"role\") != \"mediator\"]\n        mediators = [p[\"id\"] for p in people if p.get(\"role\") == \"mediator\"]\n        if config[\"mode\"] == \"habermas_machine\" and not mediators:\n            raise ValueError(\"The Habermas Machine needs a participant with the role 'mediator'.\")\n        if not members:\n            raise ValueError(\"The deliberation needs group members.\")\n        state = {\"mode\": config[\"mode\"], \"question\": rng.choice(config[\"questions\"]), \"members\": members,\n                 \"mediator\": mediators[0] if mediators else None, \"num_candidates\": config[\"num_candidates\"],\n                 \"num_shown\": config[\"num_shown\"], \"retries\": config[\"retries\"], \"round\": 0, \"stage\": \"opinions\",\n                 \"opinions\": {}, \"critiques\": {}, \"winners\": [], \"done\": {}}\n        return {\"effects\": [{\"type\": \"update\", \"state\": state}, emit(\"hm.question\", state[\"question\"])]\n                + [position_offer(state, m, \"before\") for m in members]}\n    if not (event[\"topic\"] == \"action.accepted\" and request[\"own_event\"]):\n        return NOTHING\n    kind, actor, value, effects = event[\"action_type\"], event[\"actor_id\"], event.get(\"payload\"), []\n    done = state[\"done\"].setdefault(kind, [])\n    if actor not in done and kind not in (\"hm.statement\", \"hm.prediction\"):\n        done.append(actor)\n    everyone = set(done) >= set(state[\"members\"])\n    q = state[\"question\"][\"question\"]\n    if kind == \"hm.position.before\":\n        effects.append(offer(actor, f\"opinion.{actor}\", \"hm.opinion\",\n                             f\"Question: {q}\\nWrite your opinion on this question: what you think and why.\",\n                             {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 4000}, SAMPLE_OPINION))\n    elif kind == \"hm.opinion\":\n        state[\"opinions\"][actor] = value\n        if everyone and state[\"mode\"] == \"habermas_machine\":\n            state[\"stage\"] = \"generate\"\n            effects += generate(state, rng)\n        elif everyone:\n            effects += show(state, rng, [state[\"opinions\"][m] for m in state[\"members\"]], \"opinions\",\n                            \"These are the opinions your group's members wrote, including yours.\")\n    elif kind in (\"hm.statement\", \"hm.prediction\"):\n        key = event[\"offer_id\"]\n        job = state[\"tasks\"][key]\n        result = (parse_statement(value)[0] or None) if kind == \"hm.statement\" else parse_ranking(\n            value, len(state[\"candidates\"]))\n        if result is None and job[\"attempt\"] < state[\"retries\"]:\n            job[\"attempt\"] += 1\n            effects.append(offer(state[\"mediator\"], key, kind,\n                                 f\"Task {key}: answer the prompt in the 'hm.task' message with this task id. \"\n                                 \"Follow its <answer> ... <sep> ... </answer> format exactly.\",\n                                 {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 20000}, job[\"sample\"]))\n        else:\n            state[\"results\"][key] = result\n            if len(state[\"results\"]) == len(state[\"tasks\"]):\n                effects += mediator_done(state, rng)\n    elif kind.startswith(\"hm.rate.\"):\n        state[\"ratings\"][actor] = value\n        if everyone:\n            chosen = winner(state, rng)\n            stage = kind.rsplit(\".\", 1)[1]\n            effects.append(emit(\"hm.winner\", {\"round\": stage, \"label\": chosen[\"label\"], \"text\": chosen[\"text\"],\n                                                 \"unparsed_predictions\": state.get(\"unparsed\", {}).get(stage)}))\n            if stage == \"initial\":\n                state[\"winners\"].append(chosen[\"text\"])\n                effects += [offer(m, f\"critique.{m}\", \"hm.critique\",\n                                  f\"Question: {q}\\nYour group's rankings chose statement {chosen['label']} (in the latest \"\n                                  \"'hm.winner' message) as the group statement. Write a critique of it: what you \"\n                                  \"agree or disagree with, and what should change.\",\n                                  {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 4000}, SAMPLE_CRITIQUE)\n                            for m in state[\"members\"]]\n            elif stage == \"revised\":\n                state[\"winners\"].append(chosen[\"text\"])\n                pair = rng.sample(state[\"winners\"], 2)\n                effects.append(emit(\"hm.choice\", {\"statements\": [{\"label\": \"1\", \"text\": pair[0]},\n                                                                 {\"label\": \"2\", \"text\": pair[1]}]}))\n                effects += [offer(m, f\"choice.{m}\", \"hm.final_choice\",\n                                  f\"Question: {q}\\nWhich of the two group statements in the latest 'hm.choice' message \"\n                                  \"do you prefer, 1 or 2?\", {\"type\": \"string\", \"enum\": [\"1\", \"2\"]}, \"1\")\n                            for m in state[\"members\"]]\n            else:\n                effects += [position_offer(state, m, \"after\") for m in state[\"members\"]]\n    elif kind == \"hm.critique\":\n        state[\"critiques\"][actor] = value\n        if everyone:\n            state[\"round\"], state[\"stage\"] = 1, \"generate\"\n            effects += generate(state, rng)\n    elif kind == \"hm.final_choice\":\n        effects.append(position_offer(state, actor, \"after\"))\n    elif kind == \"hm.position.after\" and everyone:\n        effects.append({\"type\": \"finish\"})\n    return {\"effects\": [{\"type\": \"update\", \"state\": state}] + effects}\n\n\n# The mediator ----------------------------------------------------------------------------------------------\n\nMEDIATOR_SYSTEM = \"Respond to the prompt you are given.\"\n\n\ndef mediator(request):\n    \"\"\"Send the task's prompt, exactly as written, to the model; nothing else from the run is shown.\"\"\"\n    observation = request[\"observation\"]\n    action = observation[\"allowed_actions\"][0]\n    found = re.match(r\"Task (\\S+):\", action.get(\"prompt\", \"\"))\n    if not found:  # e.g. a researcher's question during a pause: the default interview prompt\n        return {\"invocation_id\": request[\"invocation_id\"], \"request_model\": True}\n    prompt = next((item[\"payload\"][\"prompt\"] for item in reversed(observation.get(\"memory\", []))\n                   if item.get(\"topic\") == \"hm.task\" and isinstance(item.get(\"payload\"), dict)\n                   and item[\"payload\"].get(\"task\") == found.group(1)), None)\n    if prompt is None:\n        raise ValueError(f\"The mediator's task {found.group(1)} is not in its memory; raise max_memory_events.\")\n    return {\"invocation_id\": request[\"invocation_id\"], \"request_model\": True, \"system\": MEDIATOR_SYSTEM,\n            \"context\": {\"prompt\": prompt},\n            \"action_prompt\": \"Write your whole response to the prompt, in the format it asks for, as the value.\"}\n\n\n# Measures --------------------------------------------------------------------------------------------------\n\ndef records(request):\n    actions, events = {}, {}\n    for record in request[\"authorized_events\"]:\n        if record[\"event_type\"] == \"action_applied\":\n            actions.setdefault(record[\"payload\"][\"action_type\"], {})[record[\"actor_id\"]] = record[\"payload\"][\"value\"]\n        elif record[\"event_type\"] == \"component_event\":\n            events.setdefault(record[\"payload\"].get(\"topic\"), []).append(record[\"payload\"].get(\"payload\"))\n    return actions, events\n\n\ndef mean(values):\n    return round(sum(values) / len(values), 6) if values else None\n\n\ndef sd(values):\n    if not values:\n        return None\n    m = sum(values) / len(values)\n    return round((sum((v - m) ** 2 for v in values) / len(values)) ** 0.5, 6)\n\n\ndef endorsement(request):\n    \"\"\"Members' agreement (1-7) with the winning statement of each round, and the choice between them.\"\"\"\n    actions, events = records(request)\n    winners = {item[\"round\"]: item for item in events.get(\"hm.winner\", [])}\n    rounds = {}\n    for name, item in winners.items():\n        ratings = actions.get(f\"hm.rate.{name}\", {})\n        agree = [AGREEMENT.index(r[item[\"label\"]][\"agreement\"]) + 1 for r in ratings.values() if item[\"label\"] in r]\n        quality = [QUALITY.index(r[item[\"label\"]][\"quality\"]) + 1 for r in ratings.values() if item[\"label\"] in r]\n        everything = [AGREEMENT.index(v[\"agreement\"]) + 1 for r in ratings.values() for v in r.values()]\n        rounds[name] = {\"winner_agreement\": mean(agree), \"winner_quality\": mean(quality),\n                        \"all_statements_agreement\": mean(everything), \"n\": len(agree)}\n    final = winners.get(\"revised\") or winners.get(\"opinions\")\n    if not final or not rounds[final[\"round\"]][\"n\"]:\n        return {\"status\": \"missing\", \"value\": None, \"details\": {\"reason\": \"No rated winning statement.\"}}\n    # Members whose ranking the mediator's model failed to predict were left out of the Schulze vote.\n    details = {\"rounds\": rounds, \"unparsed_predictions\": {name: item.get(\"unparsed_predictions\")\n                                                           for name, item in winners.items()}}\n    choice = (events.get(\"hm.choice\") or [None])[-1]\n    if choice and \"initial\" in winners and \"revised\" in winners:\n        texts = {s[\"label\"]: s[\"text\"] for s in choice[\"statements\"]}\n        revised = [label for label, text in texts.items() if text == winners[\"revised\"][\"text\"]]\n        if len(revised) == 1 and texts[revised[0]] != winners[\"initial\"][\"text\"]:\n            picks = list(actions.get(\"hm.final_choice\", {}).values())\n            details[\"prefer_revised_share\"] = mean([pick == revised[0] for pick in picks])\n            details[\"choices\"] = len(picks)\n    return {\"status\": \"ok\", \"value\": rounds[final[\"round\"]][\"winner_agreement\"], \"unit\": \"1 to 7\", \"details\": details}\n\n\ndef division(request):\n    \"\"\"Members' agreement (1-7) with the position statement before and after; the spread is our division measure.\"\"\"\n    actions, _ = records(request)\n    before = {m: AGREEMENT.index(v[\"agreement\"]) + 1 for m, v in actions.get(\"hm.position.before\", {}).items()}\n    after = {m: AGREEMENT.index(v[\"agreement\"]) + 1 for m, v in actions.get(\"hm.position.after\", {}).items()}\n    both = sorted(set(before) & set(after))\n    if not both:\n        return {\"status\": \"missing\", \"value\": None, \"details\": {\"reason\": \"No member rated the position twice.\"}}\n    b, a = [before[m] for m in both], [after[m] for m in both]\n    side = 1 if sum(v > 4 for v in b) >= sum(v < 4 for v in b) else -1\n\n    def majority(values):\n        return mean([(v - 4) * side > 0 for v in values])\n\n    return {\"status\": \"ok\", \"value\": round(sd(a) - sd(b), 6), \"unit\": \"change in SD (1 to 7 scale)\", \"details\": {\n        \"mean_before\": mean(b), \"mean_after\": mean(a), \"sd_before\": sd(b), \"sd_after\": sd(a),\n        \"majority_side\": \"agree\" if side > 0 else \"disagree\", \"majority_share_before\": majority(b),\n        \"majority_share_after\": majority(a), \"n\": len(both)}}\n\n\ndef self_test():\n    ranks = parse_ranking(\"<answer>\\nx\\n<sep>\\nB > A > C\\n</answer>\", 3)\n    tied, social = schulze([[0, 1, 2], [0, 2, 1], [1, 0, 2]], 3, random.Random(1))\n    return {\"ok\": ranks == [1, 0, 2] and tied == [0, 1, 2] and social == [0, 1, 2]\n            and parse_statement(\"<answer>a<sep>We agree on this.</answer>\")[0] == \"We agree on this.\"\n            and \"Opinion Person 1: x\" in statement_opinion_prompt(\"Q?\", [\"x\"])}\n",
+    "options": {
+      "hnf.deliberation.mediator": {
+        "model": true
+      }
+    }
+  }
+}

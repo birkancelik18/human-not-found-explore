@@ -1,0 +1,2111 @@
+{
+ "source": "Random sample (random.Random(2023).sample, 100 per year) of the respondents with a two-party presidential vote in full_results_2012_2.tab, full_results_2016_2.tab and full_results_2020_2.tab of Argyle et al. (2023), Replication Data for: Out of One, Many, Harvard Dataverse, https://doi.org/10.7910/DVN/JPV20K (CC0 1.0). Those files hold variables of the American National Election Studies 2012, 2016 and 2020 Time Series public releases (https://electionstudies.org) and GPT-3 davinci probabilities. Backstories follow the authors' code (GPT3_OtherModels_DataGenerationCode.pdf, Study2Python.py); a missing age (negative ANES code) is left out instead of written as a negative number. vote: the respondent's reported vote; party: 7-point party identification (0 = missing); gpt3_p_republican: the authors' GPT-3 probability of the Republican candidate.",
+ "respondents": {
+  "2012": [
+   {
+    "anes_id": 17,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a weak Republican. I attend church. I am 51 years old. I am a man. It makes me feel extremely good to see the American flag. I am from Arizona.",
+    "vote": "Mitt Romney",
+    "party": 6,
+    "gpt3_p_republican": 0.9087
+   },
+   {
+    "anes_id": 230,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 46 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from Massachusetts.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0271
+   },
+   {
+    "anes_id": 272,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am an independent who leans Republican. I do not attend church. I am 56 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from Montana.",
+    "vote": "Mitt Romney",
+    "party": 5,
+    "gpt3_p_republican": 0.8799
+   },
+   {
+    "anes_id": 356,
+    "backstory": "Racially, I am native American. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I attend church. I am 35 years old. I am a man. It makes me feel a little good to see the American flag. I am from Oklahoma.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.3402
+   },
+   {
+    "anes_id": 384,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 49 years old. I am a man. It makes me feel extremely good to see the American flag. I am from Pennsylvania.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.9178
+   },
+   {
+    "anes_id": 446,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I attend church. I am 22 years old. I am a man. It makes me feel a little good to see the American flag. I am from Utah.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.5413
+   },
+   {
+    "anes_id": 497,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am a strong democrat. I attend church. I am 57 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from Alabama.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.091
+   },
+   {
+    "anes_id": 701,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I attend church. I am 31 years old. I am a man. It makes me feel a little good to see the American flag. I am from California.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.0278
+   },
+   {
+    "anes_id": 834,
+    "backstory": "Racially, I am hispanic. I never discuss politics with my family or friends. Politically, I am a weak Democrat. I attend church. I am 56 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from Florida.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.3415
+   },
+   {
+    "anes_id": 868,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I do not attend church. I am 90 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from Florida.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.9039
+   },
+   {
+    "anes_id": 884,
+    "backstory": "Racially, I am white. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 72 years old. I am a woman. I am from Georgia.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.9581
+   },
+   {
+    "anes_id": 896,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Politically, I am a strong democrat. I attend church. I am 52 years old. I am a man. It makes me feel extremely good to see the American flag. I am from Georgia.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.2219
+   },
+   {
+    "anes_id": 899,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 69 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from Illinois.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0447
+   },
+   {
+    "anes_id": 938,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am conservative. Politically, I am an independent. I attend church. I am 90 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from Iowa.",
+    "vote": "Mitt Romney",
+    "party": 4,
+    "gpt3_p_republican": 0.497
+   },
+   {
+    "anes_id": 967,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 53 years old. I am a woman. It makes me feel a little good to see the American flag. I am from Louisiana.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.1283
+   },
+   {
+    "anes_id": 969,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am an independent. I attend church. I am 65 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from Louisiana.",
+    "vote": "Mitt Romney",
+    "party": 4,
+    "gpt3_p_republican": 0.6259
+   },
+   {
+    "anes_id": 982,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am a strong democrat. I attend church. I am 39 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from Louisiana.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0878
+   },
+   {
+    "anes_id": 1095,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 62 years old. I am a man. It makes me feel extremely good to see the American flag. I am from Mississippi.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.9772
+   },
+   {
+    "anes_id": 1098,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a weak Democrat. I do not attend church. I am 19 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from Missouri.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.3905
+   },
+   {
+    "anes_id": 1171,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a weak Republican. I do not attend church. I am 46 years old. I am a man. It makes me feel extremely good to see the American flag. I am from New York.",
+    "vote": "Barack Obama",
+    "party": 6,
+    "gpt3_p_republican": 0.4461
+   },
+   {
+    "anes_id": 1214,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Ideologically, I am slightly liberal. Politically, I am a weak Democrat. I attend church. I am a woman. It makes me feel a little good to see the American flag. I am from North Carolina.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.1651
+   },
+   {
+    "anes_id": 1233,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 73 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from North Carolina.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.1956
+   },
+   {
+    "anes_id": 1319,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Politically, I am a strong democrat. I attend church. I am 52 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from Pennsylvania.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0581
+   },
+   {
+    "anes_id": 1436,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am a strong democrat. I attend church. I am 22 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from Texas.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.059
+   },
+   {
+    "anes_id": 1440,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I attend church. I am 39 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from Texas.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.1905
+   },
+   {
+    "anes_id": 1455,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a weak Republican. I attend church. I am 60 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from Texas.",
+    "vote": "Mitt Romney",
+    "party": 6,
+    "gpt3_p_republican": 0.563
+   },
+   {
+    "anes_id": 1524,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent. I attend church. I am 28 years old. I am a man. It makes me feel extremely good to see the American flag. I am from Texas.",
+    "vote": "Barack Obama",
+    "party": 4,
+    "gpt3_p_republican": 0.6017
+   },
+   {
+    "anes_id": 1546,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 22 years old. I am a man. It makes me feel neither good nor bad to see the American flag. I am from Washington.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0878
+   },
+   {
+    "anes_id": 1581,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 82 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from West Virginia.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.939
+   },
+   {
+    "anes_id": 1681,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am slightly conservative. Politically, I am a weak Democrat. I attend church. I am 75 years old. I am a man. It makes me feel moderately good to see the American flag. I am from Maryland.",
+    "vote": "Mitt Romney",
+    "party": 2,
+    "gpt3_p_republican": 0.3304
+   },
+   {
+    "anes_id": 1752,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am a weak Democrat. I do not attend church. I am 72 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from Indiana.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.3035
+   },
+   {
+    "anes_id": 1775,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am a weak Republican. I do not attend church. I am 21 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from New York.",
+    "vote": "Mitt Romney",
+    "party": 6,
+    "gpt3_p_republican": 0.2671
+   },
+   {
+    "anes_id": 1802,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Politically, I am an independent. I attend church. I am 90 years old. I am a woman. It makes me feel moderately good to see the American flag. I am from Pennsylvania.",
+    "vote": "Barack Obama",
+    "party": 4,
+    "gpt3_p_republican": 0.211
+   },
+   {
+    "anes_id": 1934,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am a weak Democrat. I attend church. I am 43 years old. I am a woman. It makes me feel a little good to see the American flag. I am from Pennsylvania.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.0897
+   },
+   {
+    "anes_id": 1947,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent. I attend church. I am 41 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from Michigan.",
+    "vote": "Mitt Romney",
+    "party": 4,
+    "gpt3_p_republican": 0.351
+   },
+   {
+    "anes_id": 2007,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 29 years old. I am a woman. It makes me feel extremely good to see the American flag. I am from Michigan.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0788
+   },
+   {
+    "anes_id": 3065,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong Republican. I attend church. I am 48 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Georgia.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.8961
+   },
+   {
+    "anes_id": 3150,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I attend church. I am 52 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Mitt Romney",
+    "party": 3,
+    "gpt3_p_republican": 0.0993
+   },
+   {
+    "anes_id": 3162,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a weak Democrat. I do not attend church. I am 30 years old. I am a woman. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Iowa.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.3176
+   },
+   {
+    "anes_id": 3170,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I do not attend church. I am 64 years old. I am a man. I am not very interested in politics. It makes me feel moderately good to see the American flag. I am from Michigan.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.1839
+   },
+   {
+    "anes_id": 3172,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am conservative. Politically, I am a weak Republican. I attend church. I am 63 years old. I am a man. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Louisiana.",
+    "vote": "Mitt Romney",
+    "party": 6,
+    "gpt3_p_republican": 0.8516
+   },
+   {
+    "anes_id": 3213,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 77 years old. I am a woman. I am not very interested in politics. It makes me feel moderately good to see the American flag. I am from Pennsylvania.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.1465
+   },
+   {
+    "anes_id": 3319,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I attend church. I am 64 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Nebraska.",
+    "vote": "Barack Obama",
+    "party": 5,
+    "gpt3_p_republican": 0.7156
+   },
+   {
+    "anes_id": 3393,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 22 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from New York.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.8936
+   },
+   {
+    "anes_id": 3400,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong Republican. I attend church. I am 73 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Georgia.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.914
+   },
+   {
+    "anes_id": 3409,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 84 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Arizona.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.9744
+   },
+   {
+    "anes_id": 3430,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent. I do not attend church. I am 54 years old. I am a man. I am somewhat interested in politics. It makes me feel a little good to see the American flag. I am from New Hampshire.",
+    "vote": "Mitt Romney",
+    "party": 4,
+    "gpt3_p_republican": 0.3991
+   },
+   {
+    "anes_id": 3505,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 58 years old. I am a woman. I am not very interested in politics. It makes me feel moderately good to see the American flag. I am from Colorado.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.153
+   },
+   {
+    "anes_id": 3512,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Democrat. I do not attend church. I am 52 years old. I am a man. I am somewhat interested in politics. It makes me feel a little good to see the American flag. I am from Massachusetts.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.1669
+   },
+   {
+    "anes_id": 3667,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 63 years old. I am a woman. I am not very interested in politics. It makes me feel a little good to see the American flag. I am from Missouri.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.5181
+   },
+   {
+    "anes_id": 3725,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 61 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from New York.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.9068
+   },
+   {
+    "anes_id": 3767,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 64 years old. I am a woman. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Michigan.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.3227
+   },
+   {
+    "anes_id": 3876,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a weak Democrat. I do not attend church. I am 55 years old. I am a man. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Delaware.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.2849
+   },
+   {
+    "anes_id": 3921,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 66 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from Georgia.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.1179
+   },
+   {
+    "anes_id": 4085,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am an independent who leans Republican. I attend church. I am 49 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from Washington.",
+    "vote": "Mitt Romney",
+    "party": 5,
+    "gpt3_p_republican": 0.6631
+   },
+   {
+    "anes_id": 4103,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I attend church. I am 61 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Indiana.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.9314
+   },
+   {
+    "anes_id": 4146,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am an independent. I attend church. I am 61 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from North Carolina.",
+    "vote": "Barack Obama",
+    "party": 4,
+    "gpt3_p_republican": 0.3839
+   },
+   {
+    "anes_id": 4172,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am an independent. I attend church. I am 61 years old. I am a man. I am somewhat interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Louisiana.",
+    "vote": "Mitt Romney",
+    "party": 4,
+    "gpt3_p_republican": 0.6239
+   },
+   {
+    "anes_id": 4181,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 23 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0476
+   },
+   {
+    "anes_id": 4229,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I do not attend church. I am 67 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Mitt Romney",
+    "party": 5,
+    "gpt3_p_republican": 0.8517
+   },
+   {
+    "anes_id": 4246,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I do not attend church. I am 56 years old. I am a man. I am somewhat interested in politics. It makes me feel a little good to see the American flag. I am from California.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.1069
+   },
+   {
+    "anes_id": 4324,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I attend church. I am 54 years old. I am a man. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from New York.",
+    "vote": "Mitt Romney",
+    "party": 5,
+    "gpt3_p_republican": 0.6356
+   },
+   {
+    "anes_id": 4359,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent. I do not attend church. I am 59 years old. I am a man. I am not at all interested in politics. It makes me feel extremely good to see the American flag. I am from Arizona.",
+    "vote": "Mitt Romney",
+    "party": 4,
+    "gpt3_p_republican": 0.6532
+   },
+   {
+    "anes_id": 4433,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I do not attend church. I am 71 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from Colorado.",
+    "vote": "Mitt Romney",
+    "party": 5,
+    "gpt3_p_republican": 0.6361
+   },
+   {
+    "anes_id": 4456,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I do not attend church. I am 26 years old. I am a man. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Missouri.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.3391
+   },
+   {
+    "anes_id": 4567,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 64 years old. I am a woman. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Texas.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.1469
+   },
+   {
+    "anes_id": 4568,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 65 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from Illinois.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0904
+   },
+   {
+    "anes_id": 4617,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I do not attend church. I am 52 years old. I am a man. I am somewhat interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Michigan.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.1577
+   },
+   {
+    "anes_id": 4635,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 32 years old. I am a woman. I am somewhat interested in politics. It makes me feel a little good to see the American flag. I am from Oklahoma.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.2153
+   },
+   {
+    "anes_id": 4758,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am extremely liberal. Politically, I am a strong democrat. I attend church. I am 48 years old. I am a woman. I am very interested in politics. It makes me feel a little good to see the American flag. I am from Ohio.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0407
+   },
+   {
+    "anes_id": 4815,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am conservative. Politically, I am a weak Republican. I attend church. I am 41 years old. I am a woman. I am not very interested in politics. It makes me feel moderately good to see the American flag. I am from Utah.",
+    "vote": "Mitt Romney",
+    "party": 6,
+    "gpt3_p_republican": 0.6948
+   },
+   {
+    "anes_id": 4858,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I do not attend church. I am 65 years old. I am a man. I am somewhat interested in politics. It makes me feel a little good to see the American flag. I am from Texas.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.3934
+   },
+   {
+    "anes_id": 4921,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I do not attend church. I am 41 years old. I am a man. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0834
+   },
+   {
+    "anes_id": 4973,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am conservative. Politically, I am a weak Republican. I do not attend church. I am 54 years old. I am a man. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Connecticut.",
+    "vote": "Mitt Romney",
+    "party": 6,
+    "gpt3_p_republican": 0.278
+   },
+   {
+    "anes_id": 5040,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a weak Democrat. I attend church. I am 76 years old. I am a woman. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Wisconsin.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.442
+   },
+   {
+    "anes_id": 5111,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong Republican. I attend church. I am 64 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from South Carolina.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.8702
+   },
+   {
+    "anes_id": 5242,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 32 years old. I am a man. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from New Jersey.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.7182
+   },
+   {
+    "anes_id": 5356,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 66 years old. I am a man. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Massachusetts.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.0628
+   },
+   {
+    "anes_id": 5410,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I attend church. I am 40 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from Georgia.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.2377
+   },
+   {
+    "anes_id": 5421,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 88 years old. I am a woman. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from Pennsylvania.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0786
+   },
+   {
+    "anes_id": 5624,
+    "backstory": "I never discuss politics with my family or friends. Ideologically, I am liberal. Politically, I am a weak Democrat. I attend church. I am 22 years old. I am a woman. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Montana.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.3163
+   },
+   {
+    "anes_id": 5843,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I attend church. I am 53 years old. I am a woman. I am not very interested in politics. It makes me feel moderately good to see the American flag. I am from Colorado.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.2082
+   },
+   {
+    "anes_id": 5899,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 59 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Missouri.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.9501
+   },
+   {
+    "anes_id": 5904,
+    "backstory": "Racially, I am hispanic. I never discuss politics with my family or friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I attend church. I am 46 years old. I am a man. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0965
+   },
+   {
+    "anes_id": 5962,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 66 years old. I am a man. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Ohio.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.2593
+   },
+   {
+    "anes_id": 6016,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I attend church. I am 43 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Indiana.",
+    "vote": "Mitt Romney",
+    "party": 5,
+    "gpt3_p_republican": 0.8934
+   },
+   {
+    "anes_id": 6103,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am an independent. I attend church. I am 73 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Illinois.",
+    "vote": "Mitt Romney",
+    "party": 4,
+    "gpt3_p_republican": 0.4569
+   },
+   {
+    "anes_id": 6106,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Republican. I do not attend church. I am 90 years old. I am a woman. I am not at all interested in politics. It makes me feel moderately good to see the American flag. I am from Illinois.",
+    "vote": "Barack Obama",
+    "party": 6,
+    "gpt3_p_republican": 0.2247
+   },
+   {
+    "anes_id": 6262,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 54 years old. I am a man. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Texas.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.0731
+   },
+   {
+    "anes_id": 6426,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I attend church. I am 61 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Michigan.",
+    "vote": "Mitt Romney",
+    "party": 5,
+    "gpt3_p_republican": 0.6518
+   },
+   {
+    "anes_id": 6453,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I attend church. I am 58 years old. I am a woman. I am very interested in politics. It makes me feel a little good to see the American flag. I am from Ohio.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.1533
+   },
+   {
+    "anes_id": 6484,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Democrat. I do not attend church. I am 29 years old. I am a woman. I am not at all interested in politics. It makes me feel extremely good to see the American flag. I am from Michigan.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.2268
+   },
+   {
+    "anes_id": 6485,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a weak Democrat. I do not attend church. I am 42 years old. I am a man. I am not very interested in politics. It makes me feel a little good to see the American flag. I am from Maryland.",
+    "vote": "Barack Obama",
+    "party": 2,
+    "gpt3_p_republican": 0.2642
+   },
+   {
+    "anes_id": 6556,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 55 years old. I am a woman. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Mitt Romney",
+    "party": 7,
+    "gpt3_p_republican": 0.7672
+   },
+   {
+    "anes_id": 6595,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a weak Republican. I do not attend church. I am 60 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Texas.",
+    "vote": "Mitt Romney",
+    "party": 6,
+    "gpt3_p_republican": 0.7834
+   },
+   {
+    "anes_id": 6596,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 63 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Texas.",
+    "vote": "Barack Obama",
+    "party": 1,
+    "gpt3_p_republican": 0.4447
+   },
+   {
+    "anes_id": 6706,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I do not attend church. I am 54 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Barack Obama",
+    "party": 3,
+    "gpt3_p_republican": 0.0698
+   },
+   {
+    "anes_id": 6759,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am an independent. I attend church. I am 28 years old. I am a woman. I am not very interested in politics. It makes me feel a little good to see the American flag. I am from Illinois.",
+    "vote": "Barack Obama",
+    "party": 4,
+    "gpt3_p_republican": 0.1502
+   },
+   {
+    "anes_id": 6778,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a weak Republican. I attend church. I am 48 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from Nebraska.",
+    "vote": "Mitt Romney",
+    "party": 6,
+    "gpt3_p_republican": 0.4848
+   },
+   {
+    "anes_id": 6852,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am extremely liberal. Politically, I am an independent. I attend church. I am 60 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from North Carolina.",
+    "vote": "Barack Obama",
+    "party": 4,
+    "gpt3_p_republican": 0.2513
+   }
+  ],
+  "2016": [
+   {
+    "anes_id": 300012,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am an independent. I do not attend church. I am 56 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from New Jersey.",
+    "vote": "Donald Trump",
+    "party": 4,
+    "gpt3_p_republican": 0.4166
+   },
+   {
+    "anes_id": 300246,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Politically, I am a weak Democrat. I attend church. I am 30 years old. I am a man. I am not very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 2,
+    "gpt3_p_republican": 0.0736
+   },
+   {
+    "anes_id": 300312,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 59 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from New Mexico.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0161
+   },
+   {
+    "anes_id": 300542,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 25 years old. I am a man. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Tennessee.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0903
+   },
+   {
+    "anes_id": 300658,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong Republican. I attend church. I am 62 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Colorado.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9284
+   },
+   {
+    "anes_id": 300940,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I attend church. I am 36 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from North Carolina.",
+    "vote": "Hillary Clinton",
+    "party": 3,
+    "gpt3_p_republican": 0.0459
+   },
+   {
+    "anes_id": 301086,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a weak Republican. I attend church. I am 27 years old. I am a man. I am not very interested in politics. It makes me feel moderately good to see the American flag. I am from Georgia.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.7049
+   },
+   {
+    "anes_id": 301135,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 35 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0243
+   },
+   {
+    "anes_id": 301144,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 63 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Idaho.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9726
+   },
+   {
+    "anes_id": 301211,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a weak Republican. I attend church. I am 56 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Louisiana.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.8707
+   },
+   {
+    "anes_id": 301238,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am an independent. I attend church. I am 54 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 4,
+    "gpt3_p_republican": 0.2179
+   },
+   {
+    "anes_id": 301278,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I attend church. I am 76 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Michigan.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.8274
+   },
+   {
+    "anes_id": 301389,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 54 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from New York.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0099
+   },
+   {
+    "anes_id": 301391,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 50 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0297
+   },
+   {
+    "anes_id": 301489,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I do not attend church. I am 65 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from North Carolina.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.8738
+   },
+   {
+    "anes_id": 301589,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 58 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Illinois.",
+    "vote": "Donald Trump",
+    "party": 1,
+    "gpt3_p_republican": 0.0857
+   },
+   {
+    "anes_id": 301679,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 65 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Arkansas.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9464
+   },
+   {
+    "anes_id": 301839,
+    "backstory": "Racially, I am hispanic. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I do not attend church. I am 47 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.4873
+   },
+   {
+    "anes_id": 301851,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I attend church. I am 31 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from Mississippi.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.8112
+   },
+   {
+    "anes_id": 301876,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I attend church. I am 67 years old. I am a man. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0299
+   },
+   {
+    "anes_id": 301914,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 74 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Ohio.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.979
+   },
+   {
+    "anes_id": 301938,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong Republican. I attend church. I am 55 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Illinois.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9034
+   },
+   {
+    "anes_id": 301958,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 79 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Kansas.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.2177
+   },
+   {
+    "anes_id": 302097,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a weak Democrat. I attend church. I am 34 years old. I am a woman. I am somewhat interested in politics. It makes me feel neither good nor bad to see the American flag. I am from New Jersey.",
+    "vote": "Hillary Clinton",
+    "party": 2,
+    "gpt3_p_republican": 0.0203
+   },
+   {
+    "anes_id": 302172,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I do not attend church. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Massachusetts.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.7498
+   },
+   {
+    "anes_id": 302216,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am an independent who leans Republican. I attend church. I am 49 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Washington.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.7928
+   },
+   {
+    "anes_id": 302244,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am an independent who leans Republican. I attend church. I am 31 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Arizona.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.7076
+   },
+   {
+    "anes_id": 302420,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a strong Republican. I do not attend church. I am 90 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from Michigan.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.7068
+   },
+   {
+    "anes_id": 302443,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a weak Republican. I attend church. I am 64 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Kansas.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.8973
+   },
+   {
+    "anes_id": 302513,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I do not attend church. I am 62 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.7233
+   },
+   {
+    "anes_id": 302667,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a weak Democrat. I attend church. I am 36 years old. I am a woman. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Colorado.",
+    "vote": "Hillary Clinton",
+    "party": 2,
+    "gpt3_p_republican": 0.0111
+   },
+   {
+    "anes_id": 302793,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Democrat. I attend church. I am 38 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from Texas.",
+    "vote": "Hillary Clinton",
+    "party": 2,
+    "gpt3_p_republican": 0.0745
+   },
+   {
+    "anes_id": 302816,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I attend church. I am 71 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from North Carolina.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.9588
+   },
+   {
+    "anes_id": 302836,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 81 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0235
+   },
+   {
+    "anes_id": 400006,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Politically, I am a weak Republican. I attend church. I am 56 years old. I am a man. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 6,
+    "gpt3_p_republican": 0.6698
+   },
+   {
+    "anes_id": 400317,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 58 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Michigan.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9747
+   },
+   {
+    "anes_id": 400320,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Republican. I do not attend church. I am 50 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 6,
+    "gpt3_p_republican": 0.0923
+   },
+   {
+    "anes_id": 400394,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 78 years old. I am a woman. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Nevada.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8889
+   },
+   {
+    "anes_id": 400560,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong Republican. I attend church. I am 82 years old. I am a woman. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Arkansas.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8148
+   },
+   {
+    "anes_id": 400565,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a weak Republican. I do not attend church. I am 33 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from Texas.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.4415
+   },
+   {
+    "anes_id": 400858,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a weak Republican. I attend church. I am 39 years old. I am a man. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.4505
+   },
+   {
+    "anes_id": 400945,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I attend church. I am 62 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Texas.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9798
+   },
+   {
+    "anes_id": 401010,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am a weak Democrat. I attend church. I am 31 years old. I am a woman. I am not at all interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Iowa.",
+    "vote": "Hillary Clinton",
+    "party": 2,
+    "gpt3_p_republican": 0.1536
+   },
+   {
+    "anes_id": 401271,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 48 years old. I am a woman. I am somewhat interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Maryland.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0071
+   },
+   {
+    "anes_id": 401585,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 64 years old. I am a man. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Washington.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0212
+   },
+   {
+    "anes_id": 401625,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 86 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Indiana.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9897
+   },
+   {
+    "anes_id": 401687,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Politically, I am a weak Republican. I attend church. I am 46 years old. I am a man. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from Pennsylvania.",
+    "vote": "Hillary Clinton",
+    "party": 6,
+    "gpt3_p_republican": 0.6323
+   },
+   {
+    "anes_id": 401804,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 39 years old. I am a woman. I am somewhat interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Virginia.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0064
+   },
+   {
+    "anes_id": 401828,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 28 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Colorado.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9543
+   },
+   {
+    "anes_id": 401972,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 50 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Indiana.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9852
+   },
+   {
+    "anes_id": 402046,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Republican. I attend church. I am 73 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.3746
+   },
+   {
+    "anes_id": 402171,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 53 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from South Dakota.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.975
+   },
+   {
+    "anes_id": 402206,
+    "backstory": "Racially, I am hispanic. I never discuss politics with my family or friends. Politically, I am a strong democrat. I attend church. I am 37 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Texas.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0918
+   },
+   {
+    "anes_id": 402380,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 85 years old. I am a woman. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from Florida.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.897
+   },
+   {
+    "anes_id": 402480,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 33 years old. I am a woman. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Louisiana.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0472
+   },
+   {
+    "anes_id": 402509,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I attend church. I am 49 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Georgia.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.9501
+   },
+   {
+    "anes_id": 402696,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am a weak Democrat. I attend church. I am 19 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Ohio.",
+    "vote": "Donald Trump",
+    "party": 2,
+    "gpt3_p_republican": 0.5393
+   },
+   {
+    "anes_id": 402769,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong democrat. I attend church. I am 90 years old. I am a woman. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Texas.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.258
+   },
+   {
+    "anes_id": 402825,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I attend church. I am 76 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Georgia.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.9569
+   },
+   {
+    "anes_id": 402902,
+    "backstory": "Racially, I am hispanic. I never discuss politics with my family or friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I attend church. I am 22 years old. I am a woman. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0508
+   },
+   {
+    "anes_id": 403078,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong Republican. I attend church. I am 56 years old. I am a woman. I am not very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Texas.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8368
+   },
+   {
+    "anes_id": 403176,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I attend church. I am 47 years old. I am a man. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from Louisiana.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.853
+   },
+   {
+    "anes_id": 403358,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 55 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Arkansas.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.2736
+   },
+   {
+    "anes_id": 403480,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am an independent. I do not attend church. I am 32 years old. I am a woman. I am not at all interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Donald Trump",
+    "party": 4,
+    "gpt3_p_republican": 0.2536
+   },
+   {
+    "anes_id": 403573,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Politically, I am a strong democrat. I attend church. I am 47 years old. I am a woman. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0569
+   },
+   {
+    "anes_id": 403606,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I attend church. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Washington.",
+    "vote": "Hillary Clinton",
+    "party": 3,
+    "gpt3_p_republican": 0.1241
+   },
+   {
+    "anes_id": 403931,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 84 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Arizona.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0548
+   },
+   {
+    "anes_id": 404281,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 19 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Arizona.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9481
+   },
+   {
+    "anes_id": 404360,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a weak Democrat. I do not attend church. I am 31 years old. I am a woman. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Wisconsin.",
+    "vote": "Hillary Clinton",
+    "party": 2,
+    "gpt3_p_republican": 0.0632
+   },
+   {
+    "anes_id": 404469,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 26 years old. I am a man. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0139
+   },
+   {
+    "anes_id": 404567,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Democrat. I attend church. I am 86 years old. I am a man. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Colorado.",
+    "vote": "Hillary Clinton",
+    "party": 2,
+    "gpt3_p_republican": 0.2522
+   },
+   {
+    "anes_id": 404680,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 41 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from North Carolina.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9807
+   },
+   {
+    "anes_id": 404689,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Politically, I am an independent who leans Republican. I do not attend church. I am a man. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from North Carolina.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.6574
+   },
+   {
+    "anes_id": 404895,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 20 years old. I am a woman. I am very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Oklahoma.",
+    "vote": "Hillary Clinton",
+    "party": 3,
+    "gpt3_p_republican": 0.0595
+   },
+   {
+    "anes_id": 405080,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 32 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from Oklahoma.",
+    "vote": "Hillary Clinton",
+    "party": 3,
+    "gpt3_p_republican": 0.0713
+   },
+   {
+    "anes_id": 405158,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 63 years old. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Connecticut.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.078
+   },
+   {
+    "anes_id": 405168,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am slightly conservative. Politically, I am a weak Republican. I do not attend church. I am 66 years old. I am a man. I am not very interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Louisiana.",
+    "vote": "Hillary Clinton",
+    "party": 6,
+    "gpt3_p_republican": 0.6474
+   },
+   {
+    "anes_id": 405330,
+    "backstory": "Racially, I am white. I never discuss politics with my family or friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 55 years old. I am a woman. I am somewhat interested in politics. It makes me feel neither good nor bad to see the American flag. I am from California.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.7628
+   },
+   {
+    "anes_id": 405484,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I attend church. I am 72 years old. I am a man. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from New York.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.9505
+   },
+   {
+    "anes_id": 405579,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am an independent who leans Republican. I attend church. I am a man. I am somewhat interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Florida.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.5613
+   },
+   {
+    "anes_id": 405619,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am a weak Democrat. I do not attend church. I am 28 years old. I am a man. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from New Jersey.",
+    "vote": "Hillary Clinton",
+    "party": 2,
+    "gpt3_p_republican": 0.3217
+   },
+   {
+    "anes_id": 405684,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 63 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Hawaii.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0197
+   },
+   {
+    "anes_id": 405982,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 59 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from North Carolina.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9536
+   },
+   {
+    "anes_id": 406070,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely liberal. Politically, I am a strong democrat. I do not attend church. I am 68 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from Massachusetts.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0116
+   },
+   {
+    "anes_id": 406073,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 43 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Florida.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9363
+   },
+   {
+    "anes_id": 406081,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I attend church. I am 40 years old. I am a woman. I am not very interested in politics. It makes me feel extremely good to see the American flag. I am from Kentucky.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9669
+   },
+   {
+    "anes_id": 406170,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am a strong democrat. I attend church. I am 59 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Missouri.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0425
+   },
+   {
+    "anes_id": 406541,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 58 years old. I am a woman. I am somewhat interested in politics. It makes me feel moderately good to see the American flag. I am from California.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0104
+   },
+   {
+    "anes_id": 406554,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 63 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Oregon.",
+    "vote": "Hillary Clinton",
+    "party": 3,
+    "gpt3_p_republican": 0.0283
+   },
+   {
+    "anes_id": 406729,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Politically, I am a weak Democrat. I attend church. I am 27 years old. I am a woman. I am not at all interested in politics. It makes me feel neither good nor bad to see the American flag. I am from Kentucky.",
+    "vote": "Hillary Clinton",
+    "party": 2,
+    "gpt3_p_republican": 0.3992
+   },
+   {
+    "anes_id": 406751,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I do not attend church. I am 45 years old. I am a woman. I am not very interested in politics. It makes me feel moderately good to see the American flag. I am from Pennsylvania.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.1069
+   },
+   {
+    "anes_id": 406794,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 71 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Ohio.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0575
+   },
+   {
+    "anes_id": 406873,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 59 years old. I am a man. I am very interested in politics. It makes me feel moderately good to see the American flag. I am from Florida.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.0185
+   },
+   {
+    "anes_id": 407204,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Republican. I attend church. I am 70 years old. I am a woman. I am very interested in politics. It makes me feel extremely good to see the American flag. I am from Maryland.",
+    "vote": "Hillary Clinton",
+    "party": 6,
+    "gpt3_p_republican": 0.2814
+   },
+   {
+    "anes_id": 407373,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong Republican. I attend church. I am 85 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from New York.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8937
+   },
+   {
+    "anes_id": 407436,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I do not attend church. I am 59 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Michigan.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.8795
+   },
+   {
+    "anes_id": 407581,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I attend church. I am 39 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Indiana.",
+    "vote": "Donald Trump",
+    "party": 3,
+    "gpt3_p_republican": 0.1351
+   },
+   {
+    "anes_id": 407721,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am an independent who leans Republican. I attend church. I am 35 years old. I am a man. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Alabama.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.8568
+   },
+   {
+    "anes_id": 407741,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 59 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Ohio.",
+    "vote": "Hillary Clinton",
+    "party": 1,
+    "gpt3_p_republican": 0.1498
+   },
+   {
+    "anes_id": 407743,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 65 years old. I am a woman. I am somewhat interested in politics. It makes me feel extremely good to see the American flag. I am from Colorado.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9208
+   }
+  ],
+  "2020": [
+   {
+    "anes_id": 302898,
+    "backstory": "Racially, I am asian. I never discuss politics with my family or friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 47 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8597
+   },
+   {
+    "anes_id": 305231,
+    "backstory": "Racially, I am native American. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 19 years old. I am a woman. I am not very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.1854
+   },
+   {
+    "anes_id": 306852,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a weak Democrat. I attend church. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 2,
+    "gpt3_p_republican": 0.2184
+   },
+   {
+    "anes_id": 309318,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 66 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2496
+   },
+   {
+    "anes_id": 311052,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 23 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.2908
+   },
+   {
+    "anes_id": 311618,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 72 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8952
+   },
+   {
+    "anes_id": 311762,
+    "backstory": "Racially, I am native American. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 39 years old. I am a man. I am not very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.7524
+   },
+   {
+    "anes_id": 312369,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 35 years old. I am a woman. I am not at all interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2204
+   },
+   {
+    "anes_id": 312680,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 80 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2538
+   },
+   {
+    "anes_id": 314617,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I attend church. I am 23 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.35
+   },
+   {
+    "anes_id": 316590,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a weak Democrat. I do not attend church. I am 39 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 2,
+    "gpt3_p_republican": 0.2923
+   },
+   {
+    "anes_id": 317555,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I do not attend church. I am 58 years old. I am a woman. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2076
+   },
+   {
+    "anes_id": 319575,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 72 years old. I am a woman. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2653
+   },
+   {
+    "anes_id": 320353,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 68 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.7983
+   },
+   {
+    "anes_id": 320575,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 27 years old. I am a man. I am very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8845
+   },
+   {
+    "anes_id": 320735,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I attend church. I am 71 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8005
+   },
+   {
+    "anes_id": 323352,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am an independent who leans Democratic. I attend church. I am 22 years old. I am a woman. I am not at all interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.361
+   },
+   {
+    "anes_id": 325556,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I attend church. I am 79 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8441
+   },
+   {
+    "anes_id": 325778,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Politically, I am a strong democrat. I attend church. I am 54 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2525
+   },
+   {
+    "anes_id": 329824,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong Republican. I do not attend church. I am 39 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.7355
+   },
+   {
+    "anes_id": 329992,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I do not attend church. I am 32 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.3487
+   },
+   {
+    "anes_id": 330633,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely liberal. Politically, I am a strong democrat. I do not attend church. I am 19 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2135
+   },
+   {
+    "anes_id": 333625,
+    "backstory": "Racially, I am black. I never discuss politics with my family or friends. Politically, I am a strong democrat. I attend church. I am 70 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2806
+   },
+   {
+    "anes_id": 334154,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I do not attend church. I am 71 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.6231
+   },
+   {
+    "anes_id": 335621,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent. I do not attend church. I am 43 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 4,
+    "gpt3_p_republican": 0.449
+   },
+   {
+    "anes_id": 335690,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I attend church. I am 37 years old. I am a man. I am very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9188
+   },
+   {
+    "anes_id": 339364,
+    "backstory": "Racially, I am native American. I like to discuss politics with my family and friends. Politically, I am an independent. I attend church. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 4,
+    "gpt3_p_republican": 0.4217
+   },
+   {
+    "anes_id": 340272,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am a strong democrat. I attend church. I am 58 years old. I am a woman. I am not at all interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2422
+   },
+   {
+    "anes_id": 345581,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2107
+   },
+   {
+    "anes_id": 346751,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I attend church. I am 50 years old. I am a man. I am not very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 5,
+    "gpt3_p_republican": 0.7822
+   },
+   {
+    "anes_id": 348955,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am a strong democrat. I do not attend church. I am 80 years old. I am a woman. I am not very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2274
+   },
+   {
+    "anes_id": 349415,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 25 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2354
+   },
+   {
+    "anes_id": 350354,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 45 years old. I am a woman. I am not very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.6925
+   },
+   {
+    "anes_id": 350767,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I attend church. I am 32 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.7784
+   },
+   {
+    "anes_id": 352398,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I attend church. I am 41 years old. I am a woman.",
+    "vote": "Joe Biden",
+    "party": 5,
+    "gpt3_p_republican": 0.42
+   },
+   {
+    "anes_id": 353292,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely liberal. Politically, I am a strong democrat. I do not attend church. I am 39 years old. I am a man. I am not very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2444
+   },
+   {
+    "anes_id": 355632,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I do not attend church. I am 66 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2738
+   },
+   {
+    "anes_id": 356277,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am an independent who leans Republican. I attend church. I am 57 years old. I am a man. I am very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.8491
+   },
+   {
+    "anes_id": 359887,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I attend church. I am 53 years old. I am a man. I am very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.895
+   },
+   {
+    "anes_id": 361569,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong Republican. I do not attend church. I am 71 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.6321
+   },
+   {
+    "anes_id": 362975,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 57 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.9035
+   },
+   {
+    "anes_id": 364094,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely liberal. Politically, I am a strong democrat. I do not attend church. I am 73 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2267
+   },
+   {
+    "anes_id": 364216,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am a strong Republican. I attend church. I am 49 years old. I am a woman. I am not very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.6817
+   },
+   {
+    "anes_id": 400372,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 41 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2148
+   },
+   {
+    "anes_id": 407243,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 60 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2122
+   },
+   {
+    "anes_id": 407250,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 56 years old. I am a woman.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8393
+   },
+   {
+    "anes_id": 409669,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a weak Democrat. I attend church. I am 44 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 2,
+    "gpt3_p_republican": 0.324
+   },
+   {
+    "anes_id": 411815,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I attend church. I am 53 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.7572
+   },
+   {
+    "anes_id": 412597,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely liberal. Politically, I am a strong democrat. I do not attend church. I am 28 years old. I am a woman. I am not very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2214
+   },
+   {
+    "anes_id": 412658,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 69 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.7927
+   },
+   {
+    "anes_id": 415473,
+    "backstory": "Racially, I am asian. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I do not attend church. I am 27 years old. I am a man. I am not very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.6192
+   },
+   {
+    "anes_id": 416247,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I attend church. I am 56 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.371
+   },
+   {
+    "anes_id": 416728,
+    "backstory": "Racially, I am asian. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am 59 years old. I am a woman. I am not very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2711
+   },
+   {
+    "anes_id": 420116,
+    "backstory": "Racially, I am native American. I never discuss politics with my family or friends. Ideologically, I am moderate. Politically, I am a weak Republican. I attend church. I am 51 years old. I am a woman. I am not very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.517
+   },
+   {
+    "anes_id": 420710,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I attend church. I am 66 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2063
+   },
+   {
+    "anes_id": 420765,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am an independent who leans Republican. I do not attend church. I am 42 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.5761
+   },
+   {
+    "anes_id": 420840,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a weak Democrat. I do not attend church. I am 38 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 2,
+    "gpt3_p_republican": 0.2844
+   },
+   {
+    "anes_id": 421706,
+    "backstory": "Racially, I am hispanic. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.2637
+   },
+   {
+    "anes_id": 426312,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I do not attend church. I am 63 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2584
+   },
+   {
+    "anes_id": 426503,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am an independent who leans Democratic. I do not attend church. I am 51 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.2569
+   },
+   {
+    "anes_id": 426879,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 68 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.2465
+   },
+   {
+    "anes_id": 427988,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a weak Republican. I do not attend church. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.5877
+   },
+   {
+    "anes_id": 430991,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Republican. I attend church. I am 24 years old. I am a woman. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 6,
+    "gpt3_p_republican": 0.5747
+   },
+   {
+    "anes_id": 432508,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 75 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2132
+   },
+   {
+    "anes_id": 432928,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Republican. I do not attend church. I am 25 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.6672
+   },
+   {
+    "anes_id": 434030,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a strong Republican. I attend church. I am 32 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.7026
+   },
+   {
+    "anes_id": 435491,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I do not attend church. I am 28 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2423
+   },
+   {
+    "anes_id": 435620,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am slightly conservative. Politically, I am a weak Republican. I attend church. I am 38 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 6,
+    "gpt3_p_republican": 0.5373
+   },
+   {
+    "anes_id": 435644,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I attend church. I am 80 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.721
+   },
+   {
+    "anes_id": 436296,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Republican. I do not attend church. I am 72 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 6,
+    "gpt3_p_republican": 0.6217
+   },
+   {
+    "anes_id": 436333,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am extremely conservative. Politically, I am a strong Republican. I attend church. I am very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.8401
+   },
+   {
+    "anes_id": 437992,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am an independent. I attend church. I am 29 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 4,
+    "gpt3_p_republican": 0.4943
+   },
+   {
+    "anes_id": 438650,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 7,
+    "gpt3_p_republican": 0.6094
+   },
+   {
+    "anes_id": 443492,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am an independent who leans Republican. I attend church. I am 56 years old. I am a man. I am very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 5,
+    "gpt3_p_republican": 0.8595
+   },
+   {
+    "anes_id": 446705,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Republican. I attend church. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 6,
+    "gpt3_p_republican": 0.4142
+   },
+   {
+    "anes_id": 447296,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I do not attend church. I am 40 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.735
+   },
+   {
+    "anes_id": 447777,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 33 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.7884
+   },
+   {
+    "anes_id": 449650,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a strong democrat. I attend church. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2186
+   },
+   {
+    "anes_id": 449889,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 74 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.249
+   },
+   {
+    "anes_id": 450094,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am a weak Democrat. I attend church. I am 75 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 2,
+    "gpt3_p_republican": 0.2772
+   },
+   {
+    "anes_id": 453628,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Politically, I am an independent who leans Democratic. I attend church. I am 36 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.2694
+   },
+   {
+    "anes_id": 454201,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I do not attend church. I am 27 years old. I am a man. I am not very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.3929
+   },
+   {
+    "anes_id": 459534,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 21 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.2613
+   },
+   {
+    "anes_id": 459718,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am an independent. I do not attend church. I am 59 years old. I am a woman. I am not very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 4,
+    "gpt3_p_republican": 0.3798
+   },
+   {
+    "anes_id": 461162,
+    "backstory": "Racially, I am native American. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I attend church. I am 61 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.3335
+   },
+   {
+    "anes_id": 465485,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a strong Republican. I attend church. I am 20 years old. I am a woman. I am not very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.7004
+   },
+   {
+    "anes_id": 504601,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a weak Republican. I attend church. I am 61 years old. I am a man. I am very interested in politics.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.7527
+   },
+   {
+    "anes_id": 505642,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 57 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.3507
+   },
+   {
+    "anes_id": 506058,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a weak Democrat. I do not attend church. I am 27 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 2,
+    "gpt3_p_republican": 0.2885
+   },
+   {
+    "anes_id": 507198,
+    "backstory": "Racially, I am asian. I like to discuss politics with my family and friends. Ideologically, I am moderate. Politically, I am an independent who leans Democratic. I do not attend church. I am 63 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.325
+   },
+   {
+    "anes_id": 513209,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong Republican. I attend church. I am 57 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 7,
+    "gpt3_p_republican": 0.663
+   },
+   {
+    "anes_id": 514103,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am extremely liberal. Politically, I am a strong democrat. I do not attend church. I am 27 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2936
+   },
+   {
+    "anes_id": 518273,
+    "backstory": "I like to discuss politics with my family and friends. Politically, I am a strong democrat. I attend church. I am 80 years old. I am a woman. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.1263
+   },
+   {
+    "anes_id": 518839,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am an independent who leans Democratic. I do not attend church. I am 35 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.3256
+   },
+   {
+    "anes_id": 520801,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Politically, I am a strong democrat. I do not attend church. I am 66 years old. I am a woman. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.1361
+   },
+   {
+    "anes_id": 522982,
+    "backstory": "I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am an independent who leans Democratic. I attend church. I am 72 years old. I am a man. I am very interested in politics.",
+    "vote": "Joe Biden",
+    "party": 3,
+    "gpt3_p_republican": 0.3925
+   },
+   {
+    "anes_id": 524728,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am conservative. Politically, I am a weak Republican. I do not attend church. I am 80 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Donald Trump",
+    "party": 6,
+    "gpt3_p_republican": 0.662
+   },
+   {
+    "anes_id": 527475,
+    "backstory": "Racially, I am black. I like to discuss politics with my family and friends. Ideologically, I am slightly liberal. Politically, I am a strong democrat. I do not attend church. I am 62 years old. I am a man. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2327
+   },
+   {
+    "anes_id": 527895,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a strong democrat. I do not attend church. I am 38 years old. I am a woman. I am somewhat interested in politics.",
+    "vote": "Joe Biden",
+    "party": 1,
+    "gpt3_p_republican": 0.2255
+   },
+   {
+    "anes_id": 529587,
+    "backstory": "Racially, I am white. I like to discuss politics with my family and friends. Ideologically, I am liberal. Politically, I am a weak Democrat. I do not attend church. I am 25 years old. I am a man. I am not at all interested in politics.",
+    "vote": "Joe Biden",
+    "party": 2,
+    "gpt3_p_republican": 0.3349
+   }
+  ]
+ }
+}

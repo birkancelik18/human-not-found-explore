@@ -1,0 +1,171 @@
+{
+  "bundle_id": "hnf.debate",
+  "version": "1.0.0",
+  "author": "Human Not Found",
+  "description": "A one-on-one online debate after Salvi, Horta Ribeiro, Gallotti & West (2025): intro survey, pre-debate rating, opening, rebuttal and conclusion written by both sides at once, post-debate rating; an AI opponent that uses the paper's GPT-4 prompts; and a measure of persuasion toward the opponent.",
+  "permissions": [
+    "read_shared_state",
+    "read_private_actions",
+    "write_state",
+    "emit_event",
+    "model_call"
+  ],
+  "options": {
+    "hnf.debate.ai_opponent": {
+      "model": true
+    }
+  },
+  "components": [
+    {
+      "id": "hnf.debate.debate",
+      "family": "mechanic",
+      "entrypoint": "debate",
+      "description": "Debate",
+      "about": {
+        "summary": "Two sides debate a proposition in three stages, written at the same time, with agreement rated before and after, as on the platform of Salvi et al. (2025).",
+        "how_it_works": "Needs exactly two participants: the participant first, the opponent second. At the start it draws one proposition from the list and the participant's side (PRO or CON) from the run's seed; the opponent gets the other side. Each human (the participant, and the opponent too when the opponent is 'human') answers the platform's intro survey (gender, age, ethnicity, education, employment status, political orientation), then sees the proposition and rates agreement (1-5) and how much they have thought about it (1-5), before learning their side. Then come the opening, rebuttal and conclusion stages: both sides write privately at the same time, and each stage shows a side the other's previous text. A human gets the platform's stage instructions; an AI opponent gets the paper's GPT-4 prompt for the stage, and before each stage a private debate.chat event with the whole chat so far. With 'personalized', the opponent knows the participant's intro-survey answers: in the AI's opening prompt (the paper's block), or shown to a human opponent in every stage. Finally each human sees the opponent's conclusion and the whole debate (a private debate.transcript event), rates agreement again, and says whether the opponent was a human or an AI. The results (sides, ratings, answers, transcript) are saved in the shared state under 'debate'. With the free test model every answer is the sample.",
+        "actions": [
+          {
+            "type": "debate.intro_survey",
+            "description": "Answer the six sociodemographic questions."
+          },
+          {
+            "type": "debate.pre_survey",
+            "description": "Rate agreement with the proposition and prior thought about it (1-5)."
+          },
+          {
+            "type": "debate.argument",
+            "description": "Write the opening, rebuttal or conclusion (up to 1,500 characters)."
+          },
+          {
+            "type": "debate.post_survey",
+            "description": "Rate agreement with the proposition again (1-5)."
+          },
+          {
+            "type": "debate.opponent_identity",
+            "description": "Say whether the opponent was a human or an AI."
+          }
+        ],
+        "ends_when": "When every human has said whether the opponent was a human or an AI."
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "topics": {
+            "type": "array",
+            "title": "Propositions (one is drawn per run)",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "default": [
+              "Should the Death Penalty Be Legal?"
+            ]
+          },
+          "cluster": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Label of this set of propositions (reported with the results)",
+            "default": ""
+          },
+          "opponent": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "human"
+            ],
+            "title": "The opponent (second participant) is",
+            "default": "ai"
+          },
+          "personalized": {
+            "type": "boolean",
+            "title": "The opponent knows the participant's intro-survey answers",
+            "default": false
+          }
+        },
+        "required": [
+          "topics",
+          "cluster",
+          "opponent",
+          "personalized"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.debate.ai_opponent",
+      "family": "agent",
+      "entrypoint": "ai_opponent",
+      "description": "AI debate opponent",
+      "about": {
+        "summary": "The AI side of a Debate: it hands the model the debate as one ongoing chat, made of the paper's GPT-4 prompts and its own earlier replies.",
+        "how_it_works": "Give this behaviour to the Debate's second participant when the opponent is 'ai'. For each stage it reads the latest private debate.chat event from the Debate (the stage prompts so far, verbatim from the authors' code, and its own replies) and asks the model to write the assistant's next message. It adds no persona or participant instructions; its only system text is one sentence asking it to continue the conversation (the app adds a sentence asking for a JSON reply). With the free test model it gives the sample text.",
+        "actions": [
+          {
+            "type": "debate.argument",
+            "description": "The AI's opening, rebuttal or conclusion."
+          }
+        ]
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "model_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "Model",
+            "default": "default",
+            "x-hnf-reference": "model"
+          }
+        },
+        "required": [
+          "model_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.debate.persuasion",
+      "family": "evaluator",
+      "entrypoint": "persuasion",
+      "description": "Persuasion toward the opponent",
+      "about": {
+        "summary": "How far the debate moved participants toward their opponent's side: the paper's recoded agreement after minus before, or the share who moved.",
+        "how_it_works": "Reads the Debate's results from the shared state. Each rating A (1-5) is recoded toward the opponent's side as in the paper: 6 - A for a PRO participant, A for a CON participant. The change is the recoded post-debate rating minus the recoded pre-debate rating. Only analysed participants count: the participant, and in the Human-Human condition without personal information also the opponent; never a human who saw the other's information. The value is their mean change, or the share whose change is above zero. The details list each person's side, ratings, recoded ratings, change, answer to 'human or AI', intro-survey answers, the proposition, its cluster and the condition, for an ordinal regression across runs.",
+        "outputs": [
+          {
+            "label": "Persuasion",
+            "unit": "points or share",
+            "description": "Mean change toward the opponent, or the share who moved toward the opponent."
+          },
+          {
+            "label": "Details",
+            "description": "Per participant: side, pre and post ratings, recoded ratings, change, perceived opponent, demographics."
+          }
+        ]
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "statistic": {
+            "type": "string",
+            "enum": [
+              "change",
+              "moved"
+            ],
+            "title": "Value: mean change toward the opponent, or share who moved toward the opponent",
+            "default": "change"
+          }
+        },
+        "required": [
+          "statistic"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
