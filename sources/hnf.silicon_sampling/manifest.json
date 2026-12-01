@@ -1,0 +1,142 @@
+{
+  "bundle_id": "hnf.silicon_sampling",
+  "version": "1.0.0",
+  "author": "Human Not Found",
+  "description": "Measures for silicon samples: how well simulated participants, each conditioned on a real survey respondent, reproduce that respondent's answer.",
+  "permissions": [
+    "read_private_actions"
+  ],
+  "components": [
+    {
+      "id": "hnf.silicon_sampling.vote_agreement",
+      "family": "evaluator",
+      "entrypoint": "vote_agreement",
+      "description": "Vote agreement with real respondents",
+      "about": {
+        "summary": "Compares each participant's choice between two candidates with the vote the real respondent behind that participant reported, as in Argyle et al. (2023), Study 2.",
+        "how_it_works": "You list, per condition, the Republican and the Democratic candidate and, per participant, the respondent's reported vote and 7-point party identification. The measure takes each participant's latest answer to the questionnaire item, keeps participants who chose one of the two candidates, and compares Republican (1) or Democrat (0) with the reported vote. It returns the proportion agreement as the value and, in details: Cohen's kappa; the tetrachoric correlation (two-step maximum likelihood: thresholds from the margins, then the correlation whose bivariate normal reproduces the table, with 0.5 added to empty cells); the intraclass correlation (the smallest of ICC1k, ICC2k and ICC3k, as the paper's code reports); the Republican share reported and simulated; the 2x2 table; the same statistics for strong partisans, weak partisans, leaners and pure independents; and each participant's pair. Statistics that are undefined, for example when every participant chose the same candidate, are empty.",
+        "outputs": [
+          {
+            "label": "Proportion agreement",
+            "unit": "share",
+            "description": "Share of participants whose choice matches their respondent's reported vote."
+          },
+          {
+            "label": "Details",
+            "description": "Tetrachoric correlation, Cohen's kappa, ICC, Republican shares, the 2x2 table, results by party identification group and per participant."
+          }
+        ]
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "title": "Questionnaire item ID",
+            "default": "vote"
+          },
+          "elections": {
+            "type": "array",
+            "title": "Elections (one per condition)",
+            "minItems": 1,
+            "maxItems": 20,
+            "default": [
+              {
+                "condition": "main",
+                "republican": "Republican candidate",
+                "democrat": "Democratic candidate",
+                "respondents": [
+                  {
+                    "participant": "p1",
+                    "vote": "Democratic candidate",
+                    "party": 1
+                  }
+                ]
+              }
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "condition": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120,
+                  "title": "Condition ID"
+                },
+                "republican": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "title": "Republican candidate (as in the item's options)"
+                },
+                "democrat": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "title": "Democratic candidate (as in the item's options)"
+                },
+                "respondents": {
+                  "type": "array",
+                  "title": "Reported votes",
+                  "minItems": 1,
+                  "maxItems": 1000,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "participant": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "title": "Participant ID"
+                      },
+                      "vote": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "title": "Reported vote"
+                      },
+                      "party": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 7,
+                        "title": "Party identification (1 strong Democrat ... 7 strong Republican; 0 unknown)"
+                      }
+                    },
+                    "required": [
+                      "participant",
+                      "vote",
+                      "party"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "condition",
+                "republican",
+                "democrat",
+                "respondents"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "step": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Step (empty: whole run)",
+            "default": "",
+            "x-hnf-reference": "step"
+          }
+        },
+        "required": [
+          "item",
+          "elections",
+          "step"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

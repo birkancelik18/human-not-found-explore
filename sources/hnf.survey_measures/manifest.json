@@ -1,8 +1,8 @@
 {
   "bundle_id": "hnf.survey_measures",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Human Not Found",
-  "description": "Measures computed from questionnaire answers: item contrast (e.g. truth discernment), answer-key accuracy, weight of advice, and change between steps.",
+  "description": "Measures computed from questionnaire answers: item contrast (e.g. truth discernment), answer-key accuracy, weight of advice, and change between steps, and the median and spread of numeric answers against a true value.",
   "permissions": [
     "read_shared_state",
     "read_private_actions"
@@ -287,6 +287,76 @@
           "target",
           "before_step",
           "after_step"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.survey_measures.numeric_spread",
+      "family": "evaluator",
+      "entrypoint": "numeric_spread",
+      "description": "Numeric spread against the truth",
+      "about": {
+        "summary": "For estimation questions with a known answer: the median and interquartile range (IQR) of the answers to each item, also divided by the true answer, as in wisdom-of-crowds studies.",
+        "how_it_works": "Uses each participant's latest questionnaire answers in the step. For every item with a true value, takes the numeric answers and computes the median and the IQR (75th minus 25th percentile, linear interpolation), each also divided by the true value, and the share of answers exactly equal to it. The value is that share averaged over items: near 1 means the crowd answers the truth with almost no spread.",
+        "outputs": [
+          {
+            "label": "Share exactly true",
+            "unit": "share",
+            "description": "Mean over items of the share of answers equal to the true value."
+          },
+          {
+            "label": "Details",
+            "description": "Per item: n, truth, median, IQR, median/truth, IQR/truth."
+          }
+        ]
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "truth": {
+            "type": "array",
+            "title": "True answers",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "title": "Item ID"
+                },
+                "value": {
+                  "type": "number",
+                  "title": "True value"
+                }
+              },
+              "required": [
+                "item",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "default": [
+              {
+                "item": "q1",
+                "value": 1
+              }
+            ]
+          },
+          "step": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Step (empty: whole run)",
+            "default": "",
+            "x-hnf-reference": "step"
+          }
+        },
+        "required": [
+          "truth",
+          "step"
         ],
         "additionalProperties": false
       }

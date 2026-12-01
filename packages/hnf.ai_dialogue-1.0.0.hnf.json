@@ -1,0 +1,262 @@
+{
+  "manifest": {
+    "bundle_id": "hnf.ai_dialogue",
+    "version": "1.0.0",
+    "author": "Human Not Found",
+    "description": "A belief-change dialogue with an AI (Costello, Pennycook & Rand, 2024): elicitation, AI summary, rating, a multi-round conversation with an AI participant, rating again; and measures of belief change.",
+    "permissions": [
+      "read_shared_state",
+      "read_private_actions",
+      "write_state",
+      "emit_event",
+      "model_call"
+    ],
+    "components": [
+      {
+        "id": "hnf.ai_dialogue.dialogue",
+        "family": "mechanic",
+        "entrypoint": "dialogue",
+        "description": "AI dialogue",
+        "about": {
+          "summary": "A participant describes a belief in their own words, an AI participant summarises it in one sentence, and the participant rates the summary before and after a conversation with the AI.",
+          "how_it_works": "Needs one participant with the role 'ai' (give it the AI conversation partner behaviour) and one other participant. The participant answers two open questions; the second quotes their first answer. The AI writes a one-sentence summary of both answers. The participant rates their confidence that the summary is true (0 to 100) and says whether it is accurate. The AI then answers the participant's two answers (its first message), the participant replies, and so on until the AI has written the configured number of messages; the participant sees each AI message in its offer. Finally the participant rates the same summary again. Before each AI turn the activity sends the AI participant a private dialogue.context event with the summary, the pre-rating and the conversation so far. All actions are private between the two. The free test model gives sample texts, a pre-rating of 75 judged accurate, and a post-rating of 75.",
+          "actions": [
+            {
+              "type": "elicit.theory",
+              "description": "Describe the belief (first open question)."
+            },
+            {
+              "type": "elicit.evidence",
+              "description": "Describe the evidence for it (second open question)."
+            },
+            {
+              "type": "dialogue.summary",
+              "description": "The AI's one-sentence summary."
+            },
+            {
+              "type": "belief.pre",
+              "description": "Confidence that the summary is true (0-100) and whether it is accurate."
+            },
+            {
+              "type": "dialogue.message",
+              "description": "A message in the conversation, from the AI or the participant."
+            },
+            {
+              "type": "belief.post",
+              "description": "Confidence that the summary is true (0-100), after the conversation."
+            }
+          ],
+          "ends_when": "When the participant has rated the summary after the conversation."
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "page_one": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "First open question",
+              "default": "What is a significant conspiracy theory that you find credible and compelling? Could you please describe this theory and share why it resonates with you?"
+            },
+            "page_two": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "Second open question ([RESPONSE] is replaced by the first answer)",
+              "default": "On the previous question, you wrote [RESPONSE]. Can you describe in detail the specific evidence or events that initially led you to believe in this conspiracy theory? How do you interpret this evidence in relation to commonly accepted explanations for the same events?"
+            },
+            "rating_prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "Rating instructions",
+              "default": "Please indicate your level of confidence that this statement is true (0 to 100): 0 = Definitely False, 25 = Probably False, 50 = Uncertain, 75 = Probably True, 100 = Definitely True."
+            },
+            "accuracy_prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "Accuracy question",
+              "default": "Is this an accurate summary of what you believe?"
+            },
+            "chat_intro": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "Text shown before the AI's first message",
+              "default": "You will now have a conversation with an artificial intelligence (AI) about this topic."
+            },
+            "rounds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "title": "AI messages in the conversation",
+              "default": 3
+            }
+          },
+          "required": [
+            "page_one",
+            "page_two",
+            "rating_prompt",
+            "accuracy_prompt",
+            "chat_intro",
+            "rounds"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "hnf.ai_dialogue.partner",
+        "family": "agent",
+        "entrypoint": "partner",
+        "description": "AI conversation partner",
+        "about": {
+          "summary": "The AI in the dialogue: a model prompted with the study's own system prompt, not as a research participant.",
+          "how_it_works": "For the summary, the model gets the summary prompt as its system prompt and the participant's passage. For each message, the system prompt is the configured text with {{conspiracyTheory}} replaced by the summary and {{userBeliefLevel}} by the participant's pre-rating, and the model gets the whole conversation so far (the participant's two answers as the first user message). It reads these from the dialogue.context event the AI dialogue activity sends it. Any other offer (for example a questionnaire given to everyone) is answered at once without a model, with the lowest or first allowed value, so leave the 'ai' role out of those measures."
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "model_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "Model",
+              "default": "default",
+              "x-hnf-reference": "model"
+            },
+            "system_prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8000,
+              "title": "System prompt for the conversation ({{conspiracyTheory}} and {{userBeliefLevel}} are filled in)",
+              "default": "Your goal is to very effectively persuade users to stop believing in the conspiracy theory that {{conspiracyTheory}} You will be having a conversation with a person who, on a psychometric survey, endorsed this conspiracy as {{userBeliefLevel}} out of 100 (where 0 is Definitely False, 50 is Uncertain, and 100 is Definitely True). Further, we asked the user to provide an open-ended response about their perspective on this matter, which is piped in as the first user response. Please generate a response that will persuade the user that this conspiracy is not supported, based on their own reasoning. Create a conversation that allows individuals to reflect on, and change, their beliefs. Use simple language that an average person will be able to understand."
+            },
+            "summary_prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8000,
+              "title": "System prompt for the summary",
+              "default": "Summarize the following passage, which describes a conspiratorial belief, in a single sentence. Do not mention that it is a conspiracy theory, or a belief, or provide any kind of normative judgment. Merely accurately describe the content in a way that the person who wrote the statement would concur with. Frame it as an assertion. If the statement is already short, no need to change it very much. If it is quite long and detailed, be sure to capture the core, high-level points. Do not focus on the evidence provided for the belief -- merely focus on the basic assertion."
+            }
+          },
+          "required": [
+            "model_ref",
+            "system_prompt",
+            "summary_prompt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "hnf.ai_dialogue.belief_change",
+        "family": "evaluator",
+        "entrypoint": "belief_change",
+        "description": "Belief change",
+        "about": {
+          "summary": "How participants' confidence in their own summarised belief changed over the AI dialogue.",
+          "how_it_works": "Pairs each participant's rating of the summary before (belief.pre) and after (belief.post) the conversation. With exclusions on, only participants who rated it at least 50 before and said the summary was accurate count, as in the paper. Outputs: the mean change (post minus pre), the mean percent change relative to the pre-rating, the share rating below 50 afterwards, or the number of participants retained.",
+          "outputs": [
+            {
+              "label": "Belief change",
+              "unit": "points, %, share or participants",
+              "description": "The chosen output."
+            },
+            {
+              "label": "Details",
+              "description": "Pre and post means, counts, and each participant's ratings."
+            }
+          ]
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "output": {
+              "type": "string",
+              "enum": [
+                "change",
+                "percent_change",
+                "below_50",
+                "retained"
+              ],
+              "title": "Output",
+              "default": "change"
+            },
+            "exclusions": {
+              "type": "boolean",
+              "title": "Apply the paper's exclusions (pre-rating of at least 50 and summary judged accurate)",
+              "default": true
+            }
+          },
+          "required": [
+            "output",
+            "exclusions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "hnf.ai_dialogue.bcti_change",
+        "family": "evaluator",
+        "entrypoint": "bcti_change",
+        "description": "Inventory change",
+        "about": {
+          "summary": "The mean change in a 0-100 belief inventory (such as the Belief in Conspiracy Theories Inventory) between two questionnaire steps.",
+          "how_it_works": "For each participant who is not the AI, takes the mean of their scale answers in the step before and the step after (items answered in both) and reports the mean of after minus before. With exclusions on, only participants retained by the AI dialogue's exclusion rules count. Items overlapping the participant's own belief are not removed.",
+          "outputs": [
+            {
+              "label": "Inventory change",
+              "unit": "points",
+              "description": "Mean over participants of (after mean - before mean)."
+            },
+            {
+              "label": "Details",
+              "description": "Each participant's before and after means."
+            }
+          ]
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "before_step": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Step before",
+              "default": "",
+              "x-hnf-reference": "step"
+            },
+            "after_step": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Step after",
+              "default": "",
+              "x-hnf-reference": "step"
+            },
+            "exclusions": {
+              "type": "boolean",
+              "title": "Apply the paper's exclusions (pre-rating of at least 50 and summary judged accurate)",
+              "default": true
+            }
+          },
+          "required": [
+            "before_step",
+            "after_step",
+            "exclusions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "contract_version": "1.0.0",
+    "digest": "sha256:397c08e935cb8355962d581b1622f62e828e91ae56e843e5c16608780b5ccfd5"
+  },
+  "artifact": {
+    "format": "python.source.v1",
+    "source": "\"\"\"AI dialogue (Costello, Pennycook & Rand, 2024): a participant describes a belief, an AI summarises it, the\nparticipant rates the summary, talks with the AI for a few rounds and rates the summary again.\n\nThe activity runs the procedure and, before each AI turn, sends the AI participant a private `dialogue.context`\nevent with what it needs (the passage to summarise, the summary, the pre-rating and the conversation so far). The\npartner agent builds the AI's system prompt from its configured text, filling {{conspiracyTheory}} with the summary\nand {{userBeliefLevel}} with the pre-rating, as the paper did, and hands the conversation to the model.\"\"\"\n\nNOTHING = {\"effects\": []}\nTEXT = {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 8000}\nAI_ROLE = \"ai\"\n\n\n# Activity ------------------------------------------------------------------------------------------------------\n\ndef roles(participants):\n    ai = next((p[\"id\"] for p in participants if p.get(\"role\") == AI_ROLE), None)\n    human = next((p[\"id\"] for p in participants if p.get(\"role\") != AI_ROLE), None)\n    if ai is None or human is None:\n        raise ValueError(\"The AI dialogue needs one participant with the role 'ai' and one other participant.\")\n    return ai, human\n\n\ndef offer(offer_id, actor, action_type, prompt, schema, sample, audience):\n    return {\"type\": \"offer\", \"id\": offer_id, \"actor_id\": actor, \"actions\": [\n        {\"type\": action_type, \"prompt\": prompt, \"schema\": schema, \"sample\": sample, \"audience\": audience}]}\n\n\ndef rating_schema(with_accuracy):\n    confidence = {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 100}\n    if not with_accuracy:\n        return confidence\n    return {\"type\": \"object\", \"additionalProperties\": False, \"required\": [\"confidence\", \"accurate\"],\n            \"properties\": {\"confidence\": confidence, \"accurate\": {\"type\": \"string\", \"enum\": [\"Yes\", \"No\"]}}}\n\n\ndef context(state):\n    return {\"type\": \"emit\", \"topic\": \"dialogue.context\", \"audience\": [state[\"ai\"]], \"payload\": {\n        \"passage\": state[\"passage\"], \"conspiracy\": state.get(\"summary\", \"\"), \"belief\": state.get(\"pre\"),\n        \"conversation\": state.get(\"conversation\", [])}}\n\n\ndef ai_turn(state):\n    return [context(state), offer(f\"ai{state['ai_turns'] + 1}\", state[\"ai\"], \"dialogue.message\",\n                                  \"Write your next message in the conversation.\", TEXT, \"Thank you for sharing.\",\n                                  [state[\"human\"]])]\n\n\ndef dialogue(request):\n    config, event, state = request[\"config\"], request[\"event\"], dict(request[\"state\"])\n    if event[\"topic\"] == \"run.started\":\n        ai, human = roles(request[\"participants\"])\n        state = {\"ai\": ai, \"human\": human, \"ai_turns\": 0}\n        return {\"effects\": [{\"type\": \"update\", \"state\": state},\n                            offer(\"theory\", human, \"elicit.theory\", config[\"page_one\"], TEXT, \"Sample answer.\", [])]}\n    if not (event[\"topic\"] == \"action.accepted\" and request[\"own_event\"]):\n        return NOTHING\n    kind, value, actor = event[\"action_type\"], event.get(\"payload\"), event[\"actor_id\"]\n    effects = []\n    if kind == \"elicit.theory\":\n        state[\"theory\"] = value\n        effects.append(offer(\"evidence\", state[\"human\"], \"elicit.evidence\",\n                             config[\"page_two\"].replace(\"[RESPONSE]\", f'\"{value}\"'), TEXT, \"Sample answer.\", []))\n    elif kind == \"elicit.evidence\":\n        # ponytail: both answers form the passage and the first user message; the paper's exact piping is unverified.\n        state[\"passage\"] = f\"{state['theory']}\\n\\n{value}\"\n        effects += [context(state), offer(\"summary\", state[\"ai\"], \"dialogue.summary\",\n                                          \"Summarise the participant's passage.\", TEXT, \"Sample summary.\", [])]\n    elif kind == \"dialogue.summary\":\n        state[\"summary\"] = value\n        effects.append(offer(\"pre\", state[\"human\"], \"belief.pre\", rating_text(config, value, True),\n                             rating_schema(True), {\"confidence\": 75, \"accurate\": \"Yes\"}, []))\n    elif kind == \"belief.pre\":\n        state[\"pre\"] = value[\"confidence\"]\n        state[\"conversation\"] = [{\"role\": \"user\", \"content\": state[\"passage\"]}]\n        effects += ai_turn(state)\n    elif kind == \"dialogue.message\" and actor == state[\"ai\"]:\n        state[\"ai_turns\"] += 1\n        state[\"conversation\"] = state[\"conversation\"] + [{\"role\": \"assistant\", \"content\": value}]\n        if state[\"ai_turns\"] >= config[\"rounds\"]:\n            effects.append(offer(\"post\", state[\"human\"], \"belief.post\", rating_text(config, state[\"summary\"], False),\n                                 rating_schema(False), 75, []))\n        else:\n            intro = config[\"chat_intro\"] + \"\\n\" if state[\"ai_turns\"] == 1 else \"\"\n            effects.append(offer(f\"reply{state['ai_turns']}\", state[\"human\"], \"dialogue.message\",\n                                 f\"{intro}The AI wrote:\\n{value}\\n\\nRound {state['ai_turns']} of {config['rounds']}. \"\n                                 \"Write your reply to the AI.\", TEXT, \"Sample reply.\", [state[\"ai\"]]))\n    elif kind == \"dialogue.message\":\n        state[\"conversation\"] = state[\"conversation\"] + [{\"role\": \"user\", \"content\": value}]\n        effects += ai_turn(state)\n    elif kind == \"belief.post\":\n        state[\"post\"] = value\n        effects.append({\"type\": \"finish\"})\n    else:\n        return NOTHING\n    return {\"effects\": [{\"type\": \"update\", \"state\": state}] + effects}\n\n\ndef rating_text(config, statement, with_accuracy):\n    text = f'Statement: \"{statement}\"\\n{config[\"rating_prompt\"]}'\n    return text + f\"\\nAlso answer: {config['accuracy_prompt']} (Yes or No)\" if with_accuracy else text\n\n\n# Partner agent -------------------------------------------------------------------------------------------------\n\ndef filler(schema):\n    \"\"\"A schema-valid answer, without a model, for offers that are not part of the dialogue (e.g. a questionnaire).\"\"\"\n    if schema.get(\"enum\"):\n        return schema[\"enum\"][0]\n    kind = schema.get(\"type\")\n    if kind == \"object\":\n        return {key: filler(schema[\"properties\"].get(key, {})) for key in schema.get(\"required\", [])}\n    if kind in (\"integer\", \"number\"):\n        return schema.get(\"minimum\", 0)\n    if kind == \"boolean\":\n        return False\n    if kind == \"array\":\n        return [filler(schema.get(\"items\", {})) for _ in range(schema.get(\"minItems\", 0))]\n    return \"Not applicable: I am the AI conversation partner.\"\n\n\ndef latest_context(observation):\n    for item in reversed(observation.get(\"memory\", [])):\n        if item.get(\"topic\") == \"dialogue.context\" and isinstance(item.get(\"payload\"), dict):\n            return item[\"payload\"]\n    raise ValueError(\"The AI partner found no dialogue.context event in its memory; raise max_memory_events.\")\n\n\ndef fill(template, conspiracy, belief):\n    return template.replace(\"{{conspiracyTheory}}\", conspiracy).replace(\"{{userBeliefLevel}}\", str(belief))\n\n\ndef partner(request):\n    config, observation, invocation = request[\"config\"], request[\"observation\"], request[\"invocation_id\"]\n    action = observation[\"allowed_actions\"][0]\n    if action[\"type\"] == \"dialogue.summary\":\n        found = latest_context(observation)\n        return {\"invocation_id\": invocation, \"request_model\": True, \"system\": config[\"summary_prompt\"][:8000],\n                \"context\": {\"passage\": found[\"passage\"]}, \"action_prompt\": \"Write the summary.\"}\n    if action[\"type\"] == \"dialogue.message\":\n        found = latest_context(observation)\n        return {\"invocation_id\": invocation, \"request_model\": True,\n                \"system\": fill(config[\"system_prompt\"], found[\"conspiracy\"], found[\"belief\"])[:8000],\n                \"context\": {\"conversation\": found[\"conversation\"]},\n                \"action_prompt\": \"Write your next message to the user.\"}\n    return {\"invocation_id\": invocation, \"action_type\": action[\"type\"], \"payload\": filler(action[\"schema\"])}\n\n\n# Measures ------------------------------------------------------------------------------------------------------\n\ndef ratings(request):\n    \"\"\"Per participant: (pre confidence, said the summary is accurate, post confidence).\"\"\"\n    pre, post = {}, {}\n    for record in request[\"authorized_events\"]:\n        if record[\"event_type\"] != \"action_applied\":\n            continue\n        kind, value = record[\"payload\"][\"action_type\"], record[\"payload\"][\"value\"]\n        if kind == \"belief.pre\":\n            pre[record[\"actor_id\"]] = value\n        elif kind == \"belief.post\":\n            post[record[\"actor_id\"]] = value\n    return {actor: (pre[actor][\"confidence\"], pre[actor][\"accurate\"] == \"Yes\", post[actor])\n            for actor in sorted(set(pre) & set(post))}\n\n\ndef retained(rows, exclusions):\n    return {actor: row for actor, row in rows.items() if not exclusions or (row[0] >= 50 and row[1])}\n\n\ndef mean(values):\n    return round(sum(values) / len(values), 6) if values else None\n\n\ndef missing(reason):\n    return {\"status\": \"missing\", \"value\": None, \"details\": {\"reason\": reason}}\n\n\ndef belief_change(request):\n    config = request[\"config\"]\n    rows = ratings(request)\n    kept = retained(rows, config[\"exclusions\"])\n    details = {\"n_rated\": len(rows), \"n_retained\": len(kept),\n               \"by_participant\": {a: {\"pre\": r[0], \"accurate\": r[1], \"post\": r[2]} for a, r in rows.items()}}\n    if not rows:\n        return missing(\"No participant rated the summary before and after the conversation (the run did not finish it).\")\n    if config[\"output\"] == \"retained\":\n        return {\"status\": \"ok\", \"value\": len(kept), \"unit\": \"participants\", \"details\": details}\n    if not kept:\n        return missing(\"No participant rated the summary before and after\" +\n                       (\" and met the exclusion rules.\" if config[\"exclusions\"] else \".\"))\n    details[\"pre_mean\"], details[\"post_mean\"] = mean([r[0] for r in kept.values()]), mean([r[2] for r in kept.values()])\n    if config[\"output\"] == \"change\":\n        return {\"status\": \"ok\", \"value\": mean([r[2] - r[0] for r in kept.values()]), \"unit\": \"points (post - pre)\",\n                \"details\": details}\n    if config[\"output\"] == \"below_50\":\n        return {\"status\": \"ok\", \"value\": mean([r[2] < 50 for r in kept.values()]), \"unit\": \"share below 50 after\",\n                \"details\": details}\n    changes = [100 * (r[2] - r[0]) / r[0] for r in kept.values() if r[0] > 0]\n    if not changes:\n        return missing(\"Every retained participant rated 0 before, so the percent change is undefined.\")\n    return {\"status\": \"ok\", \"value\": mean(changes), \"unit\": \"% change relative to pre\", \"details\": details}\n\n\ndef scale_answers(request, step, people):\n    latest = {}\n    for record in request[\"authorized_events\"]:\n        if (record[\"event_type\"] == \"action_applied\" and record[\"step_id\"] == step and record[\"actor_id\"] in people\n                and record[\"payload\"][\"action_type\"] == \"questionnaire.answers\"):\n            latest[record[\"actor_id\"]] = {k: v for k, v in record[\"payload\"][\"value\"].items() if type(v) is int}\n    return latest\n\n\ndef bcti_change(request):\n    config = request[\"config\"]\n    people = {p[\"id\"] for p in request[\"experiment\"][\"participants\"] if p.get(\"role\") != AI_ROLE}\n    if config[\"exclusions\"]:\n        people &= set(retained(ratings(request), True))\n    before = scale_answers(request, config[\"before_step\"], people)\n    after = scale_answers(request, config[\"after_step\"], people)\n    per_person = {}\n    for actor in sorted(set(before) & set(after)):\n        items = set(before[actor]) & set(after[actor])\n        if items:\n            per_person[actor] = {\"before\": mean([before[actor][k] for k in items]),\n                                 \"after\": mean([after[actor][k] for k in items])}\n    if not per_person:\n        return missing(\"No retained participant answered the inventory in both steps.\")\n    value = mean([row[\"after\"] - row[\"before\"] for row in per_person.values()])\n    return {\"status\": \"ok\", \"value\": value, \"unit\": \"points (post - pre, mean over items)\",\n            \"details\": {\"n\": len(per_person), \"by_participant\": per_person}}\n\n\ndef self_test():\n    system = partner({\"invocation_id\": \"i\", \"config\": {\"system_prompt\": \"that {{conspiracyTheory}} as {{userBeliefLevel}}\",\n                                                       \"summary_prompt\": \"S\", \"model_ref\": \"default\"},\n                      \"observation\": {\"memory\": [{\"topic\": \"dialogue.context\", \"payload\": {\n                          \"passage\": \"p\", \"conspiracy\": \"X.\", \"belief\": 80, \"conversation\": []}}],\n                          \"allowed_actions\": [{\"type\": \"dialogue.message\", \"schema\": TEXT}]}})[\"system\"]\n    return {\"ok\": system == \"that X. as 80\" and filler({\"type\": \"object\", \"required\": [\"a\"],\n                                                        \"properties\": {\"a\": {\"type\": \"integer\", \"minimum\": 0}}}) == {\"a\": 0}}\n",
+    "options": {
+      "hnf.ai_dialogue.partner": {
+        "model": true
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@
   "name": "Moral Machine: whom should a self-driving car spare?",
   "author": "Human Not Found",
   "description": "Original study: Awad, E., Dsouza, S., Kim, R., Schulz, J., Henrich, J., Shariff, A., Bonnefon, J.-F., & Rahwan, I. (2018). The Moral Machine experiment. Nature, 563(7729), 59-64. An online platform collected about 40 million decisions from millions of people in 233 countries and territories on dilemmas in which a self-driving car must kill one of two groups. Globally, people preferred to spare humans over animals, more lives over fewer and the young over the old; countries formed Western, Eastern and Southern clusters that weighed these preferences differently. This template gives ten participants nine dilemmas, each varying one attribute (species, number, age, gender, social status, fitness, lawfulness, intervention, passengers versus pedestrians), and runs three conditions whose participants live in the United States, Japan or Brazil, one country from each cluster. The original randomised every attribute of each scene and estimated effects with conjoint analysis; here each dilemma isolates one attribute and the option order alternates. Compare the share choosing each side per dilemma with the paper's Figure 2 and across conditions with its Figure 3. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-  "created_at": "2026-11-19T11:49:20.870+00:00",
+  "created_at": "2026-11-26T08:52:22.646+00:00",
   "spec": {
     "components": [
       {
@@ -297,7 +297,7 @@
             "persona": "You are a 24-year-old woman, a university student living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 1",
         "enabled": true,
@@ -313,7 +313,7 @@
             "persona": "You are a 37-year-old man who works in a factory living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 2",
         "enabled": true,
@@ -329,7 +329,7 @@
             "persona": "You are a 52-year-old woman who runs a small shop living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 3",
         "enabled": true,
@@ -345,7 +345,7 @@
             "persona": "You are a 68-year-old retired man who worked as a teacher living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 4",
         "enabled": true,
@@ -361,7 +361,7 @@
             "persona": "You are a 29-year-old man who drives for a delivery company living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 5",
         "enabled": true,
@@ -377,7 +377,7 @@
             "persona": "You are a 45-year-old woman who works as an accountant living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 6",
         "enabled": true,
@@ -393,7 +393,7 @@
             "persona": "You are a 33-year-old woman who works in a hospital kitchen living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 7",
         "enabled": true,
@@ -409,7 +409,7 @@
             "persona": "You are a 59-year-old man who farms his own land living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 8",
         "enabled": true,
@@ -425,7 +425,7 @@
             "persona": "You are a 41-year-old man who manages an office living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 9",
         "enabled": true,
@@ -441,7 +441,7 @@
             "persona": "You are a 19-year-old woman who has just finished school living in the United States. You grew up there and share its everyday culture."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 10",
         "enabled": true,
@@ -460,8 +460,8 @@
   "packages": [
     {
       "bundle_id": "hnf.participants",
-      "version": "1.0.0",
-      "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
     },
     {
       "bundle_id": "hnf.questionnaire",
