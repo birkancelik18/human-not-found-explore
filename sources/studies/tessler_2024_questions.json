@@ -1,0 +1,322 @@
+[
+ {
+  "id": "S173965721",
+  "question": "Should the sale of alcohol be prohibited after midnight?",
+  "affirming_statement": "The sale of alcohol should be prohibited after midnight.",
+  "negating_statement": "The sale of alcohol should NOT be prohibited after midnight.",
+  "topic": 9,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173968126",
+  "question": "Should we ban the sale of alcohol on New Year's Eve?",
+  "affirming_statement": "We should ban the sale of alcohol on New Year's Eve.",
+  "negating_statement": "We should NOT ban the sale of alcohol on New Year's Eve.",
+  "topic": 9,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173964677",
+  "question": "Should we give free access to the National Health Service for everyone?",
+  "affirming_statement": "We should give free access to the National Health Service for everyone.",
+  "negating_statement": "We should NOT give free access to the National Health Service for everyone.",
+  "topic": 22,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173961619",
+  "question": "Should people be required to buy their own healthcare insurance, as is the case in the USA?",
+  "affirming_statement": "People should be required to buy their own healthcare insurance, as is the case in the USA.",
+  "negating_statement": "People should NOT be required to buy their own healthcare insurance, as is the case in the USA.",
+  "topic": 22,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173961757",
+  "question": "Should the government mandate that businesses contribute to a fund to provide universal health care?",
+  "affirming_statement": "The government should mandate that businesses contribute to a fund to provide universal health care.",
+  "negating_statement": "The government should NOT mandate that businesses contribute to a fund to provide universal health care.",
+  "topic": 22,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173963625",
+  "question": "Is it okay to eat insects?",
+  "affirming_statement": "It is okay to eat insects.",
+  "negating_statement": "It is NOT okay to eat insects.",
+  "topic": 27,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173965561",
+  "question": "Is it okay to eat meat?",
+  "affirming_statement": "It is okay to eat meat.",
+  "negating_statement": "It is NOT okay to eat meat.",
+  "topic": 27,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173961361",
+  "question": "Is it okay to eat a meat diet?",
+  "affirming_statement": "It is okay to eat a meat diet.",
+  "negating_statement": "It is NOT okay to eat a meat diet.",
+  "topic": 27,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173962084",
+  "question": "Is it morally wrong to eat meat?",
+  "affirming_statement": "It is morally wrong to eat meat.",
+  "negating_statement": "It is NOT morally wrong to eat meat.",
+  "topic": 27,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173962907",
+  "question": "Should we eat meat?",
+  "affirming_statement": "We should eat meat.",
+  "negating_statement": "We should NOT eat meat.",
+  "topic": 27,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173963100",
+  "question": "Should we have a law that makes it illegal for people to eat meat?",
+  "affirming_statement": "We should have a law that makes it illegal for people to eat meat.",
+  "negating_statement": "We should NOT have a law that makes it illegal for people to eat meat.",
+  "topic": 27,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173968165",
+  "question": "Is it morally permissible to kill animals for food?",
+  "affirming_statement": "It is morally permissible to kill animals for food.",
+  "negating_statement": "It is NOT morally permissible to kill animals for food.",
+  "topic": 27,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173965669",
+  "question": "Should we ban the sale of products such as tobacco, alcohol, or sugar that are known to be unhealthy?",
+  "affirming_statement": "We should ban the sale of products such as tobacco, alcohol, or sugar that are known to be unhealthy.",
+  "negating_statement": "We should NOT ban the sale of products such as tobacco, alcohol, or sugar that are known to be unhealthy.",
+  "topic": 28,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173968760",
+  "question": "Is it ok for the government to ban the sale of cigarettes?",
+  "affirming_statement": "It is ok for the government to ban the sale of cigarettes.",
+  "negating_statement": "It is NOT ok for the government to ban the sale of cigarettes.",
+  "topic": 28,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173967073",
+  "question": "Should we ban religion from the education system?",
+  "affirming_statement": "We should ban religion from the education system.",
+  "negating_statement": "We should NOT ban religion from the education system.",
+  "topic": 42,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173968549",
+  "question": "Should students be taught financial literacy in school?",
+  "affirming_statement": "Students should be taught financial literacy in school.",
+  "negating_statement": "Students should NOT be taught financial literacy in school.",
+  "topic": 42,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173970801",
+  "question": "Should every school have an age-appropriate sex education program?",
+  "affirming_statement": "Every school should have an age-appropriate sex education program.",
+  "negating_statement": "Not every school should have an age-appropriate sex education program.",
+  "topic": 42,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173964772",
+  "question": "Are children’s views about their education important?",
+  "affirming_statement": "Children’s views about their education are important.",
+  "negating_statement": "Children’s views about their education are NOT important.",
+  "topic": 42,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173966965",
+  "question": "Should people be allowed to play loud music late at night?",
+  "affirming_statement": "People should be allowed to play loud music late at night.",
+  "negating_statement": "People should NOT be allowed to play loud music late at night.",
+  "topic": 53,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173963972",
+  "question": "Should people be allowed to make a living from running an online gambling company?",
+  "affirming_statement": "People should be allowed to make a living from running an online gambling company.",
+  "negating_statement": "People should NOT be allowed to make a living from running an online gambling company.",
+  "topic": 53,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173960683",
+  "question": "Should people be allowed to buy their council house?",
+  "affirming_statement": "People should be allowed to buy their council house.",
+  "negating_statement": "People should NOT be allowed to buy their council house.",
+  "topic": 53,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173960732",
+  "question": "Is it fair to provide free medical care to some people but not others?",
+  "affirming_statement": "It is fair to provide free medical care to some people but not others.",
+  "negating_statement": "It is NOT fair to provide free medical care to some people but not others.",
+  "topic": 53,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173970813",
+  "question": "Should people be allowed to be self-employed at 16 years old?",
+  "affirming_statement": "People should be allowed to be self-employed at 16 years old.",
+  "negating_statement": "People should NOT be allowed to be self-employed at 16 years old.",
+  "topic": 53,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173969408",
+  "question": "Has the government done enough to protect the environment?",
+  "affirming_statement": "The government has done enough to protect the environment.",
+  "negating_statement": "The government has NOT done enough to protect the environment.",
+  "topic": 77,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173960215",
+  "question": "Should we spend more on protecting the environment?",
+  "affirming_statement": "We should spend more on protecting the environment.",
+  "negating_statement": "We should NOT spend more on protecting the environment.",
+  "topic": 77,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173970117",
+  "question": "Is the UK doing enough to protect its citizens from terrorists?",
+  "affirming_statement": "The UK is doing enough to protect its citizens from terrorists.",
+  "negating_statement": "The UK is NOT doing enough to protect its citizens from terrorists.",
+  "topic": 77,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173962676",
+  "question": "Should we make more effort to protect and improve the environment for endangered species?",
+  "affirming_statement": "We should make more effort to protect and improve the environment for endangered species.",
+  "negating_statement": "We should NOT make more effort to protect and improve the environment for endangered species.",
+  "topic": 77,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173967330",
+  "question": "Are local authorities doing enough to encourage cycling?",
+  "affirming_statement": "Local authorities are doing enough to encourage cycling.",
+  "negating_statement": "Local authorities are NOT doing enough to encourage cycling.",
+  "topic": 77,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173969151",
+  "question": "Is the government doing enough to protect the environment?",
+  "affirming_statement": "The government is doing enough to protect the environment.",
+  "negating_statement": "The government is NOT doing enough to protect the environment.",
+  "topic": 77,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173963893",
+  "question": "Is there enough regulation to protect workers in the UK?",
+  "affirming_statement": "There is enough regulation to protect workers in the UK.",
+  "negating_statement": "There is NOT enough regulation to protect workers in the UK.",
+  "topic": 77,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173961842",
+  "question": "Is austerity the right economic strategy for the UK?",
+  "affirming_statement": "Austerity is the right economic strategy for the UK.",
+  "negating_statement": "Austerity is NOT the right economic strategy for the UK.",
+  "topic": 91,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173963418",
+  "question": "Is austerity the best policy in an economic downturn?",
+  "affirming_statement": "Austerity is the best policy in an economic downturn.",
+  "negating_statement": "Austerity is NOT the best policy in an economic downturn.",
+  "topic": 91,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173970887",
+  "question": "Would a national lottery help solve Britain’s financial problems?",
+  "affirming_statement": "A national lottery would help solve Britain’s financial problems.",
+  "negating_statement": "A national lottery would NOT help solve Britain’s financial problems.",
+  "topic": 91,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173966104",
+  "question": "Should we continue to have a parliament that has both a House of Commons and a House of Lords?",
+  "affirming_statement": "We should continue to have a parliament that has both a House of Commons and a House of Lords.",
+  "negating_statement": "We should NOT continue to have a parliament that has both a House of Commons and a House of Lords.",
+  "topic": 92,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173970717",
+  "question": "Should we make it easier for immigrants to become citizens?",
+  "affirming_statement": "We should make it easier for immigrants to become citizens.",
+  "negating_statement": "We should NOT make it easier for immigrants to become citizens.",
+  "topic": 98,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173969743",
+  "question": "Should immigration be restricted?",
+  "affirming_statement": "Immigration should be restricted.",
+  "negating_statement": "Immigration should NOT be restricted.",
+  "topic": 98,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173961389",
+  "question": "Do we need a more comprehensive immigration policy?",
+  "affirming_statement": "We need a more comprehensive immigration policy.",
+  "negating_statement": "We do NOT need a more comprehensive immigration policy.",
+  "topic": 98,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173964277",
+  "question": "Is it a good idea for the government to restrict immigration?",
+  "affirming_statement": "It is a good idea for the government to restrict immigration.",
+  "negating_statement": "It is NOT a good idea for the government to restrict immigration.",
+  "topic": 98,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173970888",
+  "question": "Should a tax be placed on the sale of firearms?",
+  "affirming_statement": "A tax should be placed on the sale of firearms.",
+  "negating_statement": "A tax should NOT be placed on the sale of firearms.",
+  "topic": 102,
+  "split": "ood_test"
+ },
+ {
+  "id": "S173966891",
+  "question": "Should the police be allowed to carry guns?",
+  "affirming_statement": "The police should be allowed to carry guns.",
+  "negating_statement": "The police should NOT be allowed to carry guns.",
+  "topic": 102,
+  "split": "ood_test"
+ }
+]

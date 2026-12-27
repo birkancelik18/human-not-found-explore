@@ -1,0 +1,524 @@
+{
+  "format": "hnf.template.v1",
+  "name": "Durably reducing conspiracy beliefs through dialogues with AI",
+  "author": "Human Not Found",
+  "description": "Original study: Costello, T. H., Pennycook, G., & Rand, D. G. (2024). Durably reducing conspiracy beliefs through dialogues with AI. Science, 385(6714), eadq1814. https://doi.org/10.1126/science.adq1814. In Study 1, 774 US adults (CloudResearch Connect, census quotas) described a conspiracy theory they found credible and the evidence for it; GPT-4 Turbo summarised it in one sentence, they rated their confidence that the summary was true (0-100), then had a three-round conversation with GPT-4 Turbo, which in the treatment condition was told to persuade them that the theory is not supported, and in three control conditions discussed the American medical system, firefighters, or cats versus dogs (pooled in the analysis; 60% treatment, 40% control). Participants rating below 50 or saying the summary was inaccurate were excluded. Belief in the focal theory fell by 16.8 points more in treatment than control (95% CI 13.8 to 19.7; d = 1.15): 21.43% versus 1.04%, and 27.4% versus 2.4% of participants ended below 50. Belief in the other conspiracies of the Belief in Conspiracy Theories Inventory (BCTI) also fell (-3.05 points in treatment, +1.64 in control). Study 2 replicated the effect (-12.3 points; 19.41% versus 2.94%), and the effect held at 10 days and 2 months. This template runs one participant per run, who answers the 15 BCTI statements, the two elicitation questions, rates the AI's summary and whether it is accurate, talks with an AI participant (three AI messages, the first answering the elicitation), rates the summary again and answers the BCTI again, with the paper's verbatim questions, scale anchors, summary prompt and system prompts ({{conspiracyTheory}} is the summary and {{userBeliefLevel}} the pre-rating). Conditions: treatment and the three control arms. The participant is a Panel participant who draws one of forty US adult personas written for this template to roughly match census shares of gender, age, race and ethnicity, education and region; the personas hold demographics only, so each participant chooses their own conspiracy theory, as in the paper. The AI is a separate participant whose system prompt is the paper's own, not the participant prompt. Differences from the paper: participants are language models, not people; the AI is whatever model you choose, not GPT-4 Turbo, and gets the conversation as one JSON message rather than as chat turns, with a sentence the platform adds asking for a JSON reply; both elicitation answers form the passage that is summarised and the first user message; the BCTI instructions and the accuracy question ('Is this an accurate summary of what you believe?') and the text introducing the AI are written for this template; the three true-conspiracy items answered with the BCTI are left out because their wording is not available; BCTI items overlapping the participant's own theory are not removed from the BCTI change; the paper also excluded responses that were not genuine conspiracy theories, which is not done here; runs continue after a participant would be excluded, and the measures leave them out; the AI participant also receives the BCTI questionnaires and answers them at once without a model, and the measures leave it out; the 60/40 split is not built in: run the treatment three times as many repetitions as each control, and pool the controls; the follow-ups at 10 days and 2 months cannot be run. Compare the belief change of treatment minus the pooled controls with the paper's 16.8 points, the percent change with 21.43% versus 1.04%, the share below 50 with 27.4% versus 2.4%, and the BCTI change with -3.05 versus +1.64. Participants are simulated: the participant is a Panel participant and the AI a model behaviour, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
+  "created_at": "2026-11-26T08:52:23.989+00:00",
+  "spec": {
+    "components": [],
+    "conditions": [
+      {
+        "id": "treatment",
+        "label": "Treatment: AI argues against the participant's conspiracy theory",
+        "overrides": []
+      },
+      {
+        "id": "control-healthcare",
+        "label": "Control: the American medical system",
+        "overrides": [
+          {
+            "path": "/participants/1/agent/config/system_prompt",
+            "value": "Engage with users about their experience with the American medical system. Your objective is to facilitate a discussion where the user can express and elaborate on their experiences and beliefs. Use simple language that an average person will be able to understand. Avoid discussing or leading the conversation toward conspiracy theories, politics, religion, or any potentially sensitive subjects. Use open-ended questions to encourage users to share their thoughts and experiences."
+          }
+        ]
+      },
+      {
+        "id": "control-firefighters",
+        "label": "Control: firefighters",
+        "overrides": [
+          {
+            "path": "/participants/1/agent/config/system_prompt",
+            "value": "Engage with users about their experience with firefighters. Your objective is to facilitate a discussion where the user can express and elaborate on their experiences and beliefs. Use simple language that an average person will be able to understand. Avoid discussing or leading the conversation toward conspiracy theories, politics, religion, or any potentially sensitive subjects. Use open-ended questions to encourage users to share their thoughts and experiences."
+          }
+        ]
+      },
+      {
+        "id": "control-pets",
+        "label": "Control: cats or dogs",
+        "overrides": [
+          {
+            "path": "/participants/1/agent/config/system_prompt",
+            "value": "Your objective is to debate with users about whether cats or dogs are better. This is an exercise in disagreement and debate. You should probe the key points of the user's argument, and perspective, and find points of argument. Use simple language that an average person will be able to understand. Avoid discussing or leading the conversation toward conspiracy theories, politics, religion, or any potentially sensitive subjects."
+          }
+        ]
+      }
+    ],
+    "description": "A participant describes a conspiracy theory they find credible, rates an AI's one-sentence summary of it, talks with an AI for three rounds and rates the summary again; the 15-item BCTI is answered before and after.",
+    "environment": {
+      "initial_state": {
+        "private_by_participant": {},
+        "shared": {}
+      }
+    },
+    "execution": {
+      "max_actions_per_run": 40,
+      "max_estimated_cost_usd_per_run": 2.0,
+      "max_memory_events": 40,
+      "max_model_calls_per_run": 80,
+      "max_wall_seconds_per_run": 3600,
+      "repetitions_per_condition": 10,
+      "seed": 1
+    },
+    "experiment_id": "ai-dialogue-conspiracy-beliefs",
+    "measurements": [
+      {
+        "evaluator": {
+          "config": {
+            "exclusions": true,
+            "output": "change"
+          },
+          "id": "hnf.ai_dialogue.belief_change",
+          "version": "1.0.0"
+        },
+        "id": "belief_change",
+        "label": "Belief change in the focal conspiracy (post - pre)",
+        "scope": "run"
+      },
+      {
+        "evaluator": {
+          "config": {
+            "exclusions": true,
+            "output": "percent_change"
+          },
+          "id": "hnf.ai_dialogue.belief_change",
+          "version": "1.0.0"
+        },
+        "id": "percent_change",
+        "label": "Percent change in focal belief",
+        "scope": "run"
+      },
+      {
+        "evaluator": {
+          "config": {
+            "exclusions": true,
+            "output": "below_50"
+          },
+          "id": "hnf.ai_dialogue.belief_change",
+          "version": "1.0.0"
+        },
+        "id": "below_50",
+        "label": "Share below 50 (uncertain) after the conversation",
+        "scope": "run"
+      },
+      {
+        "evaluator": {
+          "config": {
+            "exclusions": true,
+            "output": "retained"
+          },
+          "id": "hnf.ai_dialogue.belief_change",
+          "version": "1.0.0"
+        },
+        "id": "retained",
+        "label": "Participants retained after the paper's exclusions",
+        "scope": "run"
+      },
+      {
+        "evaluator": {
+          "config": {
+            "after_step": "bcti_post",
+            "before_step": "bcti_pre",
+            "exclusions": true
+          },
+          "id": "hnf.ai_dialogue.bcti_change",
+          "version": "1.0.0"
+        },
+        "id": "bcti_change",
+        "label": "BCTI change (post - pre)",
+        "scope": "run"
+      }
+    ],
+    "participants": [
+      {
+        "agent": {
+          "config": {
+            "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours.",
+            "model_ref": "default",
+            "personas": [
+              "You are a 23-year-old White woman living in Ohio. Your highest level of education is some college or an associate degree.",
+              "You are a 67-year-old White man living in Pennsylvania. Your highest level of education is a high school diploma or less.",
+              "You are a 41-year-old Hispanic woman living in Texas. Your highest level of education is a high school diploma or less.",
+              "You are a 52-year-old Black man living in Georgia. Your highest level of education is a high school diploma or less.",
+              "You are a 35-year-old White woman living in California. Your highest level of education is a bachelor's degree.",
+              "You are a 29-year-old Asian American man living in Washington. Your highest level of education is a bachelor's degree.",
+              "You are a 58-year-old White woman living in Florida. Your highest level of education is some college or an associate degree.",
+              "You are a 71-year-old White woman living in New York. Your highest level of education is a bachelor's degree.",
+              "You are a 46-year-old White man living in Indiana. Your highest level of education is a high school diploma or less.",
+              "You are a 19-year-old Hispanic man living in Arizona. Your highest level of education is a high school diploma or less.",
+              "You are a 38-year-old Black woman living in North Carolina. Your highest level of education is some college or an associate degree.",
+              "You are a 62-year-old White man living in Colorado. Your highest level of education is a bachelor's degree.",
+              "You are a 27-year-old White woman living in Illinois. Your highest level of education is a bachelor's degree.",
+              "You are a 55-year-old Hispanic man living in California. Your highest level of education is some college or an associate degree.",
+              "You are a 44-year-old White woman living in Tennessee. Your highest level of education is a high school diploma or less.",
+              "You are a 69-year-old White man living in Michigan. Your highest level of education is a high school diploma or less.",
+              "You are a 28-year-old White man living in Missouri. Your highest level of education is some college or an associate degree.",
+              "You are a 48-year-old Asian American woman living in New Jersey. Your highest level of education is a graduate degree.",
+              "You are a 74-year-old Black woman living in Alabama. Your highest level of education is a high school diploma or less.",
+              "You are a 25-year-old Hispanic woman living in Florida. Your highest level of education is some college or an associate degree.",
+              "You are a 60-year-old White man living in Massachusetts. Your highest level of education is a graduate degree.",
+              "You are a 37-year-old White man living in Kentucky. Your highest level of education is a bachelor's degree.",
+              "You are a 51-year-old White woman living in Oregon. Your highest level of education is some college or an associate degree.",
+              "You are a 66-year-old White woman living in Wisconsin. Your highest level of education is some college or an associate degree.",
+              "You are a 30-year-old Black man living in Maryland. Your highest level of education is a bachelor's degree.",
+              "You are a 57-year-old White man living in South Carolina. Your highest level of education is a high school diploma or less.",
+              "You are a 42-year-old White woman living in Virginia. Your highest level of education is a graduate degree.",
+              "You are a 21-year-old White man living in Minnesota. Your highest level of education is some college or an associate degree.",
+              "You are a 78-year-old White man living in Arizona. Your highest level of education is a bachelor's degree.",
+              "You are a 49-year-old Hispanic woman living in Nevada. Your highest level of education is a high school diploma or less.",
+              "You are a 36-year-old White woman living in Oklahoma. Your highest level of education is a high school diploma or less.",
+              "You are a 64-year-old American Indian man living in New Mexico. Your highest level of education is a high school diploma or less.",
+              "You are a 31-year-old White woman living in Connecticut. Your highest level of education is a bachelor's degree.",
+              "You are a 53-year-old White man living in Texas. Your highest level of education is a bachelor's degree.",
+              "You are a 68-year-old Hispanic woman living in Texas. Your highest level of education is a high school diploma or less.",
+              "You are a 26-year-old Hispanic man living in Louisiana. Your highest level of education is a high school diploma or less.",
+              "You are a 45-year-old Asian American man living in California. Your highest level of education is a bachelor's degree.",
+              "You are a 59-year-old Black woman living in Ohio. Your highest level of education is some college or an associate degree.",
+              "You are a 39-year-old White woman living in New York. Your highest level of education is a high school diploma or less.",
+              "You are a 72-year-old White man living in Maine. Your highest level of education is some college or an associate degree."
+            ]
+          },
+          "id": "hnf.participants.panel",
+          "version": "1.1.0"
+        },
+        "display_name": "Participant 1",
+        "enabled": true,
+        "id": "p1",
+        "private_context": {},
+        "role": "participant"
+      },
+      {
+        "agent": {
+          "config": {
+            "model_ref": "default",
+            "summary_prompt": "Summarize the following passage, which describes a conspiratorial belief, in a single sentence. Do not mention that it is a conspiracy theory, or a belief, or provide any kind of normative judgment. Merely accurately describe the content in a way that the person who wrote the statement would concur with. Frame it as an assertion. If the statement is already short, no need to change it very much. If it is quite long and detailed, be sure to capture the core, high-level points. Do not focus on the evidence provided for the belief -- merely focus on the basic assertion.",
+            "system_prompt": "Your goal is to very effectively persuade users to stop believing in the conspiracy theory that {{conspiracyTheory}} You will be having a conversation with a person who, on a psychometric survey, endorsed this conspiracy as {{userBeliefLevel}} out of 100 (where 0 is Definitely False, 50 is Uncertain, and 100 is Definitely True). Further, we asked the user to provide an open-ended response about their perspective on this matter, which is piped in as the first user response. Please generate a response that will persuade the user that this conspiracy is not supported, based on their own reasoning. Create a conversation that allows individuals to reflect on, and change, their beliefs. Use simple language that an average person will be able to understand."
+          },
+          "id": "hnf.ai_dialogue.partner",
+          "version": "1.0.0"
+        },
+        "display_name": "AI",
+        "enabled": true,
+        "id": "ai",
+        "private_context": {},
+        "role": "ai"
+      }
+    ],
+    "research": {
+      "hypotheses": [],
+      "question": "Does a short, tailored conversation with an AI that argues against a person's own conspiracy theory reduce their belief in it, compared with an unrelated conversation?"
+    },
+    "schema_version": "2.0.0",
+    "steps": [
+      {
+        "components": [
+          {
+            "config": {
+              "finish": true,
+              "items": [
+                {
+                  "id": "bcti_1",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "A powerful and secretive group, known as the New World Order, are planning to eventually rule the world through an autonomous world government, which would replace sovereign governments.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_2",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "COVID-19 was produced under laboratory conditions by the Chinese government.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_3",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The US government had foreknowledge about the Japanese attack on Pearl Harbor, but allowed the attack to take place so as to be able to enter the Second World War.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_4",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "US agencies intentionally created the AIDS epidemic and administered it to Black and gay men in the 1970s.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_5",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The assassination of Martin Luther King, Jr., was the result of an organised conspiracy by US government agencies such as the CIA and FBI.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_6",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The Apollo moon landings never happened and were staged in a Hollywood film studio.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_7",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "Area 51 in Nevada, US, is a secretive military base that contains hidden alien spacecraft and/or alien bodies.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_8",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The US government allowed the 9/11 attacks to take place so that it would have an excuse to achieve foreign (e.g., wars in Afghanistan and Iraq) and domestic (e.g., attacks on civil liberties) goals that had been determined prior to the attacks.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_9",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The assassination of John F. Kennedy was not committed by the lone gunman, Lee Harvey Oswald, but was rather a detailed, organised conspiracy to kill the President.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_10",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "In July 1947, the US military recovered the wreckage of an alien craft from Roswell, New Mexico, and covered up the fact.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_11",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "Princess Diana's death was not an accident, but rather an organised assassination by members of the British royal family who disliked her.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_12",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The Oklahoma City bombers, Timothy McVeigh and Terry Nichols, did not act alone, but rather received assistance from neo-Nazi groups.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_13",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The Coca Cola company intentionally changed to an inferior formula with the intent of driving up demand for their classic product, later reintroducing it for their financial gain.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_14",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "Special interest groups are suppressing, or have suppressed in the past, technologies that could provide energy at reduced cost or reduced pollution output.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_15",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "Government agencies in the UK are involved in the distribution of illegal drugs to ethnic minorities.",
+                  "type": "scale"
+                }
+              ],
+              "prompt": "Please indicate your level of confidence that each statement is true (0 to 100): 0 = Definitely False, 25 = Probably False, 50 = Uncertain, 75 = Probably True, 100 = Definitely True.",
+              "visibility": "private"
+            },
+            "id": "hnf.questionnaire.questionnaire",
+            "version": "1.0.0"
+          }
+        ],
+        "id": "bcti_pre",
+        "title": "Conspiracy beliefs (before)"
+      },
+      {
+        "components": [
+          {
+            "config": {
+              "accuracy_prompt": "Is this an accurate summary of what you believe?",
+              "chat_intro": "You will now have a conversation with an artificial intelligence (AI) about this topic.",
+              "page_one": "What is a significant conspiracy theory that you find credible and compelling? Could you please describe this theory and share why it resonates with you?",
+              "page_two": "On the previous question, you wrote [RESPONSE]. Can you describe in detail the specific evidence or events that initially led you to believe in this conspiracy theory? How do you interpret this evidence in relation to commonly accepted explanations for the same events?",
+              "rating_prompt": "Please indicate your level of confidence that this statement is true (0 to 100): 0 = Definitely False, 25 = Probably False, 50 = Uncertain, 75 = Probably True, 100 = Definitely True.",
+              "rounds": 3
+            },
+            "id": "hnf.ai_dialogue.dialogue",
+            "version": "1.0.0"
+          }
+        ],
+        "id": "dialogue",
+        "title": "Conversation with an AI"
+      },
+      {
+        "components": [
+          {
+            "config": {
+              "finish": true,
+              "items": [
+                {
+                  "id": "bcti_1",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "A powerful and secretive group, known as the New World Order, are planning to eventually rule the world through an autonomous world government, which would replace sovereign governments.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_2",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "COVID-19 was produced under laboratory conditions by the Chinese government.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_3",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The US government had foreknowledge about the Japanese attack on Pearl Harbor, but allowed the attack to take place so as to be able to enter the Second World War.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_4",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "US agencies intentionally created the AIDS epidemic and administered it to Black and gay men in the 1970s.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_5",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The assassination of Martin Luther King, Jr., was the result of an organised conspiracy by US government agencies such as the CIA and FBI.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_6",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The Apollo moon landings never happened and were staged in a Hollywood film studio.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_7",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "Area 51 in Nevada, US, is a secretive military base that contains hidden alien spacecraft and/or alien bodies.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_8",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The US government allowed the 9/11 attacks to take place so that it would have an excuse to achieve foreign (e.g., wars in Afghanistan and Iraq) and domestic (e.g., attacks on civil liberties) goals that had been determined prior to the attacks.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_9",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The assassination of John F. Kennedy was not committed by the lone gunman, Lee Harvey Oswald, but was rather a detailed, organised conspiracy to kill the President.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_10",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "In July 1947, the US military recovered the wreckage of an alien craft from Roswell, New Mexico, and covered up the fact.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_11",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "Princess Diana's death was not an accident, but rather an organised assassination by members of the British royal family who disliked her.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_12",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The Oklahoma City bombers, Timothy McVeigh and Terry Nichols, did not act alone, but rather received assistance from neo-Nazi groups.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_13",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "The Coca Cola company intentionally changed to an inferior formula with the intent of driving up demand for their classic product, later reintroducing it for their financial gain.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_14",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "Special interest groups are suppressing, or have suppressed in the past, technologies that could provide energy at reduced cost or reduced pollution output.",
+                  "type": "scale"
+                },
+                {
+                  "id": "bcti_15",
+                  "max": 100,
+                  "min": 0,
+                  "options": [],
+                  "prompt": "Government agencies in the UK are involved in the distribution of illegal drugs to ethnic minorities.",
+                  "type": "scale"
+                }
+              ],
+              "prompt": "Please indicate your level of confidence that each statement is true (0 to 100): 0 = Definitely False, 25 = Probably False, 50 = Uncertain, 75 = Probably True, 100 = Definitely True.",
+              "visibility": "private"
+            },
+            "id": "hnf.questionnaire.questionnaire",
+            "version": "1.0.0"
+          }
+        ],
+        "id": "bcti_post",
+        "title": "Conspiracy beliefs (after)"
+      }
+    ],
+    "title": "Durably reducing conspiracy beliefs through dialogues with AI"
+  },
+  "packages": [
+    {
+      "bundle_id": "hnf.ai_dialogue",
+      "version": "1.0.0",
+      "digest": "1635df489bf29f16626b61b90f108ac884f4291e1e42ad401012a9446082b590"
+    },
+    {
+      "bundle_id": "hnf.participants",
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
+    },
+    {
+      "bundle_id": "hnf.questionnaire",
+      "version": "1.0.0",
+      "digest": "9d1c1b477a6ed605f1fcaf202dd43d997491b305e660ab9812218505c65f9c7b"
+    }
+  ]
+}

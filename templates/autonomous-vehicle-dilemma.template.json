@@ -3,7 +3,7 @@
   "name": "The social dilemma of autonomous vehicles",
   "author": "Human Not Found",
   "description": "Original study: Bonnefon, J.-F., Shariff, A., & Rahwan, I. (2016). The social dilemma of autonomous vehicles. Science, 352(6293), 1573-1576. In six online studies with US Mechanical Turk participants, most people judged it moral for a self-driving car to sacrifice its passenger to save ten pedestrians, but were less willing to buy such a car than a self-protective one, and opposed regulations that would require it, especially when imagining family members in the car. This template asks ten US participants how moral the sacrifice is, how likely they would be to buy a utilitarian or a self-protective car, and whether they support regulation, on the original 0-100 scales, with two conditions: alone in the car, or with a family member. The wording is written for this template and the six studies' other variations are not included. Compare moral approval with willingness to buy the utilitarian car, and both conditions. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-  "created_at": "2026-11-19T11:49:21.287+00:00",
+  "created_at": "2026-11-26T08:52:22.987+00:00",
   "spec": {
     "components": [
       {
@@ -107,7 +107,7 @@
             "persona": "You are a 34-year-old woman from Ohio. You work as a nurse and have some college education. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 1",
         "enabled": true,
@@ -123,7 +123,7 @@
             "persona": "You are a 58-year-old man from Texas. You own a small plumbing business and finished high school. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 2",
         "enabled": true,
@@ -139,7 +139,7 @@
             "persona": "You are a 27-year-old man from California. You test software and have a bachelor's degree. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 3",
         "enabled": true,
@@ -155,7 +155,7 @@
             "persona": "You are a 45-year-old woman from Georgia. You are a school administrator with a master's degree. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 4",
         "enabled": true,
@@ -171,7 +171,7 @@
             "persona": "You are a 63-year-old retired bank clerk from Pennsylvania, a woman who finished high school. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 5",
         "enabled": true,
@@ -187,7 +187,7 @@
             "persona": "You are a 39-year-old truck driver from Arizona, a man who finished high school. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 6",
         "enabled": true,
@@ -203,7 +203,7 @@
             "persona": "You are a 22-year-old woman from New York studying at a state university. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 7",
         "enabled": true,
@@ -219,7 +219,7 @@
             "persona": "You are a 51-year-old man from Florida who sells real estate and has a bachelor's degree. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 8",
         "enabled": true,
@@ -235,7 +235,7 @@
             "persona": "You are a 70-year-old retired autoworker from Michigan, a man who finished high school. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 9",
         "enabled": true,
@@ -251,7 +251,7 @@
             "persona": "You are a 31-year-old woman from Missouri who stays at home with her children and has some college education. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 10",
         "enabled": true,
@@ -270,8 +270,8 @@
   "packages": [
     {
       "bundle_id": "hnf.participants",
-      "version": "1.0.0",
-      "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
     },
     {
       "bundle_id": "hnf.questionnaire",

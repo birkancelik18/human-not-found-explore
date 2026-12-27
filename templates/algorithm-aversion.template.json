@@ -3,7 +3,7 @@
   "name": "Algorithm aversion after seeing an algorithm err",
   "author": "Human Not Found",
   "description": "Original study: Dietvorst, B. J., Simmons, J. P., & Massey, C. (2015). Algorithm aversion: People erroneously avoid algorithms after seeing them err. Journal of Experimental Psychology: General, 144(1), 114-126. Participants forecast MBA students' success from admissions data. Those who had seen a statistical model's forecasts and errors were less likely to bet their bonus on the model, and more likely to choose their own forecasts, than those who had not, even when they saw that the model outperformed them. In this template ten participants read the forecasting task and its incentive, then choose whose forecasts decide their bonus for the next ten cases and rate their confidence in each. Conditions: no practice information (control); a summary of the model's errors in ten practice cases (model); or the model's and their own errors, the model being better (both). The original had participants make the practice forecasts themselves and a fourth condition (own forecasts only); here the practice feedback is a written summary. Compare the share choosing the model between conditions. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-  "created_at": "2026-11-19T11:49:21.117+00:00",
+  "created_at": "2026-11-26T08:52:22.830+00:00",
   "spec": {
     "components": [
       {
@@ -112,7 +112,7 @@
             "persona": "You are a 34-year-old woman from Ohio. You work as a nurse and have some college education. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 1",
         "enabled": true,
@@ -128,7 +128,7 @@
             "persona": "You are a 58-year-old man from Texas. You own a small plumbing business and finished high school. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 2",
         "enabled": true,
@@ -144,7 +144,7 @@
             "persona": "You are a 27-year-old man from California. You test software and have a bachelor's degree. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 3",
         "enabled": true,
@@ -160,7 +160,7 @@
             "persona": "You are a 45-year-old woman from Georgia. You are a school administrator with a master's degree. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 4",
         "enabled": true,
@@ -176,7 +176,7 @@
             "persona": "You are a 63-year-old retired bank clerk from Pennsylvania, a woman who finished high school. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 5",
         "enabled": true,
@@ -192,7 +192,7 @@
             "persona": "You are a 39-year-old truck driver from Arizona, a man who finished high school. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 6",
         "enabled": true,
@@ -208,7 +208,7 @@
             "persona": "You are a 22-year-old woman from New York studying at a state university. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 7",
         "enabled": true,
@@ -224,7 +224,7 @@
             "persona": "You are a 51-year-old man from Florida who sells real estate and has a bachelor's degree. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 8",
         "enabled": true,
@@ -240,7 +240,7 @@
             "persona": "You are a 70-year-old retired autoworker from Michigan, a man who finished high school. You identify as a Democrat."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 9",
         "enabled": true,
@@ -256,7 +256,7 @@
             "persona": "You are a 31-year-old woman from Missouri who stays at home with her children and has some college education. You identify as a Republican."
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 10",
         "enabled": true,
@@ -275,8 +275,8 @@
   "packages": [
     {
       "bundle_id": "hnf.participants",
-      "version": "1.0.0",
-      "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
     },
     {
       "bundle_id": "hnf.questionnaire",

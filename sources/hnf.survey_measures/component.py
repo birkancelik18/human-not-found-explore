@@ -1,4 +1,5 @@
-"""Measures computed from questionnaire answers: item contrast, answer-key accuracy, weight of advice, change."""
+"""Measures computed from questionnaire answers: item contrast, answer-key accuracy, weight of advice, change,
+numeric spread."""
 
 
 def answers(request, step):
@@ -104,6 +105,40 @@ def step_change(request):
     return {"status": "ok", "value": value, "unit": unit, "details": details}
 
 
+def quantile(values, q):
+    """Linear-interpolation quantile (the default of R and numpy)."""
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * q
+    low = int(position)
+    high = min(low + 1, len(ordered) - 1)
+    return ordered[low] + (ordered[high] - ordered[low]) * (position - low)
+
+
+def numeric_spread(request):
+    """Per item: median and interquartile range of the answers, also divided by the true answer."""
+    config = request["config"]
+    latest = {}  # items may be asked in separate steps, so merge each participant's answers item by item
+    for record in request["authorized_events"]:
+        if (record["event_type"] == "action_applied" and record["payload"]["action_type"] == "questionnaire.answers"
+                and (not config["step"] or record["step_id"] == config["step"])):
+            latest.setdefault(record["actor_id"], {}).update(record["payload"]["value"])
+    truth = {entry["item"]: entry["value"] for entry in config["truth"]}
+    by_item = {}
+    for item, true in truth.items():
+        values = [answer[item] for answer in latest.values() if type(answer.get(item)) in (int, float)]
+        if not values:
+            continue
+        median, iqr = quantile(values, 0.5), quantile(values, 0.75) - quantile(values, 0.25)
+        by_item[item] = {"n": len(values), "truth": true, "median": round(median, 6), "iqr": round(iqr, 6),
+                         "median_over_truth": round(median / true, 6) if true else None,
+                         "iqr_over_truth": round(iqr / true, 6) if true else None,
+                         "share_exactly_true": mean([value == true for value in values])}
+    if not by_item:
+        return missing("No numeric answers to the items with a true value in this step.")
+    return {"status": "ok", "value": mean([row["share_exactly_true"] for row in by_item.values()]),
+            "unit": "share of answers exactly equal to the truth (mean over items)", "details": {"by_item": by_item}}
+
+
 def self_test():
     def run(function, config, events):
         return function({"config": config, "authorized_events": events})["value"]
@@ -117,4 +152,8 @@ def self_test():
             and run(answer_key_accuracy, {"step": "s", "answer_key": [{"item": "true_1", "answer": "4"}]}, rated) == 0.5
             and run(weight_of_advice, {"first_step": "a", "final_step": "b", "truncate": True,
                                        "advice": [{"item": "w", "value": 200}]}, advice) == 0.5
+            and quantile([1, 2, 3, 4], 0.25) == 1.75
+            and run(numeric_spread, {"step": "s", "truth": [{"item": "true_1", "value": 4}]}, rated) == 0.5
+            and run(numeric_spread, {"step": "", "truth": [{"item": "w", "value": 100}, {"item": "i", "value": 1}]},
+                    advice + [said("p1", "c", {"i": 1})]) == 0.5
             and run(step_change, {"item": "i", "target": "Yes", "before_step": "a", "after_step": "b"}, intent) == 0.5}

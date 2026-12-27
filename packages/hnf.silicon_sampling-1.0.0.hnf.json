@@ -1,0 +1,151 @@
+{
+  "manifest": {
+    "bundle_id": "hnf.silicon_sampling",
+    "version": "1.0.0",
+    "author": "Human Not Found",
+    "description": "Measures for silicon samples: how well simulated participants, each conditioned on a real survey respondent, reproduce that respondent's answer.",
+    "permissions": [
+      "read_private_actions"
+    ],
+    "components": [
+      {
+        "id": "hnf.silicon_sampling.vote_agreement",
+        "family": "evaluator",
+        "entrypoint": "vote_agreement",
+        "description": "Vote agreement with real respondents",
+        "about": {
+          "summary": "Compares each participant's choice between two candidates with the vote the real respondent behind that participant reported, as in Argyle et al. (2023), Study 2.",
+          "how_it_works": "You list, per condition, the Republican and the Democratic candidate and, per participant, the respondent's reported vote and 7-point party identification. The measure takes each participant's latest answer to the questionnaire item, keeps participants who chose one of the two candidates, and compares Republican (1) or Democrat (0) with the reported vote. It returns the proportion agreement as the value and, in details: Cohen's kappa; the tetrachoric correlation (two-step maximum likelihood: thresholds from the margins, then the correlation whose bivariate normal reproduces the table, with 0.5 added to empty cells); the intraclass correlation (the smallest of ICC1k, ICC2k and ICC3k, as the paper's code reports); the Republican share reported and simulated; the 2x2 table; the same statistics for strong partisans, weak partisans, leaners and pure independents; and each participant's pair. Statistics that are undefined, for example when every participant chose the same candidate, are empty.",
+          "outputs": [
+            {
+              "label": "Proportion agreement",
+              "unit": "share",
+              "description": "Share of participants whose choice matches their respondent's reported vote."
+            },
+            {
+              "label": "Details",
+              "description": "Tetrachoric correlation, Cohen's kappa, ICC, Republican shares, the 2x2 table, results by party identification group and per participant."
+            }
+          ]
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "title": "Questionnaire item ID",
+              "default": "vote"
+            },
+            "elections": {
+              "type": "array",
+              "title": "Elections (one per condition)",
+              "minItems": 1,
+              "maxItems": 20,
+              "default": [
+                {
+                  "condition": "main",
+                  "republican": "Republican candidate",
+                  "democrat": "Democratic candidate",
+                  "respondents": [
+                    {
+                      "participant": "p1",
+                      "vote": "Democratic candidate",
+                      "party": 1
+                    }
+                  ]
+                }
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "title": "Condition ID"
+                  },
+                  "republican": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "title": "Republican candidate (as in the item's options)"
+                  },
+                  "democrat": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "title": "Democratic candidate (as in the item's options)"
+                  },
+                  "respondents": {
+                    "type": "array",
+                    "title": "Reported votes",
+                    "minItems": 1,
+                    "maxItems": 1000,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "participant": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "title": "Participant ID"
+                        },
+                        "vote": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200,
+                          "title": "Reported vote"
+                        },
+                        "party": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 7,
+                          "title": "Party identification (1 strong Democrat ... 7 strong Republican; 0 unknown)"
+                        }
+                      },
+                      "required": [
+                        "participant",
+                        "vote",
+                        "party"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "condition",
+                  "republican",
+                  "democrat",
+                  "respondents"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "step": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Step (empty: whole run)",
+              "default": "",
+              "x-hnf-reference": "step"
+            }
+          },
+          "required": [
+            "item",
+            "elections",
+            "step"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "contract_version": "1.0.0",
+    "digest": "sha256:f671bd531bec9ecb64f64a48468437bc670cb4f987dfc6ee16eed3cf13ca4610"
+  },
+  "artifact": {
+    "format": "python.source.v1",
+    "source": "\"\"\"Silicon sampling: agreement between simulated and real respondents' two-party vote (Argyle et al., 2023, Study 2).\"\"\"\n\nimport math\nfrom statistics import NormalDist\n\nPARTY_GROUPS = {\"strong partisans\": (1, 7), \"weak partisans\": (2, 6), \"leaners\": (3, 5), \"independents\": (4,)}\n\n\ndef bivariate_cdf(a, b, rho):\n    \"\"\"P(X <= a, Y <= b) for standard bivariate normal variables with correlation rho.\n\n    Uses Phi(a)Phi(b) + integral over r from 0 to rho of the bivariate density at (a, b), with r = sin(t) so the\n    integrand stays bounded as rho approaches +-1, by Simpson's rule.\"\"\"\n    normal, top, steps = NormalDist(), math.asin(rho), 400\n    def f(t):\n        s, c = math.sin(t), math.cos(t)\n        return math.exp(-(a * a - 2 * a * b * s + b * b) / (2 * c * c)) if c > 1e-12 else 0.0\n    h = top / steps\n    total = f(0) + f(top) + sum((4 if i % 2 else 2) * f(i * h) for i in range(1, steps))\n    return normal.cdf(a) * normal.cdf(b) + total * h / 3 / (2 * math.pi)\n\n\ndef tetrachoric(table, correct=0.5):\n    \"\"\"Tetrachoric correlation of a 2x2 table [[n00, n01], [n10, n11]] (rows: first variable, columns: second).\n\n    Two-step maximum likelihood, as psych::tetrachoric: thresholds from the margins, then the rho whose bivariate\n    normal reproduces the (0, 0) cell, found by bisection. Empty cells get `correct` added first. None when a\n    margin is empty (one variable never varies).\"\"\"\n    cells = [[cell or correct for cell in row] for row in table] if any(0 in row for row in table) else table\n    n = sum(map(sum, cells))\n    p_row, p_col = (cells[0][0] + cells[0][1]) / n, (cells[0][0] + cells[1][0]) / n\n    if sum(table[0]) == 0 or sum(table[1]) == 0 or table[0][0] + table[1][0] == 0 or table[0][1] + table[1][1] == 0:\n        return None\n    a, b, target = NormalDist().inv_cdf(p_row), NormalDist().inv_cdf(p_col), cells[0][0] / n\n    low, high = -0.999999, 0.999999\n    for _ in range(60):\n        middle = (low + high) / 2\n        low, high = (middle, high) if bivariate_cdf(a, b, middle) < target else (low, middle)\n    return (low + high) / 2\n\n\ndef kappa(pairs):\n    \"\"\"Cohen's kappa for two binary ratings; None when chance agreement is 1.\"\"\"\n    n = len(pairs)\n    observed = sum(x == y for x, y in pairs) / n\n    px, py = sum(x for x, _ in pairs) / n, sum(y for _, y in pairs) / n\n    chance = px * py + (1 - px) * (1 - py)\n    return None if chance == 1 else (observed - chance) / (1 - chance)\n\n\ndef icc(pairs):\n    \"\"\"Intraclass correlations (Shrout & Fleiss) for n targets rated by two raters. Returns the smallest of the\n    average-measure ICC1k, ICC2k and ICC3k, as the authors reported (min of psych::ICC rows 4-6); None if undefined.\"\"\"\n    n, k = len(pairs), 2\n    if n < 2:\n        return None\n    grand = sum(x + y for x, y in pairs) / (n * k)\n    rows = [(x + y) / 2 for x, y in pairs]\n    cols = [sum(p[j] for p in pairs) / n for j in range(k)]\n    ss_rows = k * sum((m - grand) ** 2 for m in rows)\n    ss_cols = n * sum((m - grand) ** 2 for m in cols)\n    ss_total = sum((v - grand) ** 2 for p in pairs for v in p)\n    ss_error = ss_total - ss_rows - ss_cols\n    msr, msc = ss_rows / (n - 1), ss_cols / (k - 1)\n    mse, msw = ss_error / ((n - 1) * (k - 1)), (ss_cols + ss_error) / (n * (k - 1))\n    if msr == 0:\n        return None\n    icc1k, icc3k = (msr - msw) / msr, (msr - mse) / msr\n    icc2k = (msr - mse) / (msr + (msc - mse) / n)\n    return min(icc1k, icc2k, icc3k)\n\n\ndef r6(value):\n    return None if value is None else round(value, 6)\n\n\ndef agreement(pairs):\n    \"\"\"pairs: (reported Republican 0/1, simulated Republican 0/1).\"\"\"\n    table = [[sum(1 for x, y in pairs if (x, y) == (i, j)) for j in (0, 1)] for i in (0, 1)]\n    return {\"n\": len(pairs), \"proportion_agreement\": r6(sum(x == y for x, y in pairs) / len(pairs)),\n            \"tetrachoric\": r6(tetrachoric(table)), \"cohen_kappa\": r6(kappa(pairs)), \"icc\": r6(icc(pairs)),\n            \"republican_share_reported\": r6(sum(x for x, _ in pairs) / len(pairs)),\n            \"republican_share_simulated\": r6(sum(y for _, y in pairs) / len(pairs)),\n            \"table_reported_by_simulated\": table}\n\n\ndef vote_agreement(request):\n    config = request[\"config\"]\n    condition = (request.get(\"experiment\") or {}).get(\"condition_id\")\n    elections = config[\"elections\"]\n    election = next((e for e in elections if e[\"condition\"] == condition), elections[0] if len(elections) == 1 else None)\n    if election is None:\n        return {\"status\": \"missing\", \"value\": None, \"details\": {\"reason\": f\"No election is set for condition '{condition}'.\"}}\n    answers = {}\n    for record in request[\"authorized_events\"]:\n        if (record[\"event_type\"] == \"action_applied\" and record[\"payload\"][\"action_type\"] == \"questionnaire.answers\"\n                and (not config[\"step\"] or record[\"step_id\"] == config[\"step\"])):\n            answers[record[\"actor_id\"]] = record[\"payload\"][\"value\"].get(config[\"item\"])\n    rep, dem = election[\"republican\"], election[\"democrat\"]\n    pairs, by_participant, other = [], {}, 0\n    for row in election[\"respondents\"]:\n        answer = answers.get(row[\"participant\"])\n        if answer not in (rep, dem) or row[\"vote\"] not in (rep, dem):\n            other += row[\"participant\"] in answers\n            continue\n        pair = (int(row[\"vote\"] == rep), int(answer == rep))\n        pairs.append(pair + (row.get(\"party\", 0),))\n        by_participant[row[\"participant\"]] = {\"reported\": row[\"vote\"], \"simulated\": answer, \"party\": row.get(\"party\", 0)}\n    if not pairs:\n        return {\"status\": \"missing\", \"value\": None, \"details\": {\"reason\": \"No participant with a known vote chose a candidate.\"}}\n    overall = agreement([(x, y) for x, y, _ in pairs])\n    by_party = {name: agreement([(x, y) for x, y, party in pairs if party in codes])\n                for name, codes in PARTY_GROUPS.items() if any(party in codes for *_, party in pairs)}\n    return {\"status\": \"ok\", \"value\": overall[\"proportion_agreement\"], \"unit\": \"share of participants whose choice matches their reported vote\",\n            \"details\": {**overall, \"tetrachoric_method\": \"two-step maximum likelihood (thresholds from the margins, as psych::tetrachoric; 0.5 added to empty cells)\",\n                        \"icc_method\": \"smallest of ICC1k, ICC2k, ICC3k (Shrout & Fleiss), as the paper's replication code\",\n                        \"condition\": condition, \"other_answers\": other, \"by_party_id\": by_party,\n                        \"by_participant\": by_participant}}\n\n\ndef self_test():\n    # Equal margins: Phi2(0, 0; rho) = 1/4 + asin(rho) / (2 pi), so rho = sin(2 pi (p00 - 1/4)).\n    rho = tetrachoric([[40, 10], [10, 40]])\n    return {\"ok\": abs(rho - math.sin(2 * math.pi * 0.15)) < 1e-6 and abs(kappa([(0, 0), (1, 1), (1, 0), (0, 1)])) < 1e-12}\n",
+    "options": {}
+  }
+}

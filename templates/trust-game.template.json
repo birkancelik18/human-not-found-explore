@@ -3,7 +3,7 @@
   "name": "Trust game",
   "author": "Human Not Found",
   "description": "Original study: Berg, J., Dickhaut, J., & McCabe, K. (1995). Trust, reciprocity, and social history. Games and Economic Behavior, 10(1), 122-142. Both people in an anonymous pair received $10. The sender could send any part of it to the receiver; the amount sent was tripled, and the receiver decided how much to send back. Trust games appear in 47 of the 500 studies in our survey. This template follows the no-history condition: one sender, one receiver, $10 each, amount sent tripled, one round. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-  "created_at": "2026-11-18T01:13:22.341+00:00",
+  "created_at": "2026-11-26T08:52:22.511+00:00",
   "spec": {
     "components": [
       {
@@ -94,7 +94,7 @@
             "persona": ""
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 1",
         "enabled": true,
@@ -110,7 +110,7 @@
             "persona": ""
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 2",
         "enabled": true,
@@ -134,8 +134,8 @@
     },
     {
       "bundle_id": "hnf.participants",
-      "version": "1.0.0",
-      "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
     }
   ]
 }

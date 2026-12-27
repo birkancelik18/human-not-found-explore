@@ -3,7 +3,7 @@
   "name": "Hidden profile: solving a problem versus making a judgment",
   "author": "Human Not Found",
   "description": "Original study: Stasser, G., & Stewart, D. (1992). Discovery of hidden profiles by decision-making groups: Solving a problem versus making a judgment. Journal of Personality and Social Psychology, 63(3), 426-434. Groups of three read a murder mystery with three suspects. Clues everyone shared pointed to the wrong suspect; the clues that identified the culprit were split among the members, so the group could only find the answer by pooling them. Groups were told either that the case had a correct solution (solve) or to make their best judgment (judge). Hidden-profile tasks appear in 17 of the 500 studies in our survey. This template keeps the two instructions as two conditions: each member gets the shared clues and two of their own in their private information, the group discusses over three rounds, then decides by consensus (up to three votes). The case is new, written for this template, and follows the paradigm; it is not the original booklet. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-  "created_at": "2026-11-18T01:13:22.386+00:00",
+  "created_at": "2026-11-26T08:52:22.536+00:00",
   "spec": {
     "components": [],
     "conditions": [
@@ -140,7 +140,7 @@
             "persona": ""
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 1",
         "enabled": true,
@@ -170,7 +170,7 @@
             "persona": ""
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 2",
         "enabled": true,
@@ -200,7 +200,7 @@
             "persona": ""
           },
           "id": "hnf.participants.model",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         "display_name": "Participant 3",
         "enabled": true,
@@ -285,8 +285,8 @@
     },
     {
       "bundle_id": "hnf.participants",
-      "version": "1.0.0",
-      "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
     }
   ]
 }

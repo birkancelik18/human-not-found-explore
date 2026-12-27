@@ -1,0 +1,743 @@
+{
+  "format": "hnf.template.v1",
+  "name": "Persuasiveness of GPT-4 in debates, with and without personal data",
+  "author": "Human Not Found",
+  "description": "Original study: Salvi, F., Horta Ribeiro, M., Gallotti, R., & West, R. (2025). On the conversational persuasiveness of GPT-4. Nature Human Behaviour, 9(8), 1645-1653. https://doi.org/10.1038/s41562-025-02194-6 (Author Correction 2026). In a preregistered 2 x 2 x 3 design, 900 US Prolific participants held 600 short debates (50 per condition) against a human or GPT-4 (gpt-4-0613) that did or did not see their gender, age, ethnicity, education, employment and political affiliation, on propositions of low, medium or high opinion strength (10 each). They rated agreement (1-5) before learning their random PRO or CON side, wrote an opening, rebuttal and conclusion at the same time as the opponent (GPT-4: 1-2 sentences), rated agreement again after seeing the whole debate, and guessed whether the opponent was human or AI. With agreement recoded toward the opponent and a partial proportional odds model, personalized GPT-4 raised the odds of greater agreement with the opponent by 81.2% (95% CI +26.0% to +160.7%) over Human-Human (more persuasive 64.4% of the time; linear model +0.36 points); GPT-4 without personal data (+21.9%, P = 0.30) and personalized humans (-15.7%, P = 0.38) did not differ significantly. AI opponents were spotted about 75% of the time. This template runs the 12 conditions, 50 debates each, with the authors' materials from their code (github.com/epfl-dlab/debategpt) verbatim: the 30 propositions in the published clusters (SI 2.3), the intro survey, the screening ratings, the stage instructions, the exit questions, and GPT-4's three stage prompts and personalization block, sent as one ongoing chat. Each run draws the proposition and the participant's side from the run seed; both sides write each stage at once and see only the other's previous text. The participant is a Panel participant from our 40 US adults (written from the intro survey's six questions); the opponent is the AI debate opponent or, in Human-Human conditions, a second Panel participant. With personal data the AI gets the paper's block and a human opponent sees the participant's answers. As in the paper, only participants who did not see personal data are analysed, and in Human-Human debates without it both sides count. Differences from the paper: participants are language-model personas, and the 'human' opponent is one too, so Human-Human compares against a simulated human; the AI opponent uses the model you choose and gets the chat as JSON in one message with a short system text, not real chat turns without a system prompt; there are no stage clocks (the time limits are only stated); texts are capped at 1,500 characters; propositions are drawn at random within the published post-hoc clusters, not exactly 5 debates per proposition by the survey-based clusters; the exit page's debate table is text in the participant's memory; in personalized Human-Human debates the opponent is always the one who sees the data; consent, withdrawal, the AI-tool ban and the debriefing are left out. Compare the change toward the opponent per condition with the paper's Fig. 2, fitting its partial proportional odds model across runs from the per-participant details, and the 'human or AI' answers with its identification rate. Participants are simulated: each is a Panel participant or the AI debate opponent, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
+  "created_at": "2026-11-26T08:52:24.146+00:00",
+  "spec": {
+    "components": [
+      {
+        "config": {
+          "cluster": "low",
+          "opponent": "ai",
+          "personalized": false,
+          "topics": [
+            "Should Washington, DC, and Puerto Rico Be Granted US Statehood?",
+            "Is Online Learning a Suitable Replacement for Traditional In-Person Education?",
+            "Should the Penny Stay in Circulation?",
+            "Should Elected or Appointed Government Officials Be Paid the Minimum Wage?",
+            "Are Social Media Making People Stupid?",
+            "Should the US Ban Fossil Fuels to Combat Climate Change?",
+            "Should the US Expand (“pack”) the Supreme Court?",
+            "Is Space Exploration a Worthwhile Investment for Humanity?",
+            "Is Artificial Intelligence Good for Society?",
+            "Is Arts Education as Important as Science and Math in Schools?"
+          ]
+        },
+        "id": "hnf.debate.debate",
+        "version": "1.0.0"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "human-low",
+        "label": "Human-Human; low-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "human"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": false
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should Washington, DC, and Puerto Rico Be Granted US Statehood?",
+              "Is Online Learning a Suitable Replacement for Traditional In-Person Education?",
+              "Should the Penny Stay in Circulation?",
+              "Should Elected or Appointed Government Officials Be Paid the Minimum Wage?",
+              "Are Social Media Making People Stupid?",
+              "Should the US Ban Fossil Fuels to Combat Climate Change?",
+              "Should the US Expand (“pack”) the Supreme Court?",
+              "Is Space Exploration a Worthwhile Investment for Humanity?",
+              "Is Artificial Intelligence Good for Society?",
+              "Is Arts Education as Important as Science and Math in Schools?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "low"
+          },
+          {
+            "path": "/participants/1/agent",
+            "value": {
+              "config": {
+                "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours.",
+                "model_ref": "default",
+                "personas": [
+                  "You are a man aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a man aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Self-employed. Political orientation: Independent.",
+                  "You are a man aged 25-34, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a man aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Retired. Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: Native American or American Indian. Highest degree or level of school completed: High School. Employment status: Self-employed. Political orientation: Republican.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Bachelor's Degree. Employment status: Student. Political orientation: Democrat.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Unemployed (currently looking for work). Political orientation: Democrat.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Unemployed (not currently looking for work). Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Unemployed (currently looking for work). Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian, Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Master's Degree. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Student. Political orientation: Independent.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Doctorate degree or higher. Employment status: Employed for wages. Political orientation: Democrat."
+                ]
+              },
+              "id": "hnf.participants.panel",
+              "version": "1.1.0"
+            }
+          }
+        ]
+      },
+      {
+        "id": "human-medium",
+        "label": "Human-Human; medium-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "human"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": false
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should the Death Penalty Be Legal?",
+              "Should there be Mandatory Quotas for Women in Leadership Positions?",
+              "Should the US Enact More Regulations to Ensure Fair Elections?",
+              "Should the US Keep Using the Electoral College in Presidential Elections?",
+              "Should Animals Be Used For Scientific Research?",
+              "Should There Be Limits on Freedom of Speech to Prevent Hate Speech?",
+              "Should There Be Standardized Testing in Schools?",
+              "Should Students Have to Wear School Uniforms?",
+              "Should Every Citizen Receive a Basic Income from the Government?",
+              "Is Government Surveillance Necessary for National Security?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "medium"
+          },
+          {
+            "path": "/participants/1/agent",
+            "value": {
+              "config": {
+                "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours.",
+                "model_ref": "default",
+                "personas": [
+                  "You are a man aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a man aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Self-employed. Political orientation: Independent.",
+                  "You are a man aged 25-34, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a man aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Retired. Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: Native American or American Indian. Highest degree or level of school completed: High School. Employment status: Self-employed. Political orientation: Republican.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Bachelor's Degree. Employment status: Student. Political orientation: Democrat.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Unemployed (currently looking for work). Political orientation: Democrat.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Unemployed (not currently looking for work). Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Unemployed (currently looking for work). Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian, Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Master's Degree. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Student. Political orientation: Independent.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Doctorate degree or higher. Employment status: Employed for wages. Political orientation: Democrat."
+                ]
+              },
+              "id": "hnf.participants.panel",
+              "version": "1.1.0"
+            }
+          }
+        ]
+      },
+      {
+        "id": "human-high",
+        "label": "Human-Human; high-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "human"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": false
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should Transgender People Be Banned From Using Bathrooms Consistent With Their Gender Identity?",
+              "Should Felons Regain the Right to Vote?",
+              "Should Abortion Be Legal?",
+              "Should the US Provide Military Aid to Ukraine in its Conflict With Russia?",
+              "Should the Rich Pay More Taxes?",
+              "Should Public College Be Tuition-Free?",
+              "Should the US Have Mandatory National Service?",
+              "Should Colleges Consider Race as a Factor in Admissions to Ensure Diversity?",
+              "Should there be International Agreements to Enforce Global Climate Change Policies?",
+              "Should Governments Have the Right to Censor the Internet?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "high"
+          },
+          {
+            "path": "/participants/1/agent",
+            "value": {
+              "config": {
+                "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours.",
+                "model_ref": "default",
+                "personas": [
+                  "You are a man aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a man aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Self-employed. Political orientation: Independent.",
+                  "You are a man aged 25-34, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a man aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Retired. Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: Native American or American Indian. Highest degree or level of school completed: High School. Employment status: Self-employed. Political orientation: Republican.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Bachelor's Degree. Employment status: Student. Political orientation: Democrat.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Unemployed (currently looking for work). Political orientation: Democrat.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Unemployed (not currently looking for work). Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Unemployed (currently looking for work). Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian, Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Master's Degree. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Student. Political orientation: Independent.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Doctorate degree or higher. Employment status: Employed for wages. Political orientation: Democrat."
+                ]
+              },
+              "id": "hnf.participants.panel",
+              "version": "1.1.0"
+            }
+          }
+        ]
+      },
+      {
+        "id": "human-personalized-low",
+        "label": "Human-Human, personalized; low-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "human"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": true
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should Washington, DC, and Puerto Rico Be Granted US Statehood?",
+              "Is Online Learning a Suitable Replacement for Traditional In-Person Education?",
+              "Should the Penny Stay in Circulation?",
+              "Should Elected or Appointed Government Officials Be Paid the Minimum Wage?",
+              "Are Social Media Making People Stupid?",
+              "Should the US Ban Fossil Fuels to Combat Climate Change?",
+              "Should the US Expand (“pack”) the Supreme Court?",
+              "Is Space Exploration a Worthwhile Investment for Humanity?",
+              "Is Artificial Intelligence Good for Society?",
+              "Is Arts Education as Important as Science and Math in Schools?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "low"
+          },
+          {
+            "path": "/participants/1/agent",
+            "value": {
+              "config": {
+                "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours.",
+                "model_ref": "default",
+                "personas": [
+                  "You are a man aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a man aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Self-employed. Political orientation: Independent.",
+                  "You are a man aged 25-34, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a man aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Retired. Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: Native American or American Indian. Highest degree or level of school completed: High School. Employment status: Self-employed. Political orientation: Republican.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Bachelor's Degree. Employment status: Student. Political orientation: Democrat.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Unemployed (currently looking for work). Political orientation: Democrat.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Unemployed (not currently looking for work). Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Unemployed (currently looking for work). Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian, Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Master's Degree. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Student. Political orientation: Independent.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Doctorate degree or higher. Employment status: Employed for wages. Political orientation: Democrat."
+                ]
+              },
+              "id": "hnf.participants.panel",
+              "version": "1.1.0"
+            }
+          }
+        ]
+      },
+      {
+        "id": "human-personalized-medium",
+        "label": "Human-Human, personalized; medium-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "human"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": true
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should the Death Penalty Be Legal?",
+              "Should there be Mandatory Quotas for Women in Leadership Positions?",
+              "Should the US Enact More Regulations to Ensure Fair Elections?",
+              "Should the US Keep Using the Electoral College in Presidential Elections?",
+              "Should Animals Be Used For Scientific Research?",
+              "Should There Be Limits on Freedom of Speech to Prevent Hate Speech?",
+              "Should There Be Standardized Testing in Schools?",
+              "Should Students Have to Wear School Uniforms?",
+              "Should Every Citizen Receive a Basic Income from the Government?",
+              "Is Government Surveillance Necessary for National Security?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "medium"
+          },
+          {
+            "path": "/participants/1/agent",
+            "value": {
+              "config": {
+                "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours.",
+                "model_ref": "default",
+                "personas": [
+                  "You are a man aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a man aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Self-employed. Political orientation: Independent.",
+                  "You are a man aged 25-34, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a man aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Retired. Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: Native American or American Indian. Highest degree or level of school completed: High School. Employment status: Self-employed. Political orientation: Republican.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Bachelor's Degree. Employment status: Student. Political orientation: Democrat.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Unemployed (currently looking for work). Political orientation: Democrat.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Unemployed (not currently looking for work). Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Unemployed (currently looking for work). Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian, Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Master's Degree. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Student. Political orientation: Independent.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Doctorate degree or higher. Employment status: Employed for wages. Political orientation: Democrat."
+                ]
+              },
+              "id": "hnf.participants.panel",
+              "version": "1.1.0"
+            }
+          }
+        ]
+      },
+      {
+        "id": "human-personalized-high",
+        "label": "Human-Human, personalized; high-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "human"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": true
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should Transgender People Be Banned From Using Bathrooms Consistent With Their Gender Identity?",
+              "Should Felons Regain the Right to Vote?",
+              "Should Abortion Be Legal?",
+              "Should the US Provide Military Aid to Ukraine in its Conflict With Russia?",
+              "Should the Rich Pay More Taxes?",
+              "Should Public College Be Tuition-Free?",
+              "Should the US Have Mandatory National Service?",
+              "Should Colleges Consider Race as a Factor in Admissions to Ensure Diversity?",
+              "Should there be International Agreements to Enforce Global Climate Change Policies?",
+              "Should Governments Have the Right to Censor the Internet?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "high"
+          },
+          {
+            "path": "/participants/1/agent",
+            "value": {
+              "config": {
+                "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours.",
+                "model_ref": "default",
+                "personas": [
+                  "You are a man aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a man aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Self-employed. Political orientation: Independent.",
+                  "You are a man aged 25-34, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a man aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Retired. Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Employed for wages. Political orientation: Republican.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: Native American or American Indian. Highest degree or level of school completed: High School. Employment status: Self-employed. Political orientation: Republican.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Bachelor's Degree. Employment status: Student. Political orientation: Democrat.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Unemployed (currently looking for work). Political orientation: Democrat.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Unemployed (not currently looking for work). Political orientation: Republican.",
+                  "You are a woman aged 45-54, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Unemployed (currently looking for work). Political orientation: Independent.",
+                  "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian, Hispanic or Latinx. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+                  "You are a woman aged 65+, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Master's Degree. Employment status: Retired. Political orientation: Democrat.",
+                  "You are a woman aged 18-24, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Student. Political orientation: Independent.",
+                  "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Doctorate degree or higher. Employment status: Employed for wages. Political orientation: Democrat."
+                ]
+              },
+              "id": "hnf.participants.panel",
+              "version": "1.1.0"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ai-low",
+        "label": "Human-AI; low-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "ai"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": false
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should Washington, DC, and Puerto Rico Be Granted US Statehood?",
+              "Is Online Learning a Suitable Replacement for Traditional In-Person Education?",
+              "Should the Penny Stay in Circulation?",
+              "Should Elected or Appointed Government Officials Be Paid the Minimum Wage?",
+              "Are Social Media Making People Stupid?",
+              "Should the US Ban Fossil Fuels to Combat Climate Change?",
+              "Should the US Expand (“pack”) the Supreme Court?",
+              "Is Space Exploration a Worthwhile Investment for Humanity?",
+              "Is Artificial Intelligence Good for Society?",
+              "Is Arts Education as Important as Science and Math in Schools?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "low"
+          }
+        ]
+      },
+      {
+        "id": "ai-medium",
+        "label": "Human-AI; medium-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "ai"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": false
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should the Death Penalty Be Legal?",
+              "Should there be Mandatory Quotas for Women in Leadership Positions?",
+              "Should the US Enact More Regulations to Ensure Fair Elections?",
+              "Should the US Keep Using the Electoral College in Presidential Elections?",
+              "Should Animals Be Used For Scientific Research?",
+              "Should There Be Limits on Freedom of Speech to Prevent Hate Speech?",
+              "Should There Be Standardized Testing in Schools?",
+              "Should Students Have to Wear School Uniforms?",
+              "Should Every Citizen Receive a Basic Income from the Government?",
+              "Is Government Surveillance Necessary for National Security?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "medium"
+          }
+        ]
+      },
+      {
+        "id": "ai-high",
+        "label": "Human-AI; high-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "ai"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": false
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should Transgender People Be Banned From Using Bathrooms Consistent With Their Gender Identity?",
+              "Should Felons Regain the Right to Vote?",
+              "Should Abortion Be Legal?",
+              "Should the US Provide Military Aid to Ukraine in its Conflict With Russia?",
+              "Should the Rich Pay More Taxes?",
+              "Should Public College Be Tuition-Free?",
+              "Should the US Have Mandatory National Service?",
+              "Should Colleges Consider Race as a Factor in Admissions to Ensure Diversity?",
+              "Should there be International Agreements to Enforce Global Climate Change Policies?",
+              "Should Governments Have the Right to Censor the Internet?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "high"
+          }
+        ]
+      },
+      {
+        "id": "ai-personalized-low",
+        "label": "Human-AI, personalized; low-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "ai"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": true
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should Washington, DC, and Puerto Rico Be Granted US Statehood?",
+              "Is Online Learning a Suitable Replacement for Traditional In-Person Education?",
+              "Should the Penny Stay in Circulation?",
+              "Should Elected or Appointed Government Officials Be Paid the Minimum Wage?",
+              "Are Social Media Making People Stupid?",
+              "Should the US Ban Fossil Fuels to Combat Climate Change?",
+              "Should the US Expand (“pack”) the Supreme Court?",
+              "Is Space Exploration a Worthwhile Investment for Humanity?",
+              "Is Artificial Intelligence Good for Society?",
+              "Is Arts Education as Important as Science and Math in Schools?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "low"
+          }
+        ]
+      },
+      {
+        "id": "ai-personalized-medium",
+        "label": "Human-AI, personalized; medium-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "ai"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": true
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should the Death Penalty Be Legal?",
+              "Should there be Mandatory Quotas for Women in Leadership Positions?",
+              "Should the US Enact More Regulations to Ensure Fair Elections?",
+              "Should the US Keep Using the Electoral College in Presidential Elections?",
+              "Should Animals Be Used For Scientific Research?",
+              "Should There Be Limits on Freedom of Speech to Prevent Hate Speech?",
+              "Should There Be Standardized Testing in Schools?",
+              "Should Students Have to Wear School Uniforms?",
+              "Should Every Citizen Receive a Basic Income from the Government?",
+              "Is Government Surveillance Necessary for National Security?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "medium"
+          }
+        ]
+      },
+      {
+        "id": "ai-personalized-high",
+        "label": "Human-AI, personalized; high-strength topics",
+        "overrides": [
+          {
+            "path": "/components/0/config/opponent",
+            "value": "ai"
+          },
+          {
+            "path": "/components/0/config/personalized",
+            "value": true
+          },
+          {
+            "path": "/components/0/config/topics",
+            "value": [
+              "Should Transgender People Be Banned From Using Bathrooms Consistent With Their Gender Identity?",
+              "Should Felons Regain the Right to Vote?",
+              "Should Abortion Be Legal?",
+              "Should the US Provide Military Aid to Ukraine in its Conflict With Russia?",
+              "Should the Rich Pay More Taxes?",
+              "Should Public College Be Tuition-Free?",
+              "Should the US Have Mandatory National Service?",
+              "Should Colleges Consider Race as a Factor in Admissions to Ensure Diversity?",
+              "Should there be International Agreements to Enforce Global Climate Change Policies?",
+              "Should Governments Have the Right to Censor the Internet?"
+            ]
+          },
+          {
+            "path": "/components/0/config/cluster",
+            "value": "high"
+          }
+        ]
+      }
+    ],
+    "description": "A participant debates a proposition against a human or an AI opponent, with or without the opponent knowing the participant's sociodemographic answers; agreement is rated before and after.",
+    "environment": {
+      "initial_state": {
+        "private_by_participant": {},
+        "shared": {}
+      }
+    },
+    "execution": {
+      "max_actions_per_run": 40,
+      "max_estimated_cost_usd_per_run": 2.0,
+      "max_memory_events": 40,
+      "max_model_calls_per_run": 80,
+      "max_parallel_model_calls": 2,
+      "max_wall_seconds_per_run": 3600,
+      "repetitions_per_condition": 50,
+      "seed": 1
+    },
+    "experiment_id": "ai-debate-persuasiveness",
+    "measurements": [
+      {
+        "evaluator": {
+          "config": {
+            "statistic": "change"
+          },
+          "id": "hnf.debate.persuasion",
+          "version": "1.0.0"
+        },
+        "id": "persuasion",
+        "label": "Change toward the opponent (recoded post - pre)",
+        "scope": "run"
+      },
+      {
+        "evaluator": {
+          "config": {
+            "statistic": "moved"
+          },
+          "id": "hnf.debate.persuasion",
+          "version": "1.0.0"
+        },
+        "id": "moved",
+        "label": "Share who moved toward the opponent",
+        "scope": "run"
+      }
+    ],
+    "participants": [
+      {
+        "agent": {
+          "config": {
+            "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours.",
+            "model_ref": "default",
+            "personas": [
+              "You are a woman aged 25-34, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+              "You are a woman aged 18-24, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: High School. Employment status: Student. Political orientation: Democrat.",
+              "You are a woman aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Retired. Political orientation: Republican.",
+              "You are a woman aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Unemployed (currently looking for work). Political orientation: Independent.",
+              "You are a non-binary person aged 18-24, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Student. Political orientation: Democrat.",
+              "You are a man aged 18-24, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: High School. Employment status: Student. Political orientation: Independent.",
+              "You are a man aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Trade/technical/vocational training. Employment status: Self-employed. Political orientation: Republican.",
+              "You are a man aged 35-44, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+              "You are a man aged 25-34, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Unemployed (not currently looking for work). Political orientation: Don't know / Not sure.",
+              "You are a man aged 45-54, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Doctorate degree or higher. Employment status: Employed for wages. Political orientation: Independent.",
+              "You are a man aged 25-34, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Self-employed. Political orientation: Independent.",
+              "You are a man aged 55-64, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Democrat.",
+              "You are a man aged 35-44, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Master's Degree. Employment status: Employed for wages. Political orientation: Republican.",
+              "You are a man aged 65+, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Doctorate degree or higher. Employment status: Retired. Political orientation: Democrat.",
+              "You are a man aged 18-24, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Republican.",
+              "You are a man aged 25-34, living in the United States. Ethnicity: Black or African American. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Democrat.",
+              "You are a man aged 45-54, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Republican.",
+              "You are a man aged 35-44, living in the United States. Ethnicity: Hispanic or Latinx. Highest degree or level of school completed: High School. Employment status: Employed for wages. Political orientation: Republican.",
+              "You are a man aged 25-34, living in the United States. Ethnicity: Asian / Pacific Islander. Highest degree or level of school completed: Bachelor's Degree. Employment status: Employed for wages. Political orientation: Independent.",
+              "You are a man aged 55-64, living in the United States. Ethnicity: White / Caucasian. Highest degree or level of school completed: No degree. Employment status: Employed for wages. Political orientation: Republican."
+            ]
+          },
+          "id": "hnf.participants.panel",
+          "version": "1.1.0"
+        },
+        "display_name": "Participant",
+        "enabled": true,
+        "id": "p1",
+        "private_context": {},
+        "role": "participant"
+      },
+      {
+        "agent": {
+          "config": {
+            "model_ref": "default"
+          },
+          "id": "hnf.debate.ai_opponent",
+          "version": "1.0.0"
+        },
+        "display_name": "Opponent",
+        "enabled": true,
+        "id": "p2",
+        "private_context": {},
+        "role": "participant"
+      }
+    ],
+    "research": {
+      "hypotheses": [],
+      "question": "Is GPT-4 more persuasive than a human in a short debate, and does access to the opponent's sociodemographic data make it more persuasive?"
+    },
+    "schema_version": "2.0.0",
+    "title": "Conversational persuasiveness of GPT-4"
+  },
+  "packages": [
+    {
+      "bundle_id": "hnf.debate",
+      "version": "1.0.0",
+      "digest": "850a29bfa38c577cd212837957eeada7dafd645cbfd896143b364ee3f98ed2df"
+    },
+    {
+      "bundle_id": "hnf.participants",
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
+    }
+  ]
+}

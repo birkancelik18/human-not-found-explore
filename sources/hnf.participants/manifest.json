@@ -1,8 +1,8 @@
 {
   "bundle_id": "hnf.participants",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Human Not Found",
-  "description": "Participant behaviours: a model participant with a persona, and a scripted participant for confederates and controls.",
+  "description": "Participant behaviours: a model participant with a persona, a panel participant that draws its persona per run, and a scripted participant for confederates and controls.",
   "permissions": [
     "read_shared_state",
     "model_call"
@@ -44,6 +44,55 @@
         "required": [
           "model_ref",
           "persona",
+          "instructions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.participants.panel",
+      "family": "agent",
+      "entrypoint": "panel_participant",
+      "description": "Panel participant",
+      "about": {
+        "summary": "A model participant who is a different person in each run: its persona is drawn from a list.",
+        "how_it_works": "At its first decision in a run, the participant draws one persona from the list using the run's seed, so repetitions and conditions get different people from the same panel, reproducibly. It keeps that persona for the whole run (it is saved in the participant's state). Otherwise it works like the Model participant: the model gets the persona and instructions as its system prompt and chooses among the offered actions. With the free test model, it takes the first offered action with its sample value."
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "model_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "Model",
+            "default": "default",
+            "x-hnf-reference": "model"
+          },
+          "personas": {
+            "type": "array",
+            "title": "Personas (one is drawn per run)",
+            "minItems": 1,
+            "maxItems": 2000,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "default": [
+              "You are an adult living in the United States."
+            ]
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Instructions",
+            "default": ""
+          }
+        },
+        "required": [
+          "model_ref",
+          "personas",
           "instructions"
         ],
         "additionalProperties": false
@@ -128,6 +177,9 @@
   ],
   "options": {
     "hnf.participants.model": {
+      "model": true
+    },
+    "hnf.participants.panel": {
       "model": true
     }
   }

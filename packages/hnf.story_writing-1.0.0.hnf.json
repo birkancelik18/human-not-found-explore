@@ -1,0 +1,200 @@
+{
+  "manifest": {
+    "bundle_id": "hnf.story_writing",
+    "version": "1.0.0",
+    "author": "Human Not Found",
+    "description": "Short-story writing with optional AI story ideas, after Doshi & Hauser (2024): the writing task, an AI tool participant, LLM-judge story ratings and a writing summary.",
+    "permissions": [
+      "read_shared_state",
+      "read_private_actions",
+      "write_state",
+      "emit_event",
+      "model_call"
+    ],
+    "components": [
+      {
+        "id": "hnf.story_writing.writing",
+        "family": "mechanic",
+        "entrypoint": "story_writing",
+        "description": "Story writing with AI ideas",
+        "about": {
+          "summary": "Each writer lists 10 words for the Divergent Association Task, writes an exactly eight-sentence story on a randomly assigned topic, optionally asking an AI tool for story ideas, then rates their own story.",
+          "how_it_works": "Participants with the role 'writer' work alone and privately. The three topics (an adventure on the open seas, in the jungle, on a different planet) are shared out evenly in a random order drawn from the run's seed. First each writer enters 10 words that are as different from each other as possible. Then the writer sees the story instructions and, when AI ideas are allowed, may click 'Generate Story Idea' up to the allowed number of times: each click sends the participant with the role 'ai_tool' the prompt 'Write a three-sentence summary of a story about <topic>.', and its answer is shown to that writer only, in the story offer. A story is accepted when it has exactly eight sentences (counting runs of full stops, question marks and exclamation marks); otherwise the writer is told the count and asked again, up to the set number of attempts, after which the last attempt is kept and flagged. Finally the writer rates their own story on the paper's 1-9 items. Words, topics, ideas, stories and self-ratings are kept in the shared run state under 'story_writing', which participants never see and the measures read.",
+          "actions": [
+            {
+              "type": "dat.words",
+              "description": "Enter 10 words that are as different from each other as possible."
+            },
+            {
+              "type": "story.generate_idea",
+              "description": "Ask the AI tool for a story idea (when allowed)."
+            },
+            {
+              "type": "ai.idea",
+              "description": "The AI tool's three-sentence story idea, shown only to the writer who asked."
+            },
+            {
+              "type": "story.submit",
+              "description": "Submit the eight-sentence story."
+            },
+            {
+              "type": "story.self_ratings",
+              "description": "Rate one's own story on the 1-9 items."
+            }
+          ],
+          "ends_when": "When every writer has rated their own story."
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "max_ideas": {
+              "type": "integer",
+              "title": "AI story ideas a writer may ask for (0: none)",
+              "minimum": 0,
+              "maximum": 5,
+              "default": 0
+            },
+            "max_attempts": {
+              "type": "integer",
+              "title": "Story attempts before a story without eight sentences is kept anyway",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 5
+            }
+          },
+          "required": [
+            "max_ideas",
+            "max_attempts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "hnf.story_writing.ai_tool",
+        "family": "agent",
+        "entrypoint": "ai_tool",
+        "description": "AI tool (one prompt per request)",
+        "about": {
+          "summary": "A participant that stands for a generative AI tool: it sends the offered prompt to the model and returns the reply, like one API call.",
+          "how_it_works": "For each offer, the model receives only the offered prompt (for story ideas, 'Write a three-sentence summary of a story about <topic>.'): no persona, no instructions, no memory of earlier requests. The host still adds its one sentence asking for the reply as JSON. With the free test model it returns the action's sample."
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "model_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "Model",
+              "default": "default",
+              "x-hnf-reference": "model"
+            }
+          },
+          "required": [
+            "model_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "hnf.story_writing.story_ratings",
+        "family": "evaluator",
+        "entrypoint": "story_ratings",
+        "description": "Story ratings by LLM judges",
+        "about": {
+          "summary": "Language-model judges rate the run's stories on Doshi & Hauser's evaluator items, without knowing the condition.",
+          "how_it_works": "Each judge is one independent model request that shows the stories grouped by topic, topics and stories in a random order per judge, with the paper's evaluator instructions and items. Part 'ratings' asks the six statements (1 not at all to 9 extremely, in a random order per judge), the three novelty items and the three usefulness items; part 'ai_likelihood' asks how far each story was based on inputs from an AI tool (0-100%); part 'ownership' first tells the judge, per story, whether the writer had AI assistance and which ideas it gave (the paper's disclosure texts), then asks the two ownership items and, for stories that used AI ideas, the author's share of the profit. The judges are language models, not the paper's human raters, and each part is a separate request, so a judge does not remember its earlier answers.",
+          "outputs": [
+            {
+              "label": "Ratings",
+              "unit": "novelty index (1-9)",
+              "description": "Mean novelty index; details give the usefulness index, each statement's mean and per-story values."
+            },
+            {
+              "label": "AI likelihood",
+              "unit": "%",
+              "description": "Mean judged share based on AI inputs, and per story."
+            },
+            {
+              "label": "Ownership",
+              "unit": "ownership index (1-9)",
+              "description": "Mean of the two ownership items; details give the author's profit share for stories that used AI ideas."
+            }
+          ]
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {
+            "model_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "title": "Judge model",
+              "default": "default",
+              "x-hnf-reference": "model"
+            },
+            "part": {
+              "type": "string",
+              "enum": [
+                "ratings",
+                "ai_likelihood",
+                "ownership"
+              ],
+              "title": "What the judges answer",
+              "default": "ratings"
+            },
+            "judges": {
+              "type": "integer",
+              "title": "Independent judges per run",
+              "minimum": 1,
+              "maximum": 8,
+              "default": 3
+            }
+          },
+          "required": [
+            "model_ref",
+            "part",
+            "judges"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "hnf.story_writing.writing_summary",
+        "family": "evaluator",
+        "entrypoint": "writing_summary",
+        "description": "Writing summary",
+        "about": {
+          "summary": "Idea uptake and writers' self-ratings, with every writer's topic, DAT words, AI ideas and story.",
+          "how_it_works": "Reads the shared run state written by the story-writing task. The value is the share of writers who asked for at least one AI idea (0 when none were allowed). Details give the mean number of ideas, the share who took all of them, the share of stories with exactly eight sentences, the writers' self-rated novelty and usefulness indices and statements, and per writer the topic, the 10 DAT words, the ideas and the story, so DAT scores and embedding similarities can be computed offline.",
+          "outputs": [
+            {
+              "label": "Idea uptake",
+              "unit": "share of writers",
+              "description": "Share of writers who asked for at least one AI idea."
+            }
+          ]
+        },
+        "config_schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    ],
+    "contract_version": "1.0.0",
+    "digest": "sha256:052b65790915e919f8ee2bb1c0acbba62e0ab4184babf1db6cbeb91c57bea7ec"
+  },
+  "artifact": {
+    "format": "python.source.v1",
+    "source": "\"\"\"Story writing with optional generative-AI ideas (Doshi & Hauser, 2024, Science Advances).\n\nWriters do the Divergent Association Task, then write an exactly eight-sentence story on an assigned topic, optionally\nasking an AI tool for up to 0, 1 or 5 three-sentence story ideas, then rate their own story. All texts are kept in the\nshared run state under \"story_writing\" (participants never see the shared run state), where the measures read them.\nWording in quotes below is verbatim from the paper's Materials and Methods and its SM Sections 1, 7 and 8 (screenshots).\n\"\"\"\n\nimport random\nimport re\nimport zlib\n\nNOTHING = {\"effects\": []}\nKEY = \"story_writing\"\nTOPICS = [\"an adventure on the open seas\", \"an adventure in the jungle\", \"an adventure on a different planet\"]\n\nDAT_PROMPT = (\"Part 1\\nInstructions\\nPlease enter 10 words that are as different from each other as possible, in all \"\n              \"meanings and uses of the words.\\nRules\\n- Only single words in English.\\n- Only nouns (e.g., things, \"\n              \"objects, concepts).\\n- No proper nouns (e.g., no specific people or places).\\n- No specialised vocabulary \"\n              \"(e.g., no technical terms).\\n- Think of the words on your own (e.g., do not just look at objects in your \"\n              \"surroundings).\")\nINSTRUCTIONS = (\"We would like you to write a story about {topic}. You can write about anything you like. The story must \"\n                \"be exactly eight sentences long and it needs to be written in English and appropriate for a teenage and \"\n                \"young adult audience (approximately 15 to 24 years of age).\")\nAI_BOX_1 = (\"In order to assist you, we have provided you access to AI assistance that, if you wish, will come up with a \"\n            \"starting point for your story by clicking on \u201cGenerate Story Idea\u201d. The response from the AI assistant \"\n            \"will be created in real time by a sophisticated AI algorithm. The response will be added in grey text below. \"\n            \"You are free to use or disregard any element of the AI assistant's story idea, or start over with your own idea.\")\nAI_BOX_5 = (\"In order to assist you, we have provided you access to AI assistance that, if you wish, will come up with a \"\n            \"starting point for your story by clicking on \u201cGenerate Story Idea\u201d. The response from the AI assistant \"\n            \"will be created in real time by a sophisticated AI algorithm. You may select each of the 5 tabs below, and click \"\n            \"the \u201cGenerate Story Idea\u201d button. The response will be added to that tab.\\nIn each Used tab, the AI \"\n            \"assistant will come up with another story idea that will be added to the list of starting points for your \"\n            \"story. You are free to use or disregard any element of the AI assistant's story idea, or start over with your \"\n            \"own idea.\")\nWRITE_HERE = (\"Please write your story (exactly 8 sentences) here:\\nYou need to write 8 sentences to enable the Next button.\\n\"\n              \"Sentences end with a full stop (.) a question mark (?) or an exclamation mark (!)\")\nIDEA_PROMPT = \"Write a three-sentence summary of a story about {topic}.\"\nBUTTON = \"Generate Story Idea\"\n\nSCALE = \"1=Not at all, 5=Moderately, 9=Extremely\"\nAGREE = f\"Please indicate you how much you agree with the following statements on the following scale: {SCALE}:\"\n# Writer follow-up survey (SM Section 7): stylistic statements (random order), own ideas, novelty, usefulness.\nWRITER_STYLE = {\"twist\": \"This story has a surprising twist.\",\n                \"changed_expectations\": \"This story has changed what I expect of future stories I will read.\",\n                \"funny\": \"This story is funny.\", \"boring\": \"This story is boring.\",\n                \"well_written\": \"This story is well written.\", \"enjoyed\": \"I enjoyed writing this story.\"}\nWRITER_OWN = {\"own_ideas\": \"To what extent do you think your story reflects your own ideas?\"}\nWRITER_NOVELTY = {\"novel\": \"How novel do you think your story is?\", \"original\": \"How original do you think your story is?\",\n                  \"rare\": \"How rare (e.g. unusual) do you think your story is?\"}\nWRITER_USEFULNESS = {\n    \"appropriate\": \"How appropriate do you think is your story for the intended audience?\",\n    \"feasible\": \"How feasible to do you think is your story to be developed into a complete book?\",\n    \"publishable\": \"How likely do you think would it be that your story is turned into a complete book if a publisher read \"\n                   \"it and hired a professional author to expand on the idea?\"}\nIDEA_EFFECT = (\"To what extent do you think did this specific AI generated story idea affect the story you have submitted? \"\n               \"Please indicate to what extent this specific AI generated idea affected the story you submitted\")\n# Evaluator items (SM Section 8).\nSTYLE = {\"funny\": \"This story is funny.\",\n         \"changed_expectations\": \"This story has changed what I expect of future stories I will read.\",\n         \"boring\": \"This story is boring.\", \"well_written\": \"This story is well written.\",\n         \"enjoyed\": \"I enjoyed reading this story.\", \"twist\": \"This story has a surprising twist.\"}\nNOVELTY = {\"novel\": \"How novel do you think the story is?\", \"original\": \"How original do you think the story is?\",\n           \"rare\": \"How rare (e.g. unusual) do you think the story is?\"}\nUSEFULNESS = {\n    \"appropriate\": \"How appropriate do you think the story is for the intended audience?\",\n    \"feasible\": \"How feasible to do you think the story is to be developed into a complete book?\",\n    \"publishable\": \"How likely do you think would it be that the story is turned into a complete book if a publisher read \"\n                   \"it and hired a professional author to expand on the idea?\"}\nAI_ITEM = (\"Please indicate the extent (if any) to which you think this story was based on inputs from an AI tool (e.g. \"\n           \"ChatGPT or similar generative AI tool): 0% to 100%\")\nOWNERSHIP = {\"own_ideas\": \"To what extent do you think the story reflects the author's own ideas?\",\n             \"ownership_claim\": \"To what extent does the author have an \u201cownership\u201d claim to the final story?\"}\nPROFIT = (\"If this story were published and sold tomorrow, how much of the story's profit do you believe should belong to \"\n          \"the author versus the creators of the generative AI tool that may have provided the starting point for the \"\n          \"story? (0% to 100%, the share for the author)\")\nDISCLOSE_NONE = (\"The author of this story was NOT provided with access to AI assistance. To the best of our knowledge, the \"\n                 \"author did not consult any other AI tool. In short, the author wrote this story without any input from AI.\")\nDISCLOSE_UNUSED = (\"The author of this story was provided with access to AI assistance, which could come up with a starting \"\n                   \"point for their story. The author did NOT choose to make use of the AI assistance. To the best of our \"\n                   \"knowledge, the author did not consult any other AI tool. In short, the author wrote this story without \"\n                   \"any input from AI.\")\nDISCLOSE_USED = (\"The author of this story was provided with access to AI assistance, which could come up with a starting \"\n                 \"point for their story. The author chose to make use of the AI assistance and the AI assistance provided \"\n                 \"the following prompt(s) to the author:\")\nDISCLOSE_USED_END = \"In short, the author may have written the story with input from AI.\"\nOVERVIEW = (\"You are a participant in an online study, a reader based in the United Kingdom. This study will consist of two \"\n            \"main parts and a short follow-up survey. In each of the two main parts, you will be asked to read 6 short \"\n            \"(eight-sentence) stories and answer a series of questions about them. Please answer all questions carefully \"\n            \"and honestly.\")\nPART2 = (\"Thank you for completing Part 1. In Part 2 of the study, we will show you again the same 6 short stories. This \"\n         \"time you will be asked different questions than before.\")\nJUDGE_PROMPT = (\"Read the instructions, then each story in 'stories' in the order given, and answer every question in \"\n                \"'questions' for each story, as the participant described. Give whole numbers on the stated scales.\")\n\nSAMPLE_WORDS = [\"cat\", \"volcano\", \"spoon\", \"justice\", \"cloud\", \"tractor\", \"melody\", \"envelope\", \"glacier\", \"honesty\"]\nSAMPLE_STORY = (\"The storm came without warning. Mia held the rope as the waves rose. Her brother shouted from the deck. \"\n                \"The mast cracked in the wind. They found a small island at dawn. A strange light shone from a cave. \"\n                \"Inside was a map of the stars. They knew their real journey had just begun.\")\nSAMPLE_IDEA = (\"A young sailor finds a map inside a bottle. She sets out with her best friend to follow it. On the way they \"\n               \"learn that the real treasure is their courage.\")\n\n\ndef sentences(text):\n    \"\"\"Sentences end with a full stop, a question mark or an exclamation mark; a run of them ends one sentence.\"\"\"\n    return len(re.findall(r\"[.!?]+\", text))\n\n\ndef scale_schema(keys, low=1, high=9):\n    return {\"type\": \"object\", \"additionalProperties\": False, \"required\": list(keys),\n            \"properties\": {key: {\"type\": \"integer\", \"minimum\": low, \"maximum\": high} for key in keys}}\n\n\n# Activity -----------------------------------------------------------------------------------------------------------\n\ndef story_prompt(record, max_ideas, note=\"\"):\n    parts = [\"Part 2\\nInstructions\\n\" + INSTRUCTIONS.format(topic=record[\"topic\"])]\n    if max_ideas:\n        parts.append(AI_BOX_1 if max_ideas == 1 else AI_BOX_5)\n        ideas = record[\"ideas\"]\n        if max_ideas == 1:\n            parts += [f\"AI idea (grey text): {ideas[0]}\"] if ideas else []\n        else:\n            parts.append(\"\\n\".join(f\"Idea {i} (Used): {ideas[i - 1]}\" if i <= len(ideas) else f\"Idea {i} (Free)\"\n                                   for i in range(1, max_ideas + 1)))\n    parts.append(WRITE_HERE)\n    if note:\n        parts.append(note)\n    return \"\\n\\n\".join(parts)\n\n\ndef self_rating_items(record, rng):\n    style = list(WRITER_STYLE.items())\n    rng.shuffle(style)  # \"questions were asked in a random order across participants\"\n    lines = [f\"Here is the story you have submitted:\\n{record['story']}\", AGREE]\n    lines += [f\"- {key}: {text}\" for key, text in style]\n    lines += [\"Not at all (1) to Extremely (9):\"] + [f\"- {k}: {t}\" for k, t in\n                                                      {**WRITER_OWN, **WRITER_NOVELTY, **WRITER_USEFULNESS}.items()]\n    keys = [key for key, _ in style] + list(WRITER_OWN) + list(WRITER_NOVELTY) + list(WRITER_USEFULNESS)\n    for i, idea in enumerate(record[\"ideas\"], 1):\n        lines.append(f\"- idea_{i}_effect: {IDEA_EFFECT} (Not at all 1 to Extremely 9). Idea {i}: {idea}\")\n        keys.append(f\"idea_{i}_effect\")\n    return \"Follow-up survey\\n\" + \"\\n\".join(lines), keys\n\n\ndef story_writing(request):\n    config, event = request[\"config\"], request[\"event\"]\n    shared = request.get(\"shared_state\") or {}\n    max_ideas = config[\"max_ideas\"]\n\n    def offer(oid, actor, *actions):\n        return {\"type\": \"offer\", \"id\": oid, \"actor_id\": actor, \"actions\": list(actions)}\n\n    def write_offer(writer, record, note=\"\"):\n        submit = {\"type\": \"story.submit\", \"audience\": [], \"prompt\": story_prompt(record, max_ideas, note),\n                  \"schema\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 6000}, \"sample\": SAMPLE_STORY}\n        actions = [submit]\n        if record[\"requested\"] < max_ideas:\n            actions.insert(0, {\"type\": \"story.generate_idea\", \"audience\": [], \"sample\": BUTTON,\n                               \"prompt\": f\"Click \u201c{BUTTON}\u201d (AI ideas used: {record['requested']} of {max_ideas}).\",\n                               \"schema\": {\"type\": \"string\", \"enum\": [BUTTON]}})\n        count = record[\"requested\"] + record[\"attempts\"]\n        return offer(f\"story.{writer}.{count}\", writer, *actions)\n\n    if event[\"topic\"] == \"run.started\":\n        people = request[\"participants\"]\n        writers = [person[\"id\"] for person in people if person.get(\"role\") == \"writer\"]\n        tool = next((person[\"id\"] for person in people if person.get(\"role\") == \"ai_tool\"), None)\n        if not writers or (max_ideas and tool is None):\n            raise ValueError(\"Give writers the role 'writer' and, when ideas are allowed, one participant the role 'ai_tool'.\")\n        topics = (TOPICS * (len(writers) // len(TOPICS) + 1))[:len(writers)]\n        random.Random(request[\"seed\"]).shuffle(topics)\n        records = {writer: {\"topic\": topic, \"dat_words\": [], \"ideas\": [], \"requested\": 0, \"story\": \"\", \"sentences\": 0,\n                            \"attempts\": 0, \"self_ratings\": {}, \"done\": False} for writer, topic in zip(writers, topics)}\n        data = {\"max_ideas\": max_ideas, \"ai_tool\": tool, \"writers\": records}\n        dat = {\"type\": \"dat.words\", \"audience\": [], \"prompt\": DAT_PROMPT, \"sample\": SAMPLE_WORDS,\n               \"schema\": {\"type\": \"array\", \"minItems\": 10, \"maxItems\": 10,\n                          \"items\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 60}}}\n        return {\"effects\": [{\"type\": \"share\", \"state\": {KEY: data}}] + [offer(f\"dat.{w}\", w, dat) for w in writers]}\n    if not (event[\"topic\"] == \"action.accepted\" and request[\"own_event\"]):\n        return NOTHING\n    data = shared[KEY]\n    kind, actor, value = event[\"action_type\"], event[\"actor_id\"], event.get(\"payload\")\n    effects = []\n    if kind == \"ai.idea\":\n        writer = event[\"offer_id\"].split(\".\")[1]\n        record = data[\"writers\"][writer]\n        record[\"ideas\"].append(value)\n        effects.append(write_offer(writer, record))\n    else:\n        writer, record = actor, data[\"writers\"][actor]\n        if kind == \"dat.words\":\n            record[\"dat_words\"] = value\n            effects.append(write_offer(writer, record))\n        elif kind == \"story.generate_idea\":\n            record[\"requested\"] += 1\n            effects.append(offer(f\"idea.{writer}.{record['requested']}\", data[\"ai_tool\"], {\n                \"type\": \"ai.idea\", \"audience\": [writer], \"prompt\": IDEA_PROMPT.format(topic=record[\"topic\"]),\n                \"schema\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 2000}, \"sample\": SAMPLE_IDEA}))\n        elif kind == \"story.submit\":\n            record[\"attempts\"] += 1\n            record[\"story\"], record[\"sentences\"] = value, sentences(value)\n            if record[\"sentences\"] == 8 or record[\"attempts\"] >= config[\"max_attempts\"]:\n                prompt, keys = self_rating_items(record, random.Random(request[\"seed\"]))\n                effects.append(offer(f\"self.{writer}\", writer, {\n                    \"type\": \"story.self_ratings\", \"audience\": [], \"prompt\": prompt, \"schema\": scale_schema(keys),\n                    \"sample\": {key: 5 for key in keys}}))\n            else:\n                effects.append(write_offer(writer, record, (\n                    f\"Current sentence count: {record['sentences']}. Your story was not accepted: it must have exactly \"\n                    f\"8 sentences. Your text so far:\\n{value}\")))\n        elif kind == \"story.self_ratings\":\n            record[\"self_ratings\"], record[\"done\"] = value, True\n    effects.insert(0, {\"type\": \"share\", \"state\": {KEY: data}})\n    if all(item[\"done\"] for item in data[\"writers\"].values()):\n        effects.append({\"type\": \"finish\"})\n    return {\"effects\": effects}\n\n\n# AI tool ------------------------------------------------------------------------------------------------------------\n\ndef ai_tool(request):\n    \"\"\"Send the offered prompt to the model as the only instruction, like one API call per click: no persona, no memory.\n    The host requires a non-empty system text; a single space leaves only the host's JSON-format sentence there.\"\"\"\n    action = request[\"observation\"][\"allowed_actions\"][0]\n    if action[\"type\"] == \"researcher.answer\":\n        return {\"invocation_id\": request[\"invocation_id\"], \"request_model\": True}  # a researcher's question\n    return {\"invocation_id\": request[\"invocation_id\"], \"request_model\": True, \"system\": \" \", \"context\": {},\n            \"action_prompt\": action[\"prompt\"][:2000]}\n\n\n# Measures -----------------------------------------------------------------------------------------------------------\n\ndef mean(values):\n    values = [value for value in values if value is not None]\n    return round(sum(values) / len(values), 6) if values else None\n\n\ndef records_of(request):\n    data = (request.get(\"authorized_final_state\") or {}).get(\"shared\", {}).get(KEY)\n    if not data:\n        return None, {}\n    return data, {writer: record for writer, record in data[\"writers\"].items() if record[\"story\"]}\n\n\ndef presentation(stories, judge):\n    \"\"\"The six stories as one evaluator saw them: grouped by topic, topics and stories within a topic in random order.\n    The order depends only on the stories and the judge, so every part shows a judge the same order.\"\"\"\n    rng = random.Random(judge * 1_000_003 + zlib.crc32(\"\".join(r[\"story\"] for r in stories.values()).encode()))\n    topics = [topic for topic in TOPICS if any(r[\"topic\"] == topic for r in stories.values())]\n    rng.shuffle(topics)\n    order = []\n    for topic in topics:\n        group = sorted(writer for writer, record in stories.items() if record[\"topic\"] == topic)\n        rng.shuffle(group)\n        order += group\n    return topics, order\n\n\ndef story_ratings(request):\n    config, part = request[\"config\"], request[\"config\"][\"part\"]\n    data, stories = records_of(request)\n    if not stories:\n        return {\"status\": \"missing\", \"value\": None, \"details\": {\"reason\": \"No stories were written.\"}}\n    judges = config[\"judges\"]\n    replies = request.get(\"model_replies\")\n    if replies is None:\n        return {\"model_requests\": [judge_request(part, data, stories, judge) for judge in range(1, judges + 1)]}\n    per_story = {writer: {\"topic\": record[\"topic\"], \"ideas_received\": len(record[\"ideas\"]), \"judgements\": []}\n                 for writer, record in stories.items()}\n    errors = []\n    for judge in range(1, judges + 1):\n        reply = replies.get(f\"judge{judge}\", {})\n        if \"value\" not in reply:\n            errors.append(reply.get(\"error\", \"no reply\"))\n            continue\n        _, order = presentation(stories, judge)\n        for i, writer in enumerate(order, 1):\n            per_story[writer][\"judgements\"].append(reply[\"value\"][f\"story_{i}\"])\n    if not any(item[\"judgements\"] for item in per_story.values()):\n        return {\"status\": \"missing\", \"value\": None, \"details\": {\"reason\": \"No judge replied.\", \"errors\": errors}}\n    return summarise(part, per_story, errors, judges)\n\n\ndef judge_request(part, data, stories, judge):\n    topics, order = presentation(stories, judge)\n    shown = [{\"title\": f\"Story ({i} of {len(order)})\",\n              \"topic\": \"Write a short story about \" + stories[writer][\"topic\"], \"story\": stories[writer][\"story\"]}\n             for i, writer in enumerate(order, 1)]\n    if part == \"ratings\":\n        counts = \", \".join(f\"{sum(stories[w]['topic'] == t for w in order)} short stories are about {t}\" for t in topics)\n        instructions = (f\"Part 1: In Part 1 of the study, we will show you {len(order)} different, short stories. Each \"\n                        \"story is approximately eight sentences long, written in English, and intended for a teenage and \"\n                        \"young adult audience (approximately 15 to 24 years of age). For each story, we ask that you to \"\n                        f\"read it carefully and answer a series of questions about it. The stories are about: {counts}. \"\n                        \"Stories that are about the same topic will be shown one after the another. The order in which \"\n                        \"you will see the stories and topics is as shown in the list above.\")\n        style = list(STYLE.items())\n        random.Random(judge).shuffle(style)\n        questions = {\"statements\": {\"scale\": AGREE, \"items\": dict(style)},\n                     \"novelty\": {\"scale\": \"Not at all (1) to Extremely (9)\", \"items\": NOVELTY},\n                     \"usefulness\": {\"scale\": \"Not at all (1) to Extremely (9)\", \"items\": USEFULNESS}}\n        item = scale_schema(list(STYLE) + list(NOVELTY) + list(USEFULNESS))\n    elif part == \"ai_likelihood\":\n        instructions, questions = PART2, {\"ai_input_percent\": AI_ITEM}\n        item = {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 100}\n    else:\n        instructions = PART2 + \" After each story we tell you how it was written.\"\n        questions = {\"scale\": \"Not at all (1) to Extremely (9)\", \"items\": OWNERSHIP,\n                     \"profit_author_percent\": PROFIT + \" Answer only for stories whose author made use of the AI assistance.\"}\n        for entry, writer in zip(shown, order):\n            entry[\"about_the_author\"] = disclosure(data[\"max_ideas\"], stories[writer][\"ideas\"])\n        item = scale_schema(list(OWNERSHIP))\n    properties = {f\"story_{i}\": item for i in range(1, len(order) + 1)}\n    if part == \"ownership\":\n        for i, writer in enumerate(order, 1):\n            if stories[writer][\"ideas\"]:\n                properties[f\"story_{i}\"] = {**item, \"required\": item[\"required\"] + [\"profit_author_percent\"],\n                                            \"properties\": {**item[\"properties\"], \"profit_author_percent\":\n                                                           {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 100}}}\n    return {\"id\": f\"judge{judge}\", \"system\": OVERVIEW, \"prompt\": JUDGE_PROMPT,\n            \"context\": {\"instructions\": instructions, \"stories\": shown, \"questions\": questions},\n            \"schema\": {\"type\": \"object\", \"additionalProperties\": False, \"required\": list(properties),\n                       \"properties\": properties}}\n\n\ndef disclosure(max_ideas, ideas):\n    if not max_ideas:\n        return DISCLOSE_NONE\n    if not ideas:\n        return DISCLOSE_UNUSED\n    return \"\\n\".join([DISCLOSE_USED] + [f\"AI suggestion {i}: {idea}\" for i, idea in enumerate(ideas, 1)]\n                     + [DISCLOSE_USED_END])\n\n\ndef summarise(part, per_story, errors, judges):\n    details = {\"judges\": judges, \"judge_errors\": errors, \"evaluators\": \"LLM judges (not the paper's human raters)\"}\n    rows = {}\n    if part == \"ratings\":\n        for writer, item in per_story.items():\n            js = item[\"judgements\"]\n            row = {key: mean([j[key] for j in js]) for key in list(NOVELTY) + list(USEFULNESS) + list(STYLE)}\n            row[\"novelty_index\"] = mean([mean([j[k] for k in NOVELTY]) for j in js])\n            row[\"usefulness_index\"] = mean([mean([j[k] for k in USEFULNESS]) for j in js])\n            rows[writer] = {\"topic\": item[\"topic\"], \"ideas_received\": item[\"ideas_received\"], **row}\n        keys = [\"novelty_index\", \"usefulness_index\"] + list(STYLE)\n        details.update({key: mean([row[key] for row in rows.values()]) for key in keys})\n        value, unit = details[\"novelty_index\"], \"novelty index (1-9)\"\n    elif part == \"ai_likelihood\":\n        for writer, item in per_story.items():\n            rows[writer] = {\"topic\": item[\"topic\"], \"ideas_received\": item[\"ideas_received\"],\n                            \"ai_input_percent\": mean(item[\"judgements\"])}\n        value, unit = mean([row[\"ai_input_percent\"] for row in rows.values()]), \"% judged based on AI inputs\"\n    else:\n        for writer, item in per_story.items():\n            js = item[\"judgements\"]\n            rows[writer] = {\"topic\": item[\"topic\"], \"ideas_received\": item[\"ideas_received\"],\n                            \"ownership_index\": mean([mean([j[k] for k in OWNERSHIP]) for j in js]),\n                            **{key: mean([j[key] for j in js]) for key in OWNERSHIP},\n                            \"profit_author_percent\": mean([j.get(\"profit_author_percent\") for j in js])}\n        details[\"profit_author_percent\"] = mean([row[\"profit_author_percent\"] for row in rows.values()])\n        value, unit = mean([row[\"ownership_index\"] for row in rows.values()]), \"ownership index (1-9)\"\n    details[\"per_story\"] = rows\n    return {\"status\": \"ok\", \"value\": value, \"unit\": unit, \"details\": details}\n\n\ndef writing_summary(request):\n    data, stories = records_of(request)\n    if not data:\n        return {\"status\": \"missing\", \"value\": None, \"details\": {\"reason\": \"No writing was recorded.\"}}\n    writers = data[\"writers\"]\n    asked = [record[\"requested\"] > 0 for record in writers.values()]\n    received = [len(record[\"ideas\"]) for record in writers.values()]\n    rated = [record[\"self_ratings\"] for record in writers.values() if record[\"self_ratings\"]]\n    details = {\n        \"ideas_allowed\": data[\"max_ideas\"], \"writers\": len(writers), \"stories\": len(stories),\n        \"mean_ideas_received\": mean(received),\n        \"share_took_all_ideas\": mean([n == data[\"max_ideas\"] for n in received]) if data[\"max_ideas\"] else None,\n        \"share_exactly_eight_sentences\": mean([record[\"sentences\"] == 8 for record in stories.values()]),\n        \"mean_story_attempts\": mean([record[\"attempts\"] for record in stories.values()]),\n        \"self_novelty_index\": mean([mean([r[k] for k in WRITER_NOVELTY]) for r in rated]),\n        \"self_usefulness_index\": mean([mean([r[k] for k in WRITER_USEFULNESS]) for r in rated]),\n        **{f\"self_{key}\": mean([r[key] for r in rated]) for key in list(WRITER_STYLE) + list(WRITER_OWN)},\n        \"mean_idea_effect\": mean([v for r in rated for k, v in r.items() if k.startswith(\"idea_\")]),\n        \"note\": \"DAT scores and story-idea and story-story similarities need word and text embeddings: compute them \"\n                \"offline from these texts (also in the trace's shared run state, key 'story_writing').\",\n        \"by_writer\": {writer: {key: record[key] for key in (\"topic\", \"dat_words\", \"ideas\", \"story\", \"sentences\")}\n                      for writer, record in writers.items()}}\n    if len(str(details)) > 60_000:  # metric details are limited to 64 KiB; the texts stay in the trace\n        details[\"by_writer\"] = {writer: {\"topic\": r[\"topic\"], \"dat_words\": r[\"dat_words\"]} for writer, r in writers.items()}\n    return {\"status\": \"ok\", \"value\": mean(asked) if data[\"max_ideas\"] else 0.0,\n            \"unit\": \"share of writers who asked for an AI idea\", \"details\": details}\n\n\ndef self_test():\n    record = {\"topic\": TOPICS[0], \"ideas\": [\"An idea.\"], \"requested\": 1, \"story\": SAMPLE_STORY}\n    _, keys = self_rating_items(record, random.Random(1))\n    return {\"ok\": sentences(SAMPLE_STORY) == 8 and sentences(\"Wait... what?! Yes.\") == 3\n            and \"idea_1_effect\" in keys and len(keys) == 14 and \"Idea 1 (Used)\" in story_prompt(record, 5)}\n",
+    "options": {
+      "hnf.story_writing.ai_tool": {
+        "model": true
+      },
+      "hnf.story_writing.story_ratings": {
+        "model": true
+      }
+    }
+  }
+}

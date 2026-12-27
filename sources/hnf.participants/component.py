@@ -11,6 +11,17 @@ def model_participant(request):
     return {"invocation_id": request["invocation_id"], "request_model": True, "system": system[:8000]}
 
 
+def panel_participant(request):
+    """A model participant whose persona is drawn from a list once per run, from the run's seed, and kept."""
+    config, state = request["config"], request.get("state") or {}
+    personas = config["personas"]
+    index = state["persona"] if isinstance(state.get("persona"), int) and state["persona"] < len(personas) \
+        else request["seed"] % len(personas)
+    system = " ".join(part for part in (SYSTEM, personas[index].strip(), config["instructions"].strip()) if part)
+    return {"invocation_id": request["invocation_id"], "request_model": True, "system": system[:8000],
+            "state": {"persona": index}}
+
+
 # Scripted participant ----------------------------------------------------
 
 def pick(options, rule):
@@ -68,7 +79,12 @@ def scripted_participant(request):
 def self_test():
     number = {"type": "number", "minimum": 0, "maximum": 10}
     choice = {"type": "string", "enum": ["accept", "reject"]}
-    return {"ok": value_for(number, "fixed_number", 4) == 4 and value_for(number, "fixed_number", 40) == 10
+    drawn = panel_participant({"config": {"personas": ["A", "B"], "instructions": ""}, "seed": 3,
+                               "invocation_id": "i", "state": {}})
+    kept = panel_participant({"config": {"personas": ["A", "B"], "instructions": ""}, "seed": 2,
+                              "invocation_id": "i", "state": drawn["state"]})
+    return {"ok": drawn["state"] == {"persona": 1} and kept["state"] == {"persona": 1} and kept["system"].endswith("B")
+            and value_for(number, "fixed_number", 4) == 4 and value_for(number, "fixed_number", 40) == 10
             and value_for(number, "first_option", 4) == 0 and value_for(choice, "reject", 0) == "reject"
             and value_for(choice, "accept", 0) == "accept" and value_for({"type": "boolean"}, "reject", 0) is False
             and value_for({"type": "string", "minLength": 1}, "first_option", 0) == "OK."}

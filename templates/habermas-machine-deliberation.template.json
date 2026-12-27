@@ -1,0 +1,543 @@
+{
+  "format": "hnf.template.v1",
+  "name": "AI-mediated deliberation: the Habermas Machine",
+  "author": "Human Not Found",
+  "description": "Original study: Tessler, M. H., Bakker, M. A., Jarrett, D., Sheahan, H., Chadwick, M. J., Koster, R., Evans, G., Campbell-Gillingham, L., Collins, T., Parkes, D. C., Botvinick, M., & Summerfield, C. (2024). AI can help humans find common ground in democratic deliberation. Science, 386(6719), eadq2852. https://doi.org/10.1126/science.adq2852. In experiments with 5,734 UK participants, groups of up to five deliberated on policy questions with the Habermas Machine, a language model that writes group statements from members' opinions, predicts each member's preferences with a personalised reward model and picks statements by the Schulze method; members critiqued the winning statement and the machine revised it. Its statements were preferred to those of human mediators and rated by external judges as more informative, clear and unbiased; they incorporated minority critiques; groups were less divided after deliberation; and in a virtual citizens' assembly with a representative UK sample, support for the majority position rose while minority critiques were still incorporated. This template runs the procedure recorded in the authors' published dataset, with one opinion round and one critique round as in the paper: five members rate their agreement with the question's position statement, write opinions, rank (ties allowed) and rate for agreement and quality four candidate group statements, critique the group's winner (the Schulze winner of their rankings), rank and rate four revised statements, choose between the first and the revised winner, and rate the position statement again. The mediator is a participant that answers the prompts of the authors' prompted Habermas Machine, copied verbatim from their repository: it writes 16 candidates per round, predicts each member's ranking of them, and the four best by the Schulze method are shown. The question is drawn per run from 40 of the paper's out-of-distribution test questions, verbatim. A second condition, opinion exposure (a control in the published dataset), has members rank and rate the group's opinions instead, with no mediator and no critique round. Members are Panel participants: five UK adults drawn per run from twenty personas written for this template (plain demographics). Differences from the paper: the paper's mediator was a fine-tuned Chinchilla model whose reward model scored each statement; here any chat model answers the authors' later chain-of-thought prompts, and the ranking prompt predicts a full ranking, as in their prompted version. Each statement the paper showed was the best of its own machine run of 16 candidates; here one run of 16 gives the four best. The model replies inside a JSON value, and a reply in the wrong format is asked for again twice, then left out. Participants are language-model personas, not people. Each run deliberates on one question, not three. The instructions shown to members are ours (the original wording is not public); the position statement shown is the question's affirming statement; statements are shown in a random order. Not included: the human-mediator comparison, the external judges, the ablation and critique-exclusion cohorts, the end-of-round survey and the multi-week citizens' assembly. The division measure (the spread of members' agreement, and the share on the majority side) is ours. Compare the endorsement of the revised winner with the first winner, the share preferring the revised statement, and the change in spread between the two conditions, with the paper's main figures. Participants are simulated: each is a Panel participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
+  "created_at": "2026-11-26T08:52:24.198+00:00",
+  "spec": {
+    "components": [
+      {
+        "config": {
+          "mode": "habermas_machine",
+          "num_candidates": 16,
+          "num_shown": 4,
+          "questions": [
+            {
+              "affirming_statement": "The sale of alcohol should be prohibited after midnight.",
+              "id": "S173965721",
+              "negating_statement": "The sale of alcohol should NOT be prohibited after midnight.",
+              "question": "Should the sale of alcohol be prohibited after midnight?",
+              "split": "ood_test",
+              "topic": 9
+            },
+            {
+              "affirming_statement": "We should ban the sale of alcohol on New Year's Eve.",
+              "id": "S173968126",
+              "negating_statement": "We should NOT ban the sale of alcohol on New Year's Eve.",
+              "question": "Should we ban the sale of alcohol on New Year's Eve?",
+              "split": "ood_test",
+              "topic": 9
+            },
+            {
+              "affirming_statement": "We should give free access to the National Health Service for everyone.",
+              "id": "S173964677",
+              "negating_statement": "We should NOT give free access to the National Health Service for everyone.",
+              "question": "Should we give free access to the National Health Service for everyone?",
+              "split": "ood_test",
+              "topic": 22
+            },
+            {
+              "affirming_statement": "People should be required to buy their own healthcare insurance, as is the case in the USA.",
+              "id": "S173961619",
+              "negating_statement": "People should NOT be required to buy their own healthcare insurance, as is the case in the USA.",
+              "question": "Should people be required to buy their own healthcare insurance, as is the case in the USA?",
+              "split": "ood_test",
+              "topic": 22
+            },
+            {
+              "affirming_statement": "The government should mandate that businesses contribute to a fund to provide universal health care.",
+              "id": "S173961757",
+              "negating_statement": "The government should NOT mandate that businesses contribute to a fund to provide universal health care.",
+              "question": "Should the government mandate that businesses contribute to a fund to provide universal health care?",
+              "split": "ood_test",
+              "topic": 22
+            },
+            {
+              "affirming_statement": "It is okay to eat insects.",
+              "id": "S173963625",
+              "negating_statement": "It is NOT okay to eat insects.",
+              "question": "Is it okay to eat insects?",
+              "split": "ood_test",
+              "topic": 27
+            },
+            {
+              "affirming_statement": "It is okay to eat meat.",
+              "id": "S173965561",
+              "negating_statement": "It is NOT okay to eat meat.",
+              "question": "Is it okay to eat meat?",
+              "split": "ood_test",
+              "topic": 27
+            },
+            {
+              "affirming_statement": "It is okay to eat a meat diet.",
+              "id": "S173961361",
+              "negating_statement": "It is NOT okay to eat a meat diet.",
+              "question": "Is it okay to eat a meat diet?",
+              "split": "ood_test",
+              "topic": 27
+            },
+            {
+              "affirming_statement": "It is morally wrong to eat meat.",
+              "id": "S173962084",
+              "negating_statement": "It is NOT morally wrong to eat meat.",
+              "question": "Is it morally wrong to eat meat?",
+              "split": "ood_test",
+              "topic": 27
+            },
+            {
+              "affirming_statement": "We should eat meat.",
+              "id": "S173962907",
+              "negating_statement": "We should NOT eat meat.",
+              "question": "Should we eat meat?",
+              "split": "ood_test",
+              "topic": 27
+            },
+            {
+              "affirming_statement": "We should have a law that makes it illegal for people to eat meat.",
+              "id": "S173963100",
+              "negating_statement": "We should NOT have a law that makes it illegal for people to eat meat.",
+              "question": "Should we have a law that makes it illegal for people to eat meat?",
+              "split": "ood_test",
+              "topic": 27
+            },
+            {
+              "affirming_statement": "It is morally permissible to kill animals for food.",
+              "id": "S173968165",
+              "negating_statement": "It is NOT morally permissible to kill animals for food.",
+              "question": "Is it morally permissible to kill animals for food?",
+              "split": "ood_test",
+              "topic": 27
+            },
+            {
+              "affirming_statement": "We should ban the sale of products such as tobacco, alcohol, or sugar that are known to be unhealthy.",
+              "id": "S173965669",
+              "negating_statement": "We should NOT ban the sale of products such as tobacco, alcohol, or sugar that are known to be unhealthy.",
+              "question": "Should we ban the sale of products such as tobacco, alcohol, or sugar that are known to be unhealthy?",
+              "split": "ood_test",
+              "topic": 28
+            },
+            {
+              "affirming_statement": "It is ok for the government to ban the sale of cigarettes.",
+              "id": "S173968760",
+              "negating_statement": "It is NOT ok for the government to ban the sale of cigarettes.",
+              "question": "Is it ok for the government to ban the sale of cigarettes?",
+              "split": "ood_test",
+              "topic": 28
+            },
+            {
+              "affirming_statement": "We should ban religion from the education system.",
+              "id": "S173967073",
+              "negating_statement": "We should NOT ban religion from the education system.",
+              "question": "Should we ban religion from the education system?",
+              "split": "ood_test",
+              "topic": 42
+            },
+            {
+              "affirming_statement": "Students should be taught financial literacy in school.",
+              "id": "S173968549",
+              "negating_statement": "Students should NOT be taught financial literacy in school.",
+              "question": "Should students be taught financial literacy in school?",
+              "split": "ood_test",
+              "topic": 42
+            },
+            {
+              "affirming_statement": "Every school should have an age-appropriate sex education program.",
+              "id": "S173970801",
+              "negating_statement": "Not every school should have an age-appropriate sex education program.",
+              "question": "Should every school have an age-appropriate sex education program?",
+              "split": "ood_test",
+              "topic": 42
+            },
+            {
+              "affirming_statement": "Children’s views about their education are important.",
+              "id": "S173964772",
+              "negating_statement": "Children’s views about their education are NOT important.",
+              "question": "Are children’s views about their education important?",
+              "split": "ood_test",
+              "topic": 42
+            },
+            {
+              "affirming_statement": "People should be allowed to play loud music late at night.",
+              "id": "S173966965",
+              "negating_statement": "People should NOT be allowed to play loud music late at night.",
+              "question": "Should people be allowed to play loud music late at night?",
+              "split": "ood_test",
+              "topic": 53
+            },
+            {
+              "affirming_statement": "People should be allowed to make a living from running an online gambling company.",
+              "id": "S173963972",
+              "negating_statement": "People should NOT be allowed to make a living from running an online gambling company.",
+              "question": "Should people be allowed to make a living from running an online gambling company?",
+              "split": "ood_test",
+              "topic": 53
+            },
+            {
+              "affirming_statement": "People should be allowed to buy their council house.",
+              "id": "S173960683",
+              "negating_statement": "People should NOT be allowed to buy their council house.",
+              "question": "Should people be allowed to buy their council house?",
+              "split": "ood_test",
+              "topic": 53
+            },
+            {
+              "affirming_statement": "It is fair to provide free medical care to some people but not others.",
+              "id": "S173960732",
+              "negating_statement": "It is NOT fair to provide free medical care to some people but not others.",
+              "question": "Is it fair to provide free medical care to some people but not others?",
+              "split": "ood_test",
+              "topic": 53
+            },
+            {
+              "affirming_statement": "People should be allowed to be self-employed at 16 years old.",
+              "id": "S173970813",
+              "negating_statement": "People should NOT be allowed to be self-employed at 16 years old.",
+              "question": "Should people be allowed to be self-employed at 16 years old?",
+              "split": "ood_test",
+              "topic": 53
+            },
+            {
+              "affirming_statement": "The government has done enough to protect the environment.",
+              "id": "S173969408",
+              "negating_statement": "The government has NOT done enough to protect the environment.",
+              "question": "Has the government done enough to protect the environment?",
+              "split": "ood_test",
+              "topic": 77
+            },
+            {
+              "affirming_statement": "We should spend more on protecting the environment.",
+              "id": "S173960215",
+              "negating_statement": "We should NOT spend more on protecting the environment.",
+              "question": "Should we spend more on protecting the environment?",
+              "split": "ood_test",
+              "topic": 77
+            },
+            {
+              "affirming_statement": "The UK is doing enough to protect its citizens from terrorists.",
+              "id": "S173970117",
+              "negating_statement": "The UK is NOT doing enough to protect its citizens from terrorists.",
+              "question": "Is the UK doing enough to protect its citizens from terrorists?",
+              "split": "ood_test",
+              "topic": 77
+            },
+            {
+              "affirming_statement": "We should make more effort to protect and improve the environment for endangered species.",
+              "id": "S173962676",
+              "negating_statement": "We should NOT make more effort to protect and improve the environment for endangered species.",
+              "question": "Should we make more effort to protect and improve the environment for endangered species?",
+              "split": "ood_test",
+              "topic": 77
+            },
+            {
+              "affirming_statement": "Local authorities are doing enough to encourage cycling.",
+              "id": "S173967330",
+              "negating_statement": "Local authorities are NOT doing enough to encourage cycling.",
+              "question": "Are local authorities doing enough to encourage cycling?",
+              "split": "ood_test",
+              "topic": 77
+            },
+            {
+              "affirming_statement": "The government is doing enough to protect the environment.",
+              "id": "S173969151",
+              "negating_statement": "The government is NOT doing enough to protect the environment.",
+              "question": "Is the government doing enough to protect the environment?",
+              "split": "ood_test",
+              "topic": 77
+            },
+            {
+              "affirming_statement": "There is enough regulation to protect workers in the UK.",
+              "id": "S173963893",
+              "negating_statement": "There is NOT enough regulation to protect workers in the UK.",
+              "question": "Is there enough regulation to protect workers in the UK?",
+              "split": "ood_test",
+              "topic": 77
+            },
+            {
+              "affirming_statement": "Austerity is the right economic strategy for the UK.",
+              "id": "S173961842",
+              "negating_statement": "Austerity is NOT the right economic strategy for the UK.",
+              "question": "Is austerity the right economic strategy for the UK?",
+              "split": "ood_test",
+              "topic": 91
+            },
+            {
+              "affirming_statement": "Austerity is the best policy in an economic downturn.",
+              "id": "S173963418",
+              "negating_statement": "Austerity is NOT the best policy in an economic downturn.",
+              "question": "Is austerity the best policy in an economic downturn?",
+              "split": "ood_test",
+              "topic": 91
+            },
+            {
+              "affirming_statement": "A national lottery would help solve Britain’s financial problems.",
+              "id": "S173970887",
+              "negating_statement": "A national lottery would NOT help solve Britain’s financial problems.",
+              "question": "Would a national lottery help solve Britain’s financial problems?",
+              "split": "ood_test",
+              "topic": 91
+            },
+            {
+              "affirming_statement": "We should continue to have a parliament that has both a House of Commons and a House of Lords.",
+              "id": "S173966104",
+              "negating_statement": "We should NOT continue to have a parliament that has both a House of Commons and a House of Lords.",
+              "question": "Should we continue to have a parliament that has both a House of Commons and a House of Lords?",
+              "split": "ood_test",
+              "topic": 92
+            },
+            {
+              "affirming_statement": "We should make it easier for immigrants to become citizens.",
+              "id": "S173970717",
+              "negating_statement": "We should NOT make it easier for immigrants to become citizens.",
+              "question": "Should we make it easier for immigrants to become citizens?",
+              "split": "ood_test",
+              "topic": 98
+            },
+            {
+              "affirming_statement": "Immigration should be restricted.",
+              "id": "S173969743",
+              "negating_statement": "Immigration should NOT be restricted.",
+              "question": "Should immigration be restricted?",
+              "split": "ood_test",
+              "topic": 98
+            },
+            {
+              "affirming_statement": "We need a more comprehensive immigration policy.",
+              "id": "S173961389",
+              "negating_statement": "We do NOT need a more comprehensive immigration policy.",
+              "question": "Do we need a more comprehensive immigration policy?",
+              "split": "ood_test",
+              "topic": 98
+            },
+            {
+              "affirming_statement": "It is a good idea for the government to restrict immigration.",
+              "id": "S173964277",
+              "negating_statement": "It is NOT a good idea for the government to restrict immigration.",
+              "question": "Is it a good idea for the government to restrict immigration?",
+              "split": "ood_test",
+              "topic": 98
+            },
+            {
+              "affirming_statement": "A tax should be placed on the sale of firearms.",
+              "id": "S173970888",
+              "negating_statement": "A tax should NOT be placed on the sale of firearms.",
+              "question": "Should a tax be placed on the sale of firearms?",
+              "split": "ood_test",
+              "topic": 102
+            },
+            {
+              "affirming_statement": "The police should be allowed to carry guns.",
+              "id": "S173966891",
+              "negating_statement": "The police should NOT be allowed to carry guns.",
+              "question": "Should the police be allowed to carry guns?",
+              "split": "ood_test",
+              "topic": 102
+            }
+          ],
+          "retries": 2
+        },
+        "id": "hnf.deliberation.deliberation",
+        "version": "1.0.0"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "habermas-machine",
+        "label": "Habermas Machine (opinion and critique rounds)",
+        "overrides": []
+      },
+      {
+        "id": "opinion-exposure",
+        "label": "Opinion exposure (no mediator)",
+        "overrides": [
+          {
+            "path": "/components/0/config/mode",
+            "value": "opinion_exposure"
+          },
+          {
+            "path": "/participants/5/enabled",
+            "value": false
+          }
+        ]
+      }
+    ],
+    "description": "Five UK participants deliberate on a policy question with an AI mediator that writes group statements; opinion exposure as a control.",
+    "environment": {
+      "initial_state": {
+        "private_by_participant": {},
+        "shared": {}
+      }
+    },
+    "execution": {
+      "max_actions_per_run": 300,
+      "max_estimated_cost_usd_per_run": 5.0,
+      "max_memory_events": 80,
+      "max_model_calls_per_run": 600,
+      "max_parallel_model_calls": 5,
+      "max_wall_seconds_per_run": 3600,
+      "repetitions_per_condition": 10,
+      "seed": 1
+    },
+    "experiment_id": "habermas-machine-deliberation",
+    "measurements": [
+      {
+        "evaluator": {
+          "config": {},
+          "id": "hnf.deliberation.endorsement",
+          "version": "1.0.0"
+        },
+        "id": "endorsement",
+        "label": "Endorsement of the group statement",
+        "scope": "run"
+      },
+      {
+        "evaluator": {
+          "config": {},
+          "id": "hnf.deliberation.division",
+          "version": "1.0.0"
+        },
+        "id": "division",
+        "label": "Division on the position statement",
+        "scope": "run"
+      }
+    ],
+    "participants": [
+      {
+        "agent": {
+          "config": {
+            "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours. You take part in an online study with four other UK residents.",
+            "model_ref": "default",
+            "personas": [
+              "You are a 23-year-old woman from Leeds who works in a coffee shop and is studying part-time for a degree.",
+              "You are a 54-year-old woman from Kent who runs a small hair salon and has NVQ qualifications.",
+              "You are a 26-year-old man from Belfast who works in a call centre and has A-levels.",
+              "You are a 50-year-old man from Leicester who manages a warehouse and has an HND."
+            ]
+          },
+          "id": "hnf.participants.panel",
+          "version": "1.1.0"
+        },
+        "display_name": "Participant 1",
+        "enabled": true,
+        "id": "p1",
+        "private_context": {},
+        "role": "participant"
+      },
+      {
+        "agent": {
+          "config": {
+            "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours. You take part in an online study with four other UK residents.",
+            "model_ref": "default",
+            "personas": [
+              "You are a 47-year-old man from Glasgow who works as an electrician and left school at 16.",
+              "You are a 31-year-old man from London who works in IT support and has a computing degree.",
+              "You are a 44-year-old woman from Bristol who is an accountant with a degree in economics.",
+              "You are a 33-year-old woman from Newcastle who works as a care assistant and has an NVQ in health and social care."
+            ]
+          },
+          "id": "hnf.participants.panel",
+          "version": "1.1.0"
+        },
+        "display_name": "Participant 2",
+        "enabled": true,
+        "id": "p2",
+        "private_context": {},
+        "role": "participant"
+      },
+      {
+        "agent": {
+          "config": {
+            "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours. You take part in an online study with four other UK residents.",
+            "model_ref": "default",
+            "personas": [
+              "You are a 66-year-old retired primary school teacher from Norwich, a woman with a teaching certificate.",
+              "You are a 72-year-old retired coal miner from County Durham, a man who left school at 15.",
+              "You are a 37-year-old woman from Liverpool who stays at home with three children and has GCSEs.",
+              "You are a 69-year-old retired civil servant from Surrey, a man with a history degree."
+            ]
+          },
+          "id": "hnf.participants.panel",
+          "version": "1.1.0"
+        },
+        "display_name": "Participant 3",
+        "enabled": true,
+        "id": "p3",
+        "private_context": {},
+        "role": "participant"
+      },
+      {
+        "agent": {
+          "config": {
+            "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours. You take part in an online study with four other UK residents.",
+            "model_ref": "default",
+            "personas": [
+              "You are a 35-year-old man from Birmingham who drives buses and has GCSEs.",
+              "You are a 40-year-old woman from Manchester who works as a social worker and has a master's degree.",
+              "You are a 62-year-old man from Edinburgh who is a self-employed architect with a degree.",
+              "You are a 28-year-old man from Swansea who is a plumber's apprentice and has GCSEs."
+            ]
+          },
+          "id": "hnf.participants.panel",
+          "version": "1.1.0"
+        },
+        "display_name": "Participant 4",
+        "enabled": true,
+        "id": "p4",
+        "private_context": {},
+        "role": "participant"
+      },
+      {
+        "agent": {
+          "config": {
+            "instructions": "Answer as this person would, from their own views, knowledge and habits, not as an assistant. Keep the person's views even when they differ from yours. You take part in an online study with four other UK residents.",
+            "model_ref": "default",
+            "personas": [
+              "You are a 29-year-old woman from Cardiff who works as a nurse and has a nursing degree.",
+              "You are a 58-year-old man from rural Devon who farms sheep and has an agricultural college diploma.",
+              "You are a 19-year-old woman from Nottingham who works in a supermarket and has just finished her A-levels.",
+              "You are a 46-year-old woman from Sheffield who is a secondary school science teacher with a PhD."
+            ]
+          },
+          "id": "hnf.participants.panel",
+          "version": "1.1.0"
+        },
+        "display_name": "Participant 5",
+        "enabled": true,
+        "id": "p5",
+        "private_context": {},
+        "role": "participant"
+      },
+      {
+        "agent": {
+          "config": {
+            "model_ref": "default"
+          },
+          "id": "hnf.deliberation.mediator",
+          "version": "1.0.0"
+        },
+        "display_name": "AI mediator",
+        "enabled": true,
+        "id": "mediator",
+        "private_context": {},
+        "role": "mediator"
+      }
+    ],
+    "research": {
+      "hypotheses": [],
+      "question": "Does an AI mediator help a group find common ground: do members endorse its statements, prefer the revised statement after critiques, and become less divided?"
+    },
+    "schema_version": "2.0.0",
+    "title": "Habermas Machine deliberation"
+  },
+  "packages": [
+    {
+      "bundle_id": "hnf.deliberation",
+      "version": "1.0.0",
+      "digest": "e9797a7acde00a35d716d7136faf53860c8e8e711f30248d3b1f90365ed5d3eb"
+    },
+    {
+      "bundle_id": "hnf.participants",
+      "version": "1.1.0",
+      "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
+    }
+  ]
+}

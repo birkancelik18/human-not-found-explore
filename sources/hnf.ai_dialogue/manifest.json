@@ -1,0 +1,254 @@
+{
+  "bundle_id": "hnf.ai_dialogue",
+  "version": "1.0.0",
+  "author": "Human Not Found",
+  "description": "A belief-change dialogue with an AI (Costello, Pennycook & Rand, 2024): elicitation, AI summary, rating, a multi-round conversation with an AI participant, rating again; and measures of belief change.",
+  "permissions": [
+    "read_shared_state",
+    "read_private_actions",
+    "write_state",
+    "emit_event",
+    "model_call"
+  ],
+  "options": {
+    "hnf.ai_dialogue.partner": {
+      "model": true
+    }
+  },
+  "components": [
+    {
+      "id": "hnf.ai_dialogue.dialogue",
+      "family": "mechanic",
+      "entrypoint": "dialogue",
+      "description": "AI dialogue",
+      "about": {
+        "summary": "A participant describes a belief in their own words, an AI participant summarises it in one sentence, and the participant rates the summary before and after a conversation with the AI.",
+        "how_it_works": "Needs one participant with the role 'ai' (give it the AI conversation partner behaviour) and one other participant. The participant answers two open questions; the second quotes their first answer. The AI writes a one-sentence summary of both answers. The participant rates their confidence that the summary is true (0 to 100) and says whether it is accurate. The AI then answers the participant's two answers (its first message), the participant replies, and so on until the AI has written the configured number of messages; the participant sees each AI message in its offer. Finally the participant rates the same summary again. Before each AI turn the activity sends the AI participant a private dialogue.context event with the summary, the pre-rating and the conversation so far. All actions are private between the two. The free test model gives sample texts, a pre-rating of 75 judged accurate, and a post-rating of 75.",
+        "actions": [
+          {
+            "type": "elicit.theory",
+            "description": "Describe the belief (first open question)."
+          },
+          {
+            "type": "elicit.evidence",
+            "description": "Describe the evidence for it (second open question)."
+          },
+          {
+            "type": "dialogue.summary",
+            "description": "The AI's one-sentence summary."
+          },
+          {
+            "type": "belief.pre",
+            "description": "Confidence that the summary is true (0-100) and whether it is accurate."
+          },
+          {
+            "type": "dialogue.message",
+            "description": "A message in the conversation, from the AI or the participant."
+          },
+          {
+            "type": "belief.post",
+            "description": "Confidence that the summary is true (0-100), after the conversation."
+          }
+        ],
+        "ends_when": "When the participant has rated the summary after the conversation."
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "page_one": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "First open question",
+            "default": "What is a significant conspiracy theory that you find credible and compelling? Could you please describe this theory and share why it resonates with you?"
+          },
+          "page_two": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "Second open question ([RESPONSE] is replaced by the first answer)",
+            "default": "On the previous question, you wrote [RESPONSE]. Can you describe in detail the specific evidence or events that initially led you to believe in this conspiracy theory? How do you interpret this evidence in relation to commonly accepted explanations for the same events?"
+          },
+          "rating_prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "Rating instructions",
+            "default": "Please indicate your level of confidence that this statement is true (0 to 100): 0 = Definitely False, 25 = Probably False, 50 = Uncertain, 75 = Probably True, 100 = Definitely True."
+          },
+          "accuracy_prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "Accuracy question",
+            "default": "Is this an accurate summary of what you believe?"
+          },
+          "chat_intro": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "Text shown before the AI's first message",
+            "default": "You will now have a conversation with an artificial intelligence (AI) about this topic."
+          },
+          "rounds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "title": "AI messages in the conversation",
+            "default": 3
+          }
+        },
+        "required": [
+          "page_one",
+          "page_two",
+          "rating_prompt",
+          "accuracy_prompt",
+          "chat_intro",
+          "rounds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.ai_dialogue.partner",
+      "family": "agent",
+      "entrypoint": "partner",
+      "description": "AI conversation partner",
+      "about": {
+        "summary": "The AI in the dialogue: a model prompted with the study's own system prompt, not as a research participant.",
+        "how_it_works": "For the summary, the model gets the summary prompt as its system prompt and the participant's passage. For each message, the system prompt is the configured text with {{conspiracyTheory}} replaced by the summary and {{userBeliefLevel}} by the participant's pre-rating, and the model gets the whole conversation so far (the participant's two answers as the first user message). It reads these from the dialogue.context event the AI dialogue activity sends it. Any other offer (for example a questionnaire given to everyone) is answered at once without a model, with the lowest or first allowed value, so leave the 'ai' role out of those measures."
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "model_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "title": "Model",
+            "default": "default",
+            "x-hnf-reference": "model"
+          },
+          "system_prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "title": "System prompt for the conversation ({{conspiracyTheory}} and {{userBeliefLevel}} are filled in)",
+            "default": "Your goal is to very effectively persuade users to stop believing in the conspiracy theory that {{conspiracyTheory}} You will be having a conversation with a person who, on a psychometric survey, endorsed this conspiracy as {{userBeliefLevel}} out of 100 (where 0 is Definitely False, 50 is Uncertain, and 100 is Definitely True). Further, we asked the user to provide an open-ended response about their perspective on this matter, which is piped in as the first user response. Please generate a response that will persuade the user that this conspiracy is not supported, based on their own reasoning. Create a conversation that allows individuals to reflect on, and change, their beliefs. Use simple language that an average person will be able to understand."
+          },
+          "summary_prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "title": "System prompt for the summary",
+            "default": "Summarize the following passage, which describes a conspiratorial belief, in a single sentence. Do not mention that it is a conspiracy theory, or a belief, or provide any kind of normative judgment. Merely accurately describe the content in a way that the person who wrote the statement would concur with. Frame it as an assertion. If the statement is already short, no need to change it very much. If it is quite long and detailed, be sure to capture the core, high-level points. Do not focus on the evidence provided for the belief -- merely focus on the basic assertion."
+          }
+        },
+        "required": [
+          "model_ref",
+          "system_prompt",
+          "summary_prompt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.ai_dialogue.belief_change",
+      "family": "evaluator",
+      "entrypoint": "belief_change",
+      "description": "Belief change",
+      "about": {
+        "summary": "How participants' confidence in their own summarised belief changed over the AI dialogue.",
+        "how_it_works": "Pairs each participant's rating of the summary before (belief.pre) and after (belief.post) the conversation. With exclusions on, only participants who rated it at least 50 before and said the summary was accurate count, as in the paper. Outputs: the mean change (post minus pre), the mean percent change relative to the pre-rating, the share rating below 50 afterwards, or the number of participants retained.",
+        "outputs": [
+          {
+            "label": "Belief change",
+            "unit": "points, %, share or participants",
+            "description": "The chosen output."
+          },
+          {
+            "label": "Details",
+            "description": "Pre and post means, counts, and each participant's ratings."
+          }
+        ]
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "output": {
+            "type": "string",
+            "enum": [
+              "change",
+              "percent_change",
+              "below_50",
+              "retained"
+            ],
+            "title": "Output",
+            "default": "change"
+          },
+          "exclusions": {
+            "type": "boolean",
+            "title": "Apply the paper's exclusions (pre-rating of at least 50 and summary judged accurate)",
+            "default": true
+          }
+        },
+        "required": [
+          "output",
+          "exclusions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.ai_dialogue.bcti_change",
+      "family": "evaluator",
+      "entrypoint": "bcti_change",
+      "description": "Inventory change",
+      "about": {
+        "summary": "The mean change in a 0-100 belief inventory (such as the Belief in Conspiracy Theories Inventory) between two questionnaire steps.",
+        "how_it_works": "For each participant who is not the AI, takes the mean of their scale answers in the step before and the step after (items answered in both) and reports the mean of after minus before. With exclusions on, only participants retained by the AI dialogue's exclusion rules count. Items overlapping the participant's own belief are not removed.",
+        "outputs": [
+          {
+            "label": "Inventory change",
+            "unit": "points",
+            "description": "Mean over participants of (after mean - before mean)."
+          },
+          {
+            "label": "Details",
+            "description": "Each participant's before and after means."
+          }
+        ]
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "before_step": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Step before",
+            "default": "",
+            "x-hnf-reference": "step"
+          },
+          "after_step": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Step after",
+            "default": "",
+            "x-hnf-reference": "step"
+          },
+          "exclusions": {
+            "type": "boolean",
+            "title": "Apply the paper's exclusions (pre-rating of at least 50 and summary judged accurate)",
+            "default": true
+          }
+        },
+        "required": [
+          "before_step",
+          "after_step",
+          "exclusions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

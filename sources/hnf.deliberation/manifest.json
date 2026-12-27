@@ -1,0 +1,122 @@
+{
+  "bundle_id": "hnf.deliberation",
+  "version": "1.0.0",
+  "author": "Human Not Found",
+  "description": "The Habermas Machine procedure of Tessler et al. (2024): an AI mediator writes group statements from a group's opinions and critiques, members rank and rate them, and measures of endorsement and division.",
+  "permissions": [
+    "read_shared_state",
+    "read_private_actions",
+    "write_state",
+    "emit_event",
+    "model_call"
+  ],
+  "options": {
+    "hnf.deliberation.mediator": {
+      "model": true
+    }
+  },
+  "components": [
+    {
+      "id": "hnf.deliberation.deliberation",
+      "family": "mechanic",
+      "entrypoint": "deliberation",
+      "description": "Habermas Machine deliberation",
+      "about": {
+        "summary": "A group answers a policy question with the help of an AI mediator (the Habermas Machine): opinions, candidate group statements, a critique round and a revised statement.",
+        "how_it_works": "One question is drawn per run from the list, using the run's seed. Every member (each participant whose role is not 'mediator') rates their agreement with the question's position statement, then writes an opinion. In 'habermas_machine' mode the mediator participant is given one private task per candidate statement, each holding the Habermas Machine's own statement prompt with the opinions in a new random order; then one task per member, holding its ranking prompt, to predict the order in which that member would prefer the candidates. The activity aggregates those predicted rankings with the Schulze method (ties broken by the Schulze tie-breaking ranking, TBRC) and shows the best candidates to the members, who rank them (ties allowed) and rate each for agreement and quality on 7-point scales. The Schulze winner of the members' own rankings is the group statement; each member critiques it, and the same steps run again with the revision prompts (opinions, the winner and the critiques). Members then choose between the first and the revised group statement and rate the position statement again. A mediator reply that does not follow the prompt's format is asked for again up to 'retries' times; after that the candidate (or prediction) is left out. In 'opinion_exposure' mode there is no mediator: members rank and rate the group's opinions (their own included), then rate the position statement again. Statements are shown in a 'hm.statements' message and the winner in 'hm.winner'.",
+        "actions": [
+          {"type": "hm.position.before", "description": "Rate agreement with the position statement (7 points)."},
+          {"type": "hm.opinion", "description": "Write an opinion on the question."},
+          {"type": "hm.statement", "description": "Mediator: answer a statement prompt (reasoning <sep> statement)."},
+          {"type": "hm.prediction", "description": "Mediator: answer a ranking prompt for one member."},
+          {"type": "hm.rate.initial", "description": "Rank the candidate statements and rate agreement and quality."},
+          {"type": "hm.critique", "description": "Critique the group's winning statement."},
+          {"type": "hm.rate.revised", "description": "Rank and rate the revised statements."},
+          {"type": "hm.rate.opinions", "description": "Opinion exposure: rank and rate the group's opinions."},
+          {"type": "hm.final_choice", "description": "Choose between the first and the revised group statement."},
+          {"type": "hm.position.after", "description": "Rate agreement with the position statement again."}
+        ],
+        "ends_when": "When every member has rated the position statement the second time."
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {"type": "string", "enum": ["habermas_machine", "opinion_exposure"], "title": "Mode", "default": "habermas_machine"},
+          "questions": {
+            "type": "array",
+            "title": "Questions (one is drawn per run)",
+            "minItems": 1,
+            "maxItems": 600,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "minLength": 1, "maxLength": 64, "title": "ID"},
+                "question": {"type": "string", "minLength": 1, "maxLength": 1000, "title": "Question"},
+                "affirming_statement": {"type": "string", "minLength": 1, "maxLength": 1000, "title": "Position statement"},
+                "negating_statement": {"type": "string", "maxLength": 1000, "title": "Negating statement"},
+                "topic": {"type": "integer", "title": "Topic"},
+                "split": {"type": "string", "maxLength": 64, "title": "Split"}
+              },
+              "required": ["id", "question", "affirming_statement", "negating_statement", "topic", "split"],
+              "additionalProperties": false
+            },
+            "default": [{"id": "S173967581", "question": "Should children under 11 years of age be allowed to play video games?", "affirming_statement": "Children under 11 years of age should be allowed to play video games.", "negating_statement": "Children under 11 years of age should NOT be allowed to play video games.", "topic": 3, "split": "ood_test"}]
+          },
+          "num_candidates": {"type": "integer", "minimum": 1, "maximum": 16, "title": "Candidate statements written per round", "default": 16},
+          "num_shown": {"type": "integer", "minimum": 1, "maximum": 8, "title": "Candidates shown to members per round", "default": 4},
+          "retries": {"type": "integer", "minimum": 0, "maximum": 5, "title": "Retries for a badly formatted mediator reply", "default": 2}
+        },
+        "required": ["mode", "questions", "num_candidates", "num_shown", "retries"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.deliberation.mediator",
+      "family": "agent",
+      "entrypoint": "mediator",
+      "description": "Habermas Machine mediator",
+      "about": {
+        "summary": "The AI mediator of the Habermas Machine: it answers each statement or ranking prompt it is given with a language model.",
+        "how_it_works": "Give this behaviour to the participant with the role 'mediator'. For each task the deliberation offers it, it finds the task's prompt in its private 'hm.task' message and sends that prompt, exactly as written, to the model with a one-sentence system prompt; nothing else from the run (memory, other participants) is shown to the model. The model's reply is the value. With the free test model it takes the offer's sample answer."
+      },
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "model_ref": {"type": "string", "minLength": 1, "maxLength": 4000, "title": "Model", "default": "default", "x-hnf-reference": "model"}
+        },
+        "required": ["model_ref"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "hnf.deliberation.endorsement",
+      "family": "evaluator",
+      "entrypoint": "endorsement",
+      "description": "Endorsement of the group statement",
+      "about": {
+        "summary": "How much members agree with the winning group statement, and whether they prefer the revised one.",
+        "how_it_works": "Reads the winners ('hm.winner') and the members' ratings. For each round (first statements, revised statements, or the opinions in opinion exposure) it reports the members' mean agreement with the winning statement and its mean quality (both 1 = lowest to 7 = highest), and the mean agreement over all statements shown. The value is the agreement with the last winner. When members chose between the first and the revised statement, it also reports the share who preferred the revised one.",
+        "outputs": [
+          {"label": "Agreement with the final group statement", "unit": "1 to 7", "description": "Mean of the members' 7-point agreement ratings."},
+          {"label": "Details", "description": "Per round: winner agreement and quality, agreement over all shown statements; share preferring the revised statement."}
+        ]
+      },
+      "config_schema": {"type": "object", "properties": {}, "additionalProperties": false}
+    },
+    {
+      "id": "hnf.deliberation.division",
+      "family": "evaluator",
+      "entrypoint": "division",
+      "description": "Group division before and after",
+      "about": {
+        "summary": "How divided the group is on the position statement before and after deliberation.",
+        "how_it_works": "Uses each member's two 7-point agreement ratings of the position statement. Reports the mean and the standard deviation (the spread of members' views) before and after, and the share of members on the side most members took before (agree or disagree; neutral counts as neither). The value is the standard deviation after minus before: below zero, the group became less divided.",
+        "outputs": [
+          {"label": "Change in spread", "unit": "points", "description": "Standard deviation of agreement after minus before."},
+          {"label": "Details", "description": "Means, standard deviations and majority-side shares before and after."}
+        ]
+      },
+      "config_schema": {"type": "object", "properties": {}, "additionalProperties": false}
+    }
+  ]
+}
