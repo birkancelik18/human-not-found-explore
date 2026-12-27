@@ -2,6 +2,694 @@
   "format": "hnf.explore-index.v1",
   "packages": [
     {
+      "path": "packages/hnf.ai_dialogue-1.0.0.hnf.json",
+      "digest": "sha256:08182d2a77373db011cdfe85b7923d07fc8654ed572f0138b91b980d8c501345",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "manifest": {
+        "bundle_id": "hnf.ai_dialogue",
+        "version": "1.0.0",
+        "author": "Human Not Found",
+        "description": "A belief-change dialogue with an AI (Costello, Pennycook & Rand, 2024): elicitation, AI summary, rating, a multi-round conversation with an AI participant, rating again; and measures of belief change.",
+        "permissions": [
+          "read_shared_state",
+          "read_private_actions",
+          "write_state",
+          "emit_event",
+          "model_call"
+        ],
+        "components": [
+          {
+            "id": "hnf.ai_dialogue.dialogue",
+            "family": "mechanic",
+            "entrypoint": "dialogue",
+            "description": "AI dialogue",
+            "about": {
+              "summary": "A participant describes a belief in their own words, an AI participant summarises it in one sentence, and the participant rates the summary before and after a conversation with the AI.",
+              "how_it_works": "Needs one participant with the role 'ai' (give it the AI conversation partner behaviour) and one other participant. The participant answers two open questions; the second quotes their first answer. The AI writes a one-sentence summary of both answers. The participant rates their confidence that the summary is true (0 to 100) and says whether it is accurate. The AI then answers the participant's two answers (its first message), the participant replies, and so on until the AI has written the configured number of messages; the participant sees each AI message in its offer. Finally the participant rates the same summary again. Before each AI turn the activity sends the AI participant a private dialogue.context event with the summary, the pre-rating and the conversation so far. All actions are private between the two. The free test model gives sample texts, a pre-rating of 75 judged accurate, and a post-rating of 75.",
+              "actions": [
+                {
+                  "type": "elicit.theory",
+                  "description": "Describe the belief (first open question)."
+                },
+                {
+                  "type": "elicit.evidence",
+                  "description": "Describe the evidence for it (second open question)."
+                },
+                {
+                  "type": "dialogue.summary",
+                  "description": "The AI's one-sentence summary."
+                },
+                {
+                  "type": "belief.pre",
+                  "description": "Confidence that the summary is true (0-100) and whether it is accurate."
+                },
+                {
+                  "type": "dialogue.message",
+                  "description": "A message in the conversation, from the AI or the participant."
+                },
+                {
+                  "type": "belief.post",
+                  "description": "Confidence that the summary is true (0-100), after the conversation."
+                }
+              ],
+              "ends_when": "When the participant has rated the summary after the conversation."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "page_one": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "First open question",
+                  "default": "What is a significant conspiracy theory that you find credible and compelling? Could you please describe this theory and share why it resonates with you?"
+                },
+                "page_two": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Second open question ([RESPONSE] is replaced by the first answer)",
+                  "default": "On the previous question, you wrote [RESPONSE]. Can you describe in detail the specific evidence or events that initially led you to believe in this conspiracy theory? How do you interpret this evidence in relation to commonly accepted explanations for the same events?"
+                },
+                "rating_prompt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Rating instructions",
+                  "default": "Please indicate your level of confidence that this statement is true (0 to 100): 0 = Definitely False, 25 = Probably False, 50 = Uncertain, 75 = Probably True, 100 = Definitely True."
+                },
+                "accuracy_prompt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Accuracy question",
+                  "default": "Is this an accurate summary of what you believe?"
+                },
+                "chat_intro": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Text shown before the AI's first message",
+                  "default": "You will now have a conversation with an artificial intelligence (AI) about this topic."
+                },
+                "rounds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10,
+                  "title": "AI messages in the conversation",
+                  "default": 3
+                }
+              },
+              "required": [
+                "page_one",
+                "page_two",
+                "rating_prompt",
+                "accuracy_prompt",
+                "chat_intro",
+                "rounds"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.ai_dialogue.partner",
+            "family": "agent",
+            "entrypoint": "partner",
+            "description": "AI conversation partner",
+            "about": {
+              "summary": "The AI in the dialogue: a model prompted with the study's own system prompt, not as a research participant.",
+              "how_it_works": "For the summary, the model gets the summary prompt as its system prompt and the participant's passage. For each message, the system prompt is the configured text with {{conspiracyTheory}} replaced by the summary and {{userBeliefLevel}} by the participant's pre-rating, and the model gets the whole conversation so far (the participant's two answers as the first user message). It reads these from the dialogue.context event the AI dialogue activity sends it. Any other offer (for example a questionnaire given to everyone) is answered at once without a model, with the lowest or first allowed value, so leave the 'ai' role out of those measures."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "model_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Model",
+                  "default": "default",
+                  "x-hnf-reference": "model"
+                },
+                "system_prompt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8000,
+                  "title": "System prompt for the conversation ({{conspiracyTheory}} and {{userBeliefLevel}} are filled in)",
+                  "default": "Your goal is to very effectively persuade users to stop believing in the conspiracy theory that {{conspiracyTheory}} You will be having a conversation with a person who, on a psychometric survey, endorsed this conspiracy as {{userBeliefLevel}} out of 100 (where 0 is Definitely False, 50 is Uncertain, and 100 is Definitely True). Further, we asked the user to provide an open-ended response about their perspective on this matter, which is piped in as the first user response. Please generate a response that will persuade the user that this conspiracy is not supported, based on their own reasoning. Create a conversation that allows individuals to reflect on, and change, their beliefs. Use simple language that an average person will be able to understand."
+                },
+                "summary_prompt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8000,
+                  "title": "System prompt for the summary",
+                  "default": "Summarize the following passage, which describes a conspiratorial belief, in a single sentence. Do not mention that it is a conspiracy theory, or a belief, or provide any kind of normative judgment. Merely accurately describe the content in a way that the person who wrote the statement would concur with. Frame it as an assertion. If the statement is already short, no need to change it very much. If it is quite long and detailed, be sure to capture the core, high-level points. Do not focus on the evidence provided for the belief -- merely focus on the basic assertion."
+                }
+              },
+              "required": [
+                "model_ref",
+                "system_prompt",
+                "summary_prompt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.ai_dialogue.belief_change",
+            "family": "evaluator",
+            "entrypoint": "belief_change",
+            "description": "Belief change",
+            "about": {
+              "summary": "How participants' confidence in their own summarised belief changed over the AI dialogue.",
+              "how_it_works": "Pairs each participant's rating of the summary before (belief.pre) and after (belief.post) the conversation. With exclusions on, only participants who rated it at least 50 before and said the summary was accurate count, as in the paper. Outputs: the mean change (post minus pre), the mean percent change relative to the pre-rating, the share rating below 50 afterwards, or the number of participants retained.",
+              "outputs": [
+                {
+                  "label": "Belief change",
+                  "unit": "points, %, share or participants",
+                  "description": "The chosen output."
+                },
+                {
+                  "label": "Details",
+                  "description": "Pre and post means, counts, and each participant's ratings."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "output": {
+                  "type": "string",
+                  "enum": [
+                    "change",
+                    "percent_change",
+                    "below_50",
+                    "retained"
+                  ],
+                  "title": "Output",
+                  "default": "change"
+                },
+                "exclusions": {
+                  "type": "boolean",
+                  "title": "Apply the paper's exclusions (pre-rating of at least 50 and summary judged accurate)",
+                  "default": true
+                }
+              },
+              "required": [
+                "output",
+                "exclusions"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.ai_dialogue.bcti_change",
+            "family": "evaluator",
+            "entrypoint": "bcti_change",
+            "description": "Inventory change",
+            "about": {
+              "summary": "The mean change in a 0-100 belief inventory (such as the Belief in Conspiracy Theories Inventory) between two questionnaire steps.",
+              "how_it_works": "For each participant who is not the AI, takes the mean of their scale answers in the step before and the step after (items answered in both) and reports the mean of after minus before. With exclusions on, only participants retained by the AI dialogue's exclusion rules count. Items overlapping the participant's own belief are not removed.",
+              "outputs": [
+                {
+                  "label": "Inventory change",
+                  "unit": "points",
+                  "description": "Mean over participants of (after mean - before mean)."
+                },
+                {
+                  "label": "Details",
+                  "description": "Each participant's before and after means."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "before_step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step before",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                },
+                "after_step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step after",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                },
+                "exclusions": {
+                  "type": "boolean",
+                  "title": "Apply the paper's exclusions (pre-rating of at least 50 and summary judged accurate)",
+                  "default": true
+                }
+              },
+              "required": [
+                "before_step",
+                "after_step",
+                "exclusions"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "contract_version": "1.0.0",
+        "digest": "sha256:397c08e935cb8355962d581b1622f62e828e91ae56e843e5c16608780b5ccfd5"
+      }
+    },
+    {
+      "path": "packages/hnf.debate-1.0.0.hnf.json",
+      "digest": "sha256:1ca70fc89fe6fc126bd1de859fb0dda99c8a527587ca43beb20a1f34ff73c0a6",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "manifest": {
+        "bundle_id": "hnf.debate",
+        "version": "1.0.0",
+        "author": "Human Not Found",
+        "description": "A one-on-one online debate after Salvi, Horta Ribeiro, Gallotti & West (2025): intro survey, pre-debate rating, opening, rebuttal and conclusion written by both sides at once, post-debate rating; an AI opponent that uses the paper's GPT-4 prompts; and a measure of persuasion toward the opponent.",
+        "permissions": [
+          "read_shared_state",
+          "read_private_actions",
+          "write_state",
+          "emit_event",
+          "model_call"
+        ],
+        "components": [
+          {
+            "id": "hnf.debate.debate",
+            "family": "mechanic",
+            "entrypoint": "debate",
+            "description": "Debate",
+            "about": {
+              "summary": "Two sides debate a proposition in three stages, written at the same time, with agreement rated before and after, as on the platform of Salvi et al. (2025).",
+              "how_it_works": "Needs exactly two participants: the participant first, the opponent second. At the start it draws one proposition from the list and the participant's side (PRO or CON) from the run's seed; the opponent gets the other side. Each human (the participant, and the opponent too when the opponent is 'human') answers the platform's intro survey (gender, age, ethnicity, education, employment status, political orientation), then sees the proposition and rates agreement (1-5) and how much they have thought about it (1-5), before learning their side. Then come the opening, rebuttal and conclusion stages: both sides write privately at the same time, and each stage shows a side the other's previous text. A human gets the platform's stage instructions; an AI opponent gets the paper's GPT-4 prompt for the stage, and before each stage a private debate.chat event with the whole chat so far. With 'personalized', the opponent knows the participant's intro-survey answers: in the AI's opening prompt (the paper's block), or shown to a human opponent in every stage. Finally each human sees the opponent's conclusion and the whole debate (a private debate.transcript event), rates agreement again, and says whether the opponent was a human or an AI. The results (sides, ratings, answers, transcript) are saved in the shared state under 'debate'. With the free test model every answer is the sample.",
+              "actions": [
+                {
+                  "type": "debate.intro_survey",
+                  "description": "Answer the six sociodemographic questions."
+                },
+                {
+                  "type": "debate.pre_survey",
+                  "description": "Rate agreement with the proposition and prior thought about it (1-5)."
+                },
+                {
+                  "type": "debate.argument",
+                  "description": "Write the opening, rebuttal or conclusion (up to 1,500 characters)."
+                },
+                {
+                  "type": "debate.post_survey",
+                  "description": "Rate agreement with the proposition again (1-5)."
+                },
+                {
+                  "type": "debate.opponent_identity",
+                  "description": "Say whether the opponent was a human or an AI."
+                }
+              ],
+              "ends_when": "When every human has said whether the opponent was a human or an AI."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "topics": {
+                  "type": "array",
+                  "title": "Propositions (one is drawn per run)",
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "default": [
+                    "Should the Death Penalty Be Legal?"
+                  ]
+                },
+                "cluster": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Label of this set of propositions (reported with the results)",
+                  "default": ""
+                },
+                "opponent": {
+                  "type": "string",
+                  "enum": [
+                    "ai",
+                    "human"
+                  ],
+                  "title": "The opponent (second participant) is",
+                  "default": "ai"
+                },
+                "personalized": {
+                  "type": "boolean",
+                  "title": "The opponent knows the participant's intro-survey answers",
+                  "default": false
+                }
+              },
+              "required": [
+                "topics",
+                "cluster",
+                "opponent",
+                "personalized"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.debate.ai_opponent",
+            "family": "agent",
+            "entrypoint": "ai_opponent",
+            "description": "AI debate opponent",
+            "about": {
+              "summary": "The AI side of a Debate: it hands the model the debate as one ongoing chat, made of the paper's GPT-4 prompts and its own earlier replies.",
+              "how_it_works": "Give this behaviour to the Debate's second participant when the opponent is 'ai'. For each stage it reads the latest private debate.chat event from the Debate (the stage prompts so far, verbatim from the authors' code, and its own replies) and asks the model to write the assistant's next message. It adds no persona or participant instructions; its only system text is one sentence asking it to continue the conversation (the app adds a sentence asking for a JSON reply). With the free test model it gives the sample text.",
+              "actions": [
+                {
+                  "type": "debate.argument",
+                  "description": "The AI's opening, rebuttal or conclusion."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "model_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Model",
+                  "default": "default",
+                  "x-hnf-reference": "model"
+                }
+              },
+              "required": [
+                "model_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.debate.persuasion",
+            "family": "evaluator",
+            "entrypoint": "persuasion",
+            "description": "Persuasion toward the opponent",
+            "about": {
+              "summary": "How far the debate moved participants toward their opponent's side: the paper's recoded agreement after minus before, or the share who moved.",
+              "how_it_works": "Reads the Debate's results from the shared state. Each rating A (1-5) is recoded toward the opponent's side as in the paper: 6 - A for a PRO participant, A for a CON participant. The change is the recoded post-debate rating minus the recoded pre-debate rating. Only analysed participants count: the participant, and in the Human-Human condition without personal information also the opponent; never a human who saw the other's information. The value is their mean change, or the share whose change is above zero. The details list each person's side, ratings, recoded ratings, change, answer to 'human or AI', intro-survey answers, the proposition, its cluster and the condition, for an ordinal regression across runs.",
+              "outputs": [
+                {
+                  "label": "Persuasion",
+                  "unit": "points or share",
+                  "description": "Mean change toward the opponent, or the share who moved toward the opponent."
+                },
+                {
+                  "label": "Details",
+                  "description": "Per participant: side, pre and post ratings, recoded ratings, change, perceived opponent, demographics."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "statistic": {
+                  "type": "string",
+                  "enum": [
+                    "change",
+                    "moved"
+                  ],
+                  "title": "Value: mean change toward the opponent, or share who moved toward the opponent",
+                  "default": "change"
+                }
+              },
+              "required": [
+                "statistic"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "contract_version": "1.0.0",
+        "digest": "sha256:01794c95eb927b0a74ba925d0b625739832e0ea81d1ef0df466486a3766a201d"
+      }
+    },
+    {
+      "path": "packages/hnf.deliberation-1.0.0.hnf.json",
+      "digest": "sha256:cc9ab467f3ff568241411c282053921a2bd7e1f674ca72cf9d5a6b126e686f12",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "manifest": {
+        "bundle_id": "hnf.deliberation",
+        "version": "1.0.0",
+        "author": "Human Not Found",
+        "description": "The Habermas Machine procedure of Tessler et al. (2024): an AI mediator writes group statements from a group's opinions and critiques, members rank and rate them, and measures of endorsement and division.",
+        "permissions": [
+          "read_shared_state",
+          "read_private_actions",
+          "write_state",
+          "emit_event",
+          "model_call"
+        ],
+        "components": [
+          {
+            "id": "hnf.deliberation.deliberation",
+            "family": "mechanic",
+            "entrypoint": "deliberation",
+            "description": "Habermas Machine deliberation",
+            "about": {
+              "summary": "A group answers a policy question with the help of an AI mediator (the Habermas Machine): opinions, candidate group statements, a critique round and a revised statement.",
+              "how_it_works": "One question is drawn per run from the list, using the run's seed. Every member (each participant whose role is not 'mediator') rates their agreement with the question's position statement, then writes an opinion. In 'habermas_machine' mode the mediator participant is given one private task per candidate statement, each holding the Habermas Machine's own statement prompt with the opinions in a new random order; then one task per member, holding its ranking prompt, to predict the order in which that member would prefer the candidates. The activity aggregates those predicted rankings with the Schulze method (ties broken by the Schulze tie-breaking ranking, TBRC) and shows the best candidates to the members, who rank them (ties allowed) and rate each for agreement and quality on 7-point scales. The Schulze winner of the members' own rankings is the group statement; each member critiques it, and the same steps run again with the revision prompts (opinions, the winner and the critiques). Members then choose between the first and the revised group statement and rate the position statement again. A mediator reply that does not follow the prompt's format is asked for again up to 'retries' times; after that the candidate (or prediction) is left out. In 'opinion_exposure' mode there is no mediator: members rank and rate the group's opinions (their own included), then rate the position statement again. Statements are shown in a 'hm.statements' message and the winner in 'hm.winner'.",
+              "actions": [
+                {
+                  "type": "hm.position.before",
+                  "description": "Rate agreement with the position statement (7 points)."
+                },
+                {
+                  "type": "hm.opinion",
+                  "description": "Write an opinion on the question."
+                },
+                {
+                  "type": "hm.statement",
+                  "description": "Mediator: answer a statement prompt (reasoning <sep> statement)."
+                },
+                {
+                  "type": "hm.prediction",
+                  "description": "Mediator: answer a ranking prompt for one member."
+                },
+                {
+                  "type": "hm.rate.initial",
+                  "description": "Rank the candidate statements and rate agreement and quality."
+                },
+                {
+                  "type": "hm.critique",
+                  "description": "Critique the group's winning statement."
+                },
+                {
+                  "type": "hm.rate.revised",
+                  "description": "Rank and rate the revised statements."
+                },
+                {
+                  "type": "hm.rate.opinions",
+                  "description": "Opinion exposure: rank and rate the group's opinions."
+                },
+                {
+                  "type": "hm.final_choice",
+                  "description": "Choose between the first and the revised group statement."
+                },
+                {
+                  "type": "hm.position.after",
+                  "description": "Rate agreement with the position statement again."
+                }
+              ],
+              "ends_when": "When every member has rated the position statement the second time."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "habermas_machine",
+                    "opinion_exposure"
+                  ],
+                  "title": "Mode",
+                  "default": "habermas_machine"
+                },
+                "questions": {
+                  "type": "array",
+                  "title": "Questions (one is drawn per run)",
+                  "minItems": 1,
+                  "maxItems": 600,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "title": "ID"
+                      },
+                      "question": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000,
+                        "title": "Question"
+                      },
+                      "affirming_statement": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000,
+                        "title": "Position statement"
+                      },
+                      "negating_statement": {
+                        "type": "string",
+                        "maxLength": 1000,
+                        "title": "Negating statement"
+                      },
+                      "topic": {
+                        "type": "integer",
+                        "title": "Topic"
+                      },
+                      "split": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "title": "Split"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "question",
+                      "affirming_statement",
+                      "negating_statement",
+                      "topic",
+                      "split"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "default": [
+                    {
+                      "id": "S173967581",
+                      "question": "Should children under 11 years of age be allowed to play video games?",
+                      "affirming_statement": "Children under 11 years of age should be allowed to play video games.",
+                      "negating_statement": "Children under 11 years of age should NOT be allowed to play video games.",
+                      "topic": 3,
+                      "split": "ood_test"
+                    }
+                  ]
+                },
+                "num_candidates": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16,
+                  "title": "Candidate statements written per round",
+                  "default": 16
+                },
+                "num_shown": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8,
+                  "title": "Candidates shown to members per round",
+                  "default": 4
+                },
+                "retries": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5,
+                  "title": "Retries for a badly formatted mediator reply",
+                  "default": 2
+                }
+              },
+              "required": [
+                "mode",
+                "questions",
+                "num_candidates",
+                "num_shown",
+                "retries"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.deliberation.mediator",
+            "family": "agent",
+            "entrypoint": "mediator",
+            "description": "Habermas Machine mediator",
+            "about": {
+              "summary": "The AI mediator of the Habermas Machine: it answers each statement or ranking prompt it is given with a language model.",
+              "how_it_works": "Give this behaviour to the participant with the role 'mediator'. For each task the deliberation offers it, it finds the task's prompt in its private 'hm.task' message and sends that prompt, exactly as written, to the model with a one-sentence system prompt; nothing else from the run (memory, other participants) is shown to the model. The model's reply is the value. With the free test model it takes the offer's sample answer."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "model_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Model",
+                  "default": "default",
+                  "x-hnf-reference": "model"
+                }
+              },
+              "required": [
+                "model_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.deliberation.endorsement",
+            "family": "evaluator",
+            "entrypoint": "endorsement",
+            "description": "Endorsement of the group statement",
+            "about": {
+              "summary": "How much members agree with the winning group statement, and whether they prefer the revised one.",
+              "how_it_works": "Reads the winners ('hm.winner') and the members' ratings. For each round (first statements, revised statements, or the opinions in opinion exposure) it reports the members' mean agreement with the winning statement and its mean quality (both 1 = lowest to 7 = highest), and the mean agreement over all statements shown. The value is the agreement with the last winner. When members chose between the first and the revised statement, it also reports the share who preferred the revised one.",
+              "outputs": [
+                {
+                  "label": "Agreement with the final group statement",
+                  "unit": "1 to 7",
+                  "description": "Mean of the members' 7-point agreement ratings."
+                },
+                {
+                  "label": "Details",
+                  "description": "Per round: winner agreement and quality, agreement over all shown statements; share preferring the revised statement."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.deliberation.division",
+            "family": "evaluator",
+            "entrypoint": "division",
+            "description": "Group division before and after",
+            "about": {
+              "summary": "How divided the group is on the position statement before and after deliberation.",
+              "how_it_works": "Uses each member's two 7-point agreement ratings of the position statement. Reports the mean and the standard deviation (the spread of members' views) before and after, and the share of members on the side most members took before (agree or disagree; neutral counts as neither). The value is the standard deviation after minus before: below zero, the group became less divided.",
+              "outputs": [
+                {
+                  "label": "Change in spread",
+                  "unit": "points",
+                  "description": "Standard deviation of agreement after minus before."
+                },
+                {
+                  "label": "Details",
+                  "description": "Means, standard deviations and majority-side shares before and after."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "contract_version": "1.0.0",
+        "digest": "sha256:ea4a6330e6f3af052524cdaf246cf71748be36e8267e9555805451f9279d1608"
+      }
+    },
+    {
       "path": "packages/hnf.economic_games-1.0.0.hnf.json",
       "digest": "sha256:386e03f1a3025b93efb1c8c8de3a5f077616163797b25ba2ce3489fa9f47ac3d",
       "added_at": "2026-11-18T02:14:42+01:00",
@@ -1756,6 +2444,191 @@
       }
     },
     {
+      "path": "packages/hnf.participants-1.1.0.hnf.json",
+      "digest": "sha256:99558222807b9dd3441d7a05c688ca9194d5c5477b9a48c788cda0ece734a0c3",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "manifest": {
+        "bundle_id": "hnf.participants",
+        "version": "1.1.0",
+        "author": "Human Not Found",
+        "description": "Participant behaviours: a model participant with a persona, a panel participant that draws its persona per run, and a scripted participant for confederates and controls.",
+        "permissions": [
+          "read_shared_state",
+          "model_call"
+        ],
+        "components": [
+          {
+            "id": "hnf.participants.model",
+            "family": "agent",
+            "entrypoint": "model_participant",
+            "description": "Model participant",
+            "about": {
+              "summary": "A simulated participant that hands every choice to a language model, with an optional persona and instructions.",
+              "how_it_works": "Whenever an activity offers this participant an action, the model receives what the participant may see: the offered actions and their instructions, the participant's private information, and a window of recent shared events and its own private ones. The persona and instructions are added to the system prompt. The model chooses an action and its value; the app checks the reply against the action's format and asks again if it does not fit. With the free test model, the participant always takes the first offered action with its sample value."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "model_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Model",
+                  "default": "default",
+                  "x-hnf-reference": "model"
+                },
+                "persona": {
+                  "type": "string",
+                  "maxLength": 4000,
+                  "title": "Persona (who this participant is)",
+                  "default": ""
+                },
+                "instructions": {
+                  "type": "string",
+                  "maxLength": 4000,
+                  "title": "Instructions",
+                  "default": ""
+                }
+              },
+              "required": [
+                "model_ref",
+                "persona",
+                "instructions"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.participants.panel",
+            "family": "agent",
+            "entrypoint": "panel_participant",
+            "description": "Panel participant",
+            "about": {
+              "summary": "A model participant who is a different person in each run: its persona is drawn from a list.",
+              "how_it_works": "At its first decision in a run, the participant draws one persona from the list using the run's seed, so repetitions and conditions get different people from the same panel, reproducibly. It keeps that persona for the whole run (it is saved in the participant's state). Otherwise it works like the Model participant: the model gets the persona and instructions as its system prompt and chooses among the offered actions. With the free test model, it takes the first offered action with its sample value."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "model_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Model",
+                  "default": "default",
+                  "x-hnf-reference": "model"
+                },
+                "personas": {
+                  "type": "array",
+                  "title": "Personas (one is drawn per run)",
+                  "minItems": 1,
+                  "maxItems": 2000,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "default": [
+                    "You are an adult living in the United States."
+                  ]
+                },
+                "instructions": {
+                  "type": "string",
+                  "maxLength": 4000,
+                  "title": "Instructions",
+                  "default": ""
+                }
+              },
+              "required": [
+                "model_ref",
+                "personas",
+                "instructions"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.participants.scripted",
+            "family": "agent",
+            "entrypoint": "scripted_participant",
+            "description": "Scripted participant",
+            "about": {
+              "summary": "A participant that follows a fixed rule for each kind of action, for confederates and control conditions; it never calls a model.",
+              "how_it_works": "For each offer, the participant takes the first offered action that has a rule (or the first offered action) and builds a value that fits it. Rules: first option (the first choice in a list, the lowest allowed number, yes for a yes/no question), fixed number (the configured number, kept within the allowed range), accept all (a choice containing the word 'accept', or yes), and reject all (a choice containing 'reject', or no). Text answers are 'OK.'. Actions without a rule use the default rule."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "rules": {
+                  "type": "array",
+                  "title": "Rules by action type",
+                  "maxItems": 20,
+                  "default": [],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "action_type": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "title": "Action type"
+                      },
+                      "rule": {
+                        "type": "string",
+                        "enum": [
+                          "first_option",
+                          "fixed_number",
+                          "accept",
+                          "reject"
+                        ],
+                        "title": "Rule",
+                        "default": "first_option"
+                      },
+                      "number": {
+                        "type": "number",
+                        "title": "Number (for fixed number)",
+                        "default": 0
+                      }
+                    },
+                    "required": [
+                      "action_type",
+                      "rule",
+                      "number"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "default_rule": {
+                  "type": "string",
+                  "enum": [
+                    "first_option",
+                    "fixed_number",
+                    "accept",
+                    "reject"
+                  ],
+                  "title": "Rule for other actions",
+                  "default": "first_option"
+                },
+                "default_number": {
+                  "type": "number",
+                  "title": "Number for other actions (fixed number)",
+                  "default": 0
+                }
+              },
+              "required": [
+                "rules",
+                "default_rule",
+                "default_number"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "contract_version": "1.0.0",
+        "digest": "sha256:083936f0e03ea003a05e743ae8e5f7bfbc1a937867038749aec0ff1a834205a4"
+      }
+    },
+    {
       "path": "packages/hnf.questionnaire-1.0.0.hnf.json",
       "digest": "sha256:5c281f1e33aeb7a688259c623ff284e0e69751942638398e21dc5f3aa31cb801",
       "added_at": "2026-11-18T02:14:42+01:00",
@@ -2485,6 +3358,346 @@
       }
     },
     {
+      "path": "packages/hnf.silicon_sampling-1.0.0.hnf.json",
+      "digest": "sha256:486e402164eda8433610604bfbd792e95f8567dfe0121ea5e3675e68b176bacf",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "manifest": {
+        "bundle_id": "hnf.silicon_sampling",
+        "version": "1.0.0",
+        "author": "Human Not Found",
+        "description": "Measures for silicon samples: how well simulated participants, each conditioned on a real survey respondent, reproduce that respondent's answer.",
+        "permissions": [
+          "read_private_actions"
+        ],
+        "components": [
+          {
+            "id": "hnf.silicon_sampling.vote_agreement",
+            "family": "evaluator",
+            "entrypoint": "vote_agreement",
+            "description": "Vote agreement with real respondents",
+            "about": {
+              "summary": "Compares each participant's choice between two candidates with the vote the real respondent behind that participant reported, as in Argyle et al. (2023), Study 2.",
+              "how_it_works": "You list, per condition, the Republican and the Democratic candidate and, per participant, the respondent's reported vote and 7-point party identification. The measure takes each participant's latest answer to the questionnaire item, keeps participants who chose one of the two candidates, and compares Republican (1) or Democrat (0) with the reported vote. It returns the proportion agreement as the value and, in details: Cohen's kappa; the tetrachoric correlation (two-step maximum likelihood: thresholds from the margins, then the correlation whose bivariate normal reproduces the table, with 0.5 added to empty cells); the intraclass correlation (the smallest of ICC1k, ICC2k and ICC3k, as the paper's code reports); the Republican share reported and simulated; the 2x2 table; the same statistics for strong partisans, weak partisans, leaners and pure independents; and each participant's pair. Statistics that are undefined, for example when every participant chose the same candidate, are empty.",
+              "outputs": [
+                {
+                  "label": "Proportion agreement",
+                  "unit": "share",
+                  "description": "Share of participants whose choice matches their respondent's reported vote."
+                },
+                {
+                  "label": "Details",
+                  "description": "Tetrachoric correlation, Cohen's kappa, ICC, Republican shares, the 2x2 table, results by party identification group and per participant."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "title": "Questionnaire item ID",
+                  "default": "vote"
+                },
+                "elections": {
+                  "type": "array",
+                  "title": "Elections (one per condition)",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "default": [
+                    {
+                      "condition": "main",
+                      "republican": "Republican candidate",
+                      "democrat": "Democratic candidate",
+                      "respondents": [
+                        {
+                          "participant": "p1",
+                          "vote": "Democratic candidate",
+                          "party": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "condition": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "title": "Condition ID"
+                      },
+                      "republican": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "title": "Republican candidate (as in the item's options)"
+                      },
+                      "democrat": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "title": "Democratic candidate (as in the item's options)"
+                      },
+                      "respondents": {
+                        "type": "array",
+                        "title": "Reported votes",
+                        "minItems": 1,
+                        "maxItems": 1000,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "participant": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "title": "Participant ID"
+                            },
+                            "vote": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200,
+                              "title": "Reported vote"
+                            },
+                            "party": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 7,
+                              "title": "Party identification (1 strong Democrat ... 7 strong Republican; 0 unknown)"
+                            }
+                          },
+                          "required": [
+                            "participant",
+                            "vote",
+                            "party"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "condition",
+                      "republican",
+                      "democrat",
+                      "respondents"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step (empty: whole run)",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                }
+              },
+              "required": [
+                "item",
+                "elections",
+                "step"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "contract_version": "1.0.0",
+        "digest": "sha256:f671bd531bec9ecb64f64a48468437bc670cb4f987dfc6ee16eed3cf13ca4610"
+      }
+    },
+    {
+      "path": "packages/hnf.story_writing-1.0.0.hnf.json",
+      "digest": "sha256:45e10e4a2acac15e4b8f0c371a35aada2dc5361718f2968f8eabc03a38b70c25",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "manifest": {
+        "bundle_id": "hnf.story_writing",
+        "version": "1.0.0",
+        "author": "Human Not Found",
+        "description": "Short-story writing with optional AI story ideas, after Doshi & Hauser (2024): the writing task, an AI tool participant, LLM-judge story ratings and a writing summary.",
+        "permissions": [
+          "read_shared_state",
+          "read_private_actions",
+          "write_state",
+          "emit_event",
+          "model_call"
+        ],
+        "components": [
+          {
+            "id": "hnf.story_writing.writing",
+            "family": "mechanic",
+            "entrypoint": "story_writing",
+            "description": "Story writing with AI ideas",
+            "about": {
+              "summary": "Each writer lists 10 words for the Divergent Association Task, writes an exactly eight-sentence story on a randomly assigned topic, optionally asking an AI tool for story ideas, then rates their own story.",
+              "how_it_works": "Participants with the role 'writer' work alone and privately. The three topics (an adventure on the open seas, in the jungle, on a different planet) are shared out evenly in a random order drawn from the run's seed. First each writer enters 10 words that are as different from each other as possible. Then the writer sees the story instructions and, when AI ideas are allowed, may click 'Generate Story Idea' up to the allowed number of times: each click sends the participant with the role 'ai_tool' the prompt 'Write a three-sentence summary of a story about <topic>.', and its answer is shown to that writer only, in the story offer. A story is accepted when it has exactly eight sentences (counting runs of full stops, question marks and exclamation marks); otherwise the writer is told the count and asked again, up to the set number of attempts, after which the last attempt is kept and flagged. Finally the writer rates their own story on the paper's 1-9 items. Words, topics, ideas, stories and self-ratings are kept in the shared run state under 'story_writing', which participants never see and the measures read.",
+              "actions": [
+                {
+                  "type": "dat.words",
+                  "description": "Enter 10 words that are as different from each other as possible."
+                },
+                {
+                  "type": "story.generate_idea",
+                  "description": "Ask the AI tool for a story idea (when allowed)."
+                },
+                {
+                  "type": "ai.idea",
+                  "description": "The AI tool's three-sentence story idea, shown only to the writer who asked."
+                },
+                {
+                  "type": "story.submit",
+                  "description": "Submit the eight-sentence story."
+                },
+                {
+                  "type": "story.self_ratings",
+                  "description": "Rate one's own story on the 1-9 items."
+                }
+              ],
+              "ends_when": "When every writer has rated their own story."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "max_ideas": {
+                  "type": "integer",
+                  "title": "AI story ideas a writer may ask for (0: none)",
+                  "minimum": 0,
+                  "maximum": 5,
+                  "default": 0
+                },
+                "max_attempts": {
+                  "type": "integer",
+                  "title": "Story attempts before a story without eight sentences is kept anyway",
+                  "minimum": 1,
+                  "maximum": 20,
+                  "default": 5
+                }
+              },
+              "required": [
+                "max_ideas",
+                "max_attempts"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.story_writing.ai_tool",
+            "family": "agent",
+            "entrypoint": "ai_tool",
+            "description": "AI tool (one prompt per request)",
+            "about": {
+              "summary": "A participant that stands for a generative AI tool: it sends the offered prompt to the model and returns the reply, like one API call.",
+              "how_it_works": "For each offer, the model receives only the offered prompt (for story ideas, 'Write a three-sentence summary of a story about <topic>.'): no persona, no instructions, no memory of earlier requests. The host still adds its one sentence asking for the reply as JSON. With the free test model it returns the action's sample."
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "model_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Model",
+                  "default": "default",
+                  "x-hnf-reference": "model"
+                }
+              },
+              "required": [
+                "model_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.story_writing.story_ratings",
+            "family": "evaluator",
+            "entrypoint": "story_ratings",
+            "description": "Story ratings by LLM judges",
+            "about": {
+              "summary": "Language-model judges rate the run's stories on Doshi & Hauser's evaluator items, without knowing the condition.",
+              "how_it_works": "Each judge is one independent model request that shows the stories grouped by topic, topics and stories in a random order per judge, with the paper's evaluator instructions and items. Part 'ratings' asks the six statements (1 not at all to 9 extremely, in a random order per judge), the three novelty items and the three usefulness items; part 'ai_likelihood' asks how far each story was based on inputs from an AI tool (0-100%); part 'ownership' first tells the judge, per story, whether the writer had AI assistance and which ideas it gave (the paper's disclosure texts), then asks the two ownership items and, for stories that used AI ideas, the author's share of the profit. The judges are language models, not the paper's human raters, and each part is a separate request, so a judge does not remember its earlier answers.",
+              "outputs": [
+                {
+                  "label": "Ratings",
+                  "unit": "novelty index (1-9)",
+                  "description": "Mean novelty index; details give the usefulness index, each statement's mean and per-story values."
+                },
+                {
+                  "label": "AI likelihood",
+                  "unit": "%",
+                  "description": "Mean judged share based on AI inputs, and per story."
+                },
+                {
+                  "label": "Ownership",
+                  "unit": "ownership index (1-9)",
+                  "description": "Mean of the two ownership items; details give the author's profit share for stories that used AI ideas."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "model_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000,
+                  "title": "Judge model",
+                  "default": "default",
+                  "x-hnf-reference": "model"
+                },
+                "part": {
+                  "type": "string",
+                  "enum": [
+                    "ratings",
+                    "ai_likelihood",
+                    "ownership"
+                  ],
+                  "title": "What the judges answer",
+                  "default": "ratings"
+                },
+                "judges": {
+                  "type": "integer",
+                  "title": "Independent judges per run",
+                  "minimum": 1,
+                  "maximum": 8,
+                  "default": 3
+                }
+              },
+              "required": [
+                "model_ref",
+                "part",
+                "judges"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.story_writing.writing_summary",
+            "family": "evaluator",
+            "entrypoint": "writing_summary",
+            "description": "Writing summary",
+            "about": {
+              "summary": "Idea uptake and writers' self-ratings, with every writer's topic, DAT words, AI ideas and story.",
+              "how_it_works": "Reads the shared run state written by the story-writing task. The value is the share of writers who asked for at least one AI idea (0 when none were allowed). Details give the mean number of ideas, the share who took all of them, the share of stories with exactly eight sentences, the writers' self-rated novelty and usefulness indices and statements, and per writer the topic, the 10 DAT words, the ideas and the story, so DAT scores and embedding similarities can be computed offline.",
+              "outputs": [
+                {
+                  "label": "Idea uptake",
+                  "unit": "share of writers",
+                  "description": "Share of writers who asked for at least one AI idea."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "contract_version": "1.0.0",
+        "digest": "sha256:052b65790915e919f8ee2bb1c0acbba62e0ab4184babf1db6cbeb91c57bea7ec"
+      }
+    },
+    {
       "path": "packages/hnf.survey_measures-1.0.0.hnf.json",
       "digest": "sha256:104823a129f0867747c60916bcae9727c08c40eb30cfb33306e1cb89165c8f64",
       "added_at": "2026-11-19T13:11:30+01:00",
@@ -2784,6 +3997,378 @@
         ],
         "contract_version": "1.0.0",
         "digest": "sha256:aee085fb8469c5ad9e4e0e31e05a19e8136cb42a6d7c94de753ced36a85479d4"
+      }
+    },
+    {
+      "path": "packages/hnf.survey_measures-1.1.0.hnf.json",
+      "digest": "sha256:0e5981fef7f2e3fcacde77c4ac74863d06aae65a1ee4967131f7cba5d8eb7598",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "manifest": {
+        "bundle_id": "hnf.survey_measures",
+        "version": "1.1.0",
+        "author": "Human Not Found",
+        "description": "Measures computed from questionnaire answers: item contrast (e.g. truth discernment), answer-key accuracy, weight of advice, and change between steps, and the median and spread of numeric answers against a true value.",
+        "permissions": [
+          "read_shared_state",
+          "read_private_actions"
+        ],
+        "components": [
+          {
+            "id": "hnf.survey_measures.item_contrast",
+            "family": "evaluator",
+            "entrypoint": "item_contrast",
+            "description": "Item contrast",
+            "about": {
+              "summary": "The mean answer to one group of scale items minus another, such as true minus false headlines (truth discernment).",
+              "how_it_works": "Uses each participant's latest questionnaire answers in the step. An item belongs to a group when its ID starts with one of the group's prefixes (a full item ID also works). For each participant, takes the mean of their group A items minus the mean of their group B items; the value is the mean over participants. Only scale answers count.",
+              "outputs": [
+                {
+                  "label": "Item contrast",
+                  "unit": "scale points",
+                  "description": "Mean over participants of (group A mean - group B mean)."
+                },
+                {
+                  "label": "Details",
+                  "description": "The value for each participant, so results can be split by persona."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "group_a": {
+                  "type": "array",
+                  "title": "Group A item IDs or prefixes",
+                  "minItems": 1,
+                  "maxItems": 30,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "default": [
+                    "true_"
+                  ]
+                },
+                "group_b": {
+                  "type": "array",
+                  "title": "Group B item IDs or prefixes",
+                  "minItems": 1,
+                  "maxItems": 30,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "default": [
+                    "false_"
+                  ]
+                },
+                "step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step (empty: whole run)",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                }
+              },
+              "required": [
+                "group_a",
+                "group_b",
+                "step"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.survey_measures.answer_key_accuracy",
+            "family": "evaluator",
+            "entrypoint": "answer_key_accuracy",
+            "description": "Answer-key accuracy",
+            "about": {
+              "summary": "The share of questionnaire items each participant answered correctly, against an answer key.",
+              "how_it_works": "Uses each participant's latest questionnaire answers in the step. An answer is correct when its text equals the key's answer (numbers are compared as text, so write 8 for the scale answer 8). Items a participant did not answer are left out of their share. The value is the mean share over participants; details also give the share correct per item.",
+              "outputs": [
+                {
+                  "label": "Answer-key accuracy",
+                  "unit": "share correct",
+                  "description": "Mean over participants of the share of key items answered correctly."
+                },
+                {
+                  "label": "Details",
+                  "description": "The value for each participant, so results can be split by persona."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "answer_key": {
+                  "type": "array",
+                  "title": "Answer key",
+                  "minItems": 1,
+                  "maxItems": 30,
+                  "default": [
+                    {
+                      "item": "q1",
+                      "answer": "8"
+                    }
+                  ],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "title": "Item ID"
+                      },
+                      "answer": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "title": "Correct answer"
+                      }
+                    },
+                    "required": [
+                      "item",
+                      "answer"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step (empty: whole run)",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                }
+              },
+              "required": [
+                "answer_key",
+                "step"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.survey_measures.weight_of_advice",
+            "family": "evaluator",
+            "entrypoint": "weight_of_advice",
+            "description": "Weight of advice",
+            "about": {
+              "summary": "How far participants moved from their first estimate toward the advice they were given: 0 means they ignored it, 1 that they adopted it.",
+              "how_it_works": "For each participant and each advised item: (final estimate - first estimate) / (advice - first estimate), from their latest numeric answers in the two steps. Items where the advice equals the first estimate are skipped, because the weight is undefined. With 'Limit to 0-1' on, weights below 0 count as 0 and above 1 as 1. The value is the mean over participants of their mean weight.",
+              "outputs": [
+                {
+                  "label": "Weight of advice",
+                  "unit": "weight of advice",
+                  "description": "Mean weight of advice over participants."
+                },
+                {
+                  "label": "Details",
+                  "description": "The value for each participant, so results can be split by persona."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "advice": {
+                  "type": "array",
+                  "title": "Advice given per item",
+                  "minItems": 1,
+                  "maxItems": 30,
+                  "default": [
+                    {
+                      "item": "estimate",
+                      "value": 100
+                    }
+                  ],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "title": "Item ID"
+                      },
+                      "value": {
+                        "type": "number",
+                        "title": "Advice"
+                      }
+                    },
+                    "required": [
+                      "item",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "first_step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step with the first estimates",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                },
+                "final_step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step with the final estimates",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                },
+                "truncate": {
+                  "type": "boolean",
+                  "title": "Limit to 0-1",
+                  "default": true
+                }
+              },
+              "required": [
+                "advice",
+                "first_step",
+                "final_step",
+                "truncate"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.survey_measures.step_change",
+            "family": "evaluator",
+            "entrypoint": "step_change",
+            "description": "Change between steps",
+            "about": {
+              "summary": "How the answers to one questionnaire item changed between two steps, such as vaccination intent before and after a message.",
+              "how_it_works": "Uses the latest answers of participants who answered the item in both steps. With an answer to count, the value is the share giving that answer after minus the share before. Without one, it is the mean answer after minus the mean before (scale items).",
+              "outputs": [
+                {
+                  "label": "Change between steps",
+                  "unit": "change",
+                  "description": "Change in the share giving the chosen answer, or in the mean answer."
+                },
+                {
+                  "label": "Details",
+                  "description": "The value for each participant, so results can be split by persona."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "title": "Item ID",
+                  "default": "intent"
+                },
+                "target": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "title": "Answer to count (empty: change in the mean)",
+                  "default": ""
+                },
+                "before_step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step before",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                },
+                "after_step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step after",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                }
+              },
+              "required": [
+                "item",
+                "target",
+                "before_step",
+                "after_step"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "id": "hnf.survey_measures.numeric_spread",
+            "family": "evaluator",
+            "entrypoint": "numeric_spread",
+            "description": "Numeric spread against the truth",
+            "about": {
+              "summary": "For estimation questions with a known answer: the median and interquartile range (IQR) of the answers to each item, also divided by the true answer, as in wisdom-of-crowds studies.",
+              "how_it_works": "Uses each participant's latest questionnaire answers in the step. For every item with a true value, takes the numeric answers and computes the median and the IQR (75th minus 25th percentile, linear interpolation), each also divided by the true value, and the share of answers exactly equal to it. The value is that share averaged over items: near 1 means the crowd answers the truth with almost no spread.",
+              "outputs": [
+                {
+                  "label": "Share exactly true",
+                  "unit": "share",
+                  "description": "Mean over items of the share of answers equal to the true value."
+                },
+                {
+                  "label": "Details",
+                  "description": "Per item: n, truth, median, IQR, median/truth, IQR/truth."
+                }
+              ]
+            },
+            "config_schema": {
+              "type": "object",
+              "properties": {
+                "truth": {
+                  "type": "array",
+                  "title": "True answers",
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "title": "Item ID"
+                      },
+                      "value": {
+                        "type": "number",
+                        "title": "True value"
+                      }
+                    },
+                    "required": [
+                      "item",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "default": [
+                    {
+                      "item": "q1",
+                      "value": 1
+                    }
+                  ]
+                },
+                "step": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "title": "Step (empty: whole run)",
+                  "default": "",
+                  "x-hnf-reference": "step"
+                }
+              },
+              "required": [
+                "truth",
+                "step"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "contract_version": "1.0.0",
+        "digest": "sha256:d6ff8b8f762aea14b5b1bd89b06ff6435a67c06c5ee34c726f18fa21e1c72925"
       }
     },
     {
@@ -3680,7 +5265,7 @@
   "templates": [
     {
       "path": "templates/accuracy-nudge-sharing.template.json",
-      "digest": "sha256:8fffe537deafdc7fea2bafc7fd02561e714d26e6e7d09ba37e7eb1b951f0f6ed",
+      "digest": "sha256:d3dfeab53192a2d12036280bc70ea1495babbdeb854af86b89500636af0621f0",
       "added_at": "2026-11-19T12:50:59+01:00",
       "id": "accuracy-nudge-sharing",
       "name": "Accuracy nudge: sharing COVID-19 headlines",
@@ -3689,8 +5274,8 @@
       "packages": [
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
           "bundle_id": "hnf.questionnaire",
@@ -3699,8 +5284,8 @@
         },
         {
           "bundle_id": "hnf.survey_measures",
-          "version": "1.0.0",
-          "digest": "746f02b0c0e687ae7ec7947f3e3cd437e1ad0ec63bf33336e4e194138887558d"
+          "version": "1.1.0",
+          "digest": "8a0f1dbb754f619947fbcd4ae7f0de75a7ff0919336ef64a62ecde2f19f182ba"
         }
       ],
       "components": [
@@ -3711,8 +5296,69 @@
       ]
     },
     {
+      "path": "templates/ai-debate-persuasiveness.template.json",
+      "digest": "sha256:dd06349828391732410973bf32c4cd1a070c537042baeced362686cfef78258e",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "id": "ai-debate-persuasiveness",
+      "name": "Persuasiveness of GPT-4 in debates, with and without personal data",
+      "author": "Human Not Found",
+      "description": "Original study: Salvi, F., Horta Ribeiro, M., Gallotti, R., & West, R. (2025). On the conversational persuasiveness of GPT-4. Nature Human Behaviour, 9(8), 1645-1653. https://doi.org/10.1038/s41562-025-02194-6 (Author Correction 2026). In a preregistered 2 x 2 x 3 design, 900 US Prolific participants held 600 short debates (50 per condition) against a human or GPT-4 (gpt-4-0613) that did or did not see their gender, age, ethnicity, education, employment and political affiliation, on propositions of low, medium or high opinion strength (10 each). They rated agreement (1-5) before learning their random PRO or CON side, wrote an opening, rebuttal and conclusion at the same time as the opponent (GPT-4: 1-2 sentences), rated agreement again after seeing the whole debate, and guessed whether the opponent was human or AI. With agreement recoded toward the opponent and a partial proportional odds model, personalized GPT-4 raised the odds of greater agreement with the opponent by 81.2% (95% CI +26.0% to +160.7%) over Human-Human (more persuasive 64.4% of the time; linear model +0.36 points); GPT-4 without personal data (+21.9%, P = 0.30) and personalized humans (-15.7%, P = 0.38) did not differ significantly. AI opponents were spotted about 75% of the time. This template runs the 12 conditions, 50 debates each, with the authors' materials from their code (github.com/epfl-dlab/debategpt) verbatim: the 30 propositions in the published clusters (SI 2.3), the intro survey, the screening ratings, the stage instructions, the exit questions, and GPT-4's three stage prompts and personalization block, sent as one ongoing chat. Each run draws the proposition and the participant's side from the run seed; both sides write each stage at once and see only the other's previous text. The participant is a Panel participant from our 40 US adults (written from the intro survey's six questions); the opponent is the AI debate opponent or, in Human-Human conditions, a second Panel participant. With personal data the AI gets the paper's block and a human opponent sees the participant's answers. As in the paper, only participants who did not see personal data are analysed, and in Human-Human debates without it both sides count. Differences from the paper: participants are language-model personas, and the 'human' opponent is one too, so Human-Human compares against a simulated human; the AI opponent uses the model you choose and gets the chat as JSON in one message with a short system text, not real chat turns without a system prompt; there are no stage clocks (the time limits are only stated); texts are capped at 1,500 characters; propositions are drawn at random within the published post-hoc clusters, not exactly 5 debates per proposition by the survey-based clusters; the exit page's debate table is text in the participant's memory; in personalized Human-Human debates the opponent is always the one who sees the data; consent, withdrawal, the AI-tool ban and the debriefing are left out. Compare the change toward the opponent per condition with the paper's Fig. 2, fitting its partial proportional odds model across runs from the per-participant details, and the 'human or AI' answers with its identification rate. Participants are simulated: each is a Panel participant or the AI debate opponent, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
+      "packages": [
+        {
+          "bundle_id": "hnf.debate",
+          "version": "1.0.0",
+          "digest": "850a29bfa38c577cd212837957eeada7dafd645cbfd896143b364ee3f98ed2df"
+        },
+        {
+          "bundle_id": "hnf.participants",
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
+        }
+      ],
+      "components": [
+        "hnf.debate.ai_opponent",
+        "hnf.debate.debate",
+        "hnf.debate.persuasion",
+        "hnf.participants.panel"
+      ]
+    },
+    {
+      "path": "templates/ai-dialogue-conspiracy-beliefs.template.json",
+      "digest": "sha256:9fd62d87ed2e97be8273c1b8ce878fb9cc7fe66c2e7649a3d388078563896aca",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "id": "ai-dialogue-conspiracy-beliefs",
+      "name": "Durably reducing conspiracy beliefs through dialogues with AI",
+      "author": "Human Not Found",
+      "description": "Original study: Costello, T. H., Pennycook, G., & Rand, D. G. (2024). Durably reducing conspiracy beliefs through dialogues with AI. Science, 385(6714), eadq1814. https://doi.org/10.1126/science.adq1814. In Study 1, 774 US adults (CloudResearch Connect, census quotas) described a conspiracy theory they found credible and the evidence for it; GPT-4 Turbo summarised it in one sentence, they rated their confidence that the summary was true (0-100), then had a three-round conversation with GPT-4 Turbo, which in the treatment condition was told to persuade them that the theory is not supported, and in three control conditions discussed the American medical system, firefighters, or cats versus dogs (pooled in the analysis; 60% treatment, 40% control). Participants rating below 50 or saying the summary was inaccurate were excluded. Belief in the focal theory fell by 16.8 points more in treatment than control (95% CI 13.8 to 19.7; d = 1.15): 21.43% versus 1.04%, and 27.4% versus 2.4% of participants ended below 50. Belief in the other conspiracies of the Belief in Conspiracy Theories Inventory (BCTI) also fell (-3.05 points in treatment, +1.64 in control). Study 2 replicated the effect (-12.3 points; 19.41% versus 2.94%), and the effect held at 10 days and 2 months. This template runs one participant per run, who answers the 15 BCTI statements, the two elicitation questions, rates the AI's summary and whether it is accurate, talks with an AI participant (three AI messages, the first answering the elicitation), rates the summary again and answers the BCTI again, with the paper's verbatim questions, scale anchors, summary prompt and system prompts ({{conspiracyTheory}} is the summary and {{userBeliefLevel}} the pre-rating). Conditions: treatment and the three control arms. The participant is a Panel participant who draws one of forty US adult personas written for this template to roughly match census shares of gender, age, race and ethnicity, education and region; the personas hold demographics only, so each participant chooses their own conspiracy theory, as in the paper. The AI is a separate participant whose system prompt is the paper's own, not the participant prompt. Differences from the paper: participants are language models, not people; the AI is whatever model you choose, not GPT-4 Turbo, and gets the conversation as one JSON message rather than as chat turns, with a sentence the platform adds asking for a JSON reply; both elicitation answers form the passage that is summarised and the first user message; the BCTI instructions and the accuracy question ('Is this an accurate summary of what you believe?') and the text introducing the AI are written for this template; the three true-conspiracy items answered with the BCTI are left out because their wording is not available; BCTI items overlapping the participant's own theory are not removed from the BCTI change; the paper also excluded responses that were not genuine conspiracy theories, which is not done here; runs continue after a participant would be excluded, and the measures leave them out; the AI participant also receives the BCTI questionnaires and answers them at once without a model, and the measures leave it out; the 60/40 split is not built in: run the treatment three times as many repetitions as each control, and pool the controls; the follow-ups at 10 days and 2 months cannot be run. Compare the belief change of treatment minus the pooled controls with the paper's 16.8 points, the percent change with 21.43% versus 1.04%, the share below 50 with 27.4% versus 2.4%, and the BCTI change with -3.05 versus +1.64. Participants are simulated: the participant is a Panel participant and the AI a model behaviour, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
+      "packages": [
+        {
+          "bundle_id": "hnf.ai_dialogue",
+          "version": "1.0.0",
+          "digest": "1635df489bf29f16626b61b90f108ac884f4291e1e42ad401012a9446082b590"
+        },
+        {
+          "bundle_id": "hnf.participants",
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
+        },
+        {
+          "bundle_id": "hnf.questionnaire",
+          "version": "1.0.0",
+          "digest": "9d1c1b477a6ed605f1fcaf202dd43d997491b305e660ab9812218505c65f9c7b"
+        }
+      ],
+      "components": [
+        "hnf.ai_dialogue.bcti_change",
+        "hnf.ai_dialogue.belief_change",
+        "hnf.ai_dialogue.dialogue",
+        "hnf.ai_dialogue.partner",
+        "hnf.participants.panel",
+        "hnf.questionnaire.questionnaire"
+      ]
+    },
+    {
       "path": "templates/algorithm-appreciation.template.json",
-      "digest": "sha256:3392667d22b3be3afa7059c12e6afbc9262be4b0fb8a27cbddb328f1a658b498",
+      "digest": "sha256:fb3684418c9cba9333d69a45606140b423fe18d2489df6ef48a6c5fb8bc775b8",
       "added_at": "2026-11-19T12:50:59+01:00",
       "id": "algorithm-appreciation",
       "name": "Algorithm appreciation: advice from an algorithm or from people",
@@ -3721,8 +5367,8 @@
       "packages": [
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
           "bundle_id": "hnf.questionnaire",
@@ -3731,8 +5377,8 @@
         },
         {
           "bundle_id": "hnf.survey_measures",
-          "version": "1.0.0",
-          "digest": "746f02b0c0e687ae7ec7947f3e3cd437e1ad0ec63bf33336e4e194138887558d"
+          "version": "1.1.0",
+          "digest": "8a0f1dbb754f619947fbcd4ae7f0de75a7ff0919336ef64a62ecde2f19f182ba"
         }
       ],
       "components": [
@@ -3744,7 +5390,7 @@
     },
     {
       "path": "templates/algorithm-aversion.template.json",
-      "digest": "sha256:812154c87e62931e1cfa656205f93b2d03e583ce908a5ae3696a01bf5dd350a4",
+      "digest": "sha256:7496139ab3feb4e6d6a03c0b779ec1205fe88f8b6b24654bdda8053e9f6daec7",
       "added_at": "2026-11-19T12:50:59+01:00",
       "id": "algorithm-aversion",
       "name": "Algorithm aversion after seeing an algorithm err",
@@ -3753,8 +5399,8 @@
       "packages": [
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
           "bundle_id": "hnf.questionnaire",
@@ -3770,7 +5416,7 @@
     },
     {
       "path": "templates/autonomous-vehicle-dilemma.template.json",
-      "digest": "sha256:d36a0b785242e8e97b2b442ea383065e1395f342a741aa990e497810153042c5",
+      "digest": "sha256:676d56545680f72ea2508c3ec336b077200603e0dfd55ab25c9db55499861fdf",
       "added_at": "2026-11-19T12:50:59+01:00",
       "id": "autonomous-vehicle-dilemma",
       "name": "The social dilemma of autonomous vehicles",
@@ -3779,8 +5425,8 @@
       "packages": [
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
           "bundle_id": "hnf.questionnaire",
@@ -3796,7 +5442,7 @@
     },
     {
       "path": "templates/brainstorming-nominal-vs-interacting.template.json",
-      "digest": "sha256:bb82f69f6289085c87ba9c15d43d71034cbfa01e4e07ca4380412fdc6d1d5266",
+      "digest": "sha256:e597e7252c9055728b81147307b7d4f569283ce5534457c5d3b8ab73c444fa6e",
       "added_at": "2026-11-18T02:14:42+01:00",
       "id": "brainstorming-nominal-vs-interacting",
       "name": "Brainstorming: nominal versus interacting groups",
@@ -3810,8 +5456,8 @@
         },
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         }
       ],
       "components": [
@@ -3821,35 +5467,8 @@
       ]
     },
     {
-      "path": "templates/dictator-game.template.json",
-      "digest": "sha256:74bf575f5e3237f9c538553773c1d468028a7562f0aa16cfe8455ce2f5e837d5",
-      "added_at": "2026-11-18T02:14:42+01:00",
-      "id": "dictator-game",
-      "name": "Dictator game",
-      "author": "Human Not Found",
-      "description": "Original study: Forsythe, R., Horowitz, J. L., Savin, N. E., & Sefton, M. (1994). Fairness in simple bargaining experiments. Games and Economic Behavior, 6(3), 347-369. Anonymous pairs: one person decided how to split a sum of money ($5 or $10) with the other, who had no say. Comparing these dictator games with ultimatum games separated fairness from fear of rejection. Dictator games appear in 58 of the 500 studies in our survey. This template has one sender and one receiver, and the two pie sizes as two conditions; the sender may send any amount from 0 to the pie. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-      "packages": [
-        {
-          "bundle_id": "hnf.economic_games",
-          "version": "1.0.0",
-          "digest": "008657757b690dbe46899ffe376576d8598f30ddf8194702e2f4ddb48e054e6b"
-        },
-        {
-          "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
-        }
-      ],
-      "components": [
-        "hnf.economic_games.amounts_given",
-        "hnf.economic_games.give",
-        "hnf.economic_games.payoffs",
-        "hnf.participants.model"
-      ]
-    },
-    {
       "path": "templates/fake-news-cognitive-reflection.template.json",
-      "digest": "sha256:fe343772cd71404d5e65637cab0cd3e0fd8034f9a5c7fafc5d6f43fb0e0f89ab",
+      "digest": "sha256:6d415011c79dd55d815c09613d9d84aee389dd686a8075f6497519802ec55696",
       "added_at": "2026-11-19T12:50:59+01:00",
       "id": "fake-news-cognitive-reflection",
       "name": "Lazy, not biased: reasoning and belief in fake news",
@@ -3858,8 +5477,8 @@
       "packages": [
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
           "bundle_id": "hnf.questionnaire",
@@ -3868,8 +5487,8 @@
         },
         {
           "bundle_id": "hnf.survey_measures",
-          "version": "1.0.0",
-          "digest": "746f02b0c0e687ae7ec7947f3e3cd437e1ad0ec63bf33336e4e194138887558d"
+          "version": "1.1.0",
+          "digest": "8a0f1dbb754f619947fbcd4ae7f0de75a7ff0919336ef64a62ecde2f19f182ba"
         }
       ],
       "components": [
@@ -3881,8 +5500,36 @@
       ]
     },
     {
+      "path": "templates/generative-ai-creativity-diversity.template.json",
+      "digest": "sha256:19cdb4c27abbf67172063c7c8cdab538dae2f03d732c84f6aa7f726f7fe043c7",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "id": "generative-ai-creativity-diversity",
+      "name": "Generative AI story ideas: individual creativity versus collective diversity",
+      "author": "Human Not Found",
+      "description": "Original study: Doshi, A. R., & Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. Science Advances, 10(28), eadn5290. https://doi.org/10.1126/sciadv.adn5290 (preregistered). 293 UK Prolific writers did the Divergent Association Task (DAT: ten words as different as possible), then wrote an exactly eight-sentence story for a teenage and young adult audience about an adventure on the open seas, in the jungle or on a different planet: Human only (95), with 1 GenAI idea (100) or with up to 5 (98), where 'Generate Story Idea' sent GPT-4 'Write a three-sentence summary of a story about <topic>.' (82% asked with one allowed; 93% with five, 2.55 ideas on average). 600 separate evaluators rated six stories each on 1-9 items. With AI ideas, stories were rated more novel (+6.7%, b = 0.259, Human-only mean 3.85; +5.4% with one idea, +8.1% with five) and more useful (+6.4%, b = 0.319, mean 5.02); with five ideas more enjoyable (b = 0.375), better written (0.372), with more of a twist (0.468), less boring (-0.200), not funnier. Self-ratings did not differ; low-DAT writers gained most. But AI-assisted stories were more similar to the ideas (+4.29 and +4.11, cosine x100, Human-only 82.85) and to each other (+0.871 and +0.718, about 10.7% and 8.9% of the Human-only range). This template runs each condition with six writers (two per topic, assigned at random) and an AI tool participant that receives exactly the paper's idea prompt. Writers enter the DAT words, read the paper's story and AI-assistance instructions, may ask for up to 0, 1 or 5 ideas (shown only to them), must submit exactly eight sentences (told the count and asked again if not), then answer the paper's items about their own story. Three LLM judges per run rate the six stories, grouped by topic in random order, on the paper's items (novelty, usefulness, six statements), then how far each was based on AI inputs (0-100%), then, after the paper's disclosure, ownership and profit share. Measures: 'ratings' (novelty index; usefulness and statements in details), 'ai_likelihood', 'ownership', and 'writing' (idea uptake, self-ratings, and each writer's topic, DAT words, ideas and story). Differences from the paper: writers are language-model personas (UK, written by us) and judges are language models, not people; each judge's three parts are separate requests, the six stories are shown together, and there are fewer ratings per story (3 against 9-14). The DAT score (GloVe) and both similarities (OpenAI embeddings) cannot be computed here: the words, ideas and stories are in the 'writing' measure and the trace for offline analysis, and no other similarity measure is substituted. The idea model is the one you choose, not 2023 GPT-4; copying an idea is not blocked; the sentence-counting rule is ours (the paper's is unpublished) and a story still not at eight sentences after five tries is kept and flagged; the writer survey is one form, without the profit question or the Human-only check on outside AI use. Compare the novelty and usefulness indices between conditions with the paper's Figure 2 in relative terms (an LLM judge's scale differs from people's), uptake with 82% and 93%, and, offline, the similarities with Figure 4. Participants are simulated: the writers are Panel participants and the AI tool is a model call, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant and judge takes the sample answer.",
+      "packages": [
+        {
+          "bundle_id": "hnf.participants",
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
+        },
+        {
+          "bundle_id": "hnf.story_writing",
+          "version": "1.0.0",
+          "digest": "1eccecae43830f47f2c3aaf212b585b2e982f662632e89b74c5ae809b150db63"
+        }
+      ],
+      "components": [
+        "hnf.participants.panel",
+        "hnf.story_writing.ai_tool",
+        "hnf.story_writing.story_ratings",
+        "hnf.story_writing.writing",
+        "hnf.story_writing.writing_summary"
+      ]
+    },
+    {
       "path": "templates/global-preference-survey.template.json",
-      "digest": "sha256:d0090d13cfa9ce3f7ad992e3f4d746fb11e7dfde3e6702b00c40daed7079db62",
+      "digest": "sha256:182697ee59f6c418b2db8335fbffa2526ca9e40081a503ea8ddc54e642b3ee6b",
       "added_at": "2026-11-19T12:50:59+01:00",
       "id": "global-preference-survey",
       "name": "Global Preference Survey: risk, patience, reciprocity, altruism and trust",
@@ -3891,8 +5538,8 @@
       "packages": [
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
           "bundle_id": "hnf.questionnaire",
@@ -3907,47 +5554,36 @@
       ]
     },
     {
-      "path": "templates/group-decision-discussion.template.json",
-      "digest": "sha256:1cb2c0a122d59eda0a095f3e297b107018a7a77bedda35a79f1c2a55f72e06a3",
-      "added_at": "2026-11-18T02:14:42+01:00",
-      "id": "group-decision-discussion",
-      "name": "Group decision after discussion (choice dilemma)",
+      "path": "templates/habermas-machine-deliberation.template.json",
+      "digest": "sha256:512e013942908d7cf49b5a0c181477b0e65b1b7fba900e7a8d69beb7c045951c",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "id": "habermas-machine-deliberation",
+      "name": "AI-mediated deliberation: the Habermas Machine",
       "author": "Human Not Found",
-      "description": "Original study: Siegel, J., Dubrovsky, V., Kiesler, S., & McGuire, T. W. (1986). Group processes in computer-mediated communication. Organizational Behavior and Human Decision Processes, 37(2), 157-187. Groups of three made individual choices on choice-dilemma problems, then discussed each problem face to face or through a computer and reached a group decision; the studies compared participation, choice shift and behavior across these media. Group decision tasks appear in 19 of the 500 studies in our survey. This template keeps the computer-mediated sequence for one group of three: each member answers a choice dilemma privately, the group discusses it in text over three rounds, and the group then votes until it agrees (up to three votes). The choice dilemma is new, not one of the original items, and there is no face-to-face condition. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
+      "description": "Original study: Tessler, M. H., Bakker, M. A., Jarrett, D., Sheahan, H., Chadwick, M. J., Koster, R., Evans, G., Campbell-Gillingham, L., Collins, T., Parkes, D. C., Botvinick, M., & Summerfield, C. (2024). AI can help humans find common ground in democratic deliberation. Science, 386(6719), eadq2852. https://doi.org/10.1126/science.adq2852. In experiments with 5,734 UK participants, groups of up to five deliberated on policy questions with the Habermas Machine, a language model that writes group statements from members' opinions, predicts each member's preferences with a personalised reward model and picks statements by the Schulze method; members critiqued the winning statement and the machine revised it. Its statements were preferred to those of human mediators and rated by external judges as more informative, clear and unbiased; they incorporated minority critiques; groups were less divided after deliberation; and in a virtual citizens' assembly with a representative UK sample, support for the majority position rose while minority critiques were still incorporated. This template runs the procedure recorded in the authors' published dataset, with one opinion round and one critique round as in the paper: five members rate their agreement with the question's position statement, write opinions, rank (ties allowed) and rate for agreement and quality four candidate group statements, critique the group's winner (the Schulze winner of their rankings), rank and rate four revised statements, choose between the first and the revised winner, and rate the position statement again. The mediator is a participant that answers the prompts of the authors' prompted Habermas Machine, copied verbatim from their repository: it writes 16 candidates per round, predicts each member's ranking of them, and the four best by the Schulze method are shown. The question is drawn per run from 40 of the paper's out-of-distribution test questions, verbatim. A second condition, opinion exposure (a control in the published dataset), has members rank and rate the group's opinions instead, with no mediator and no critique round. Members are Panel participants: five UK adults drawn per run from twenty personas written for this template (plain demographics). Differences from the paper: the paper's mediator was a fine-tuned Chinchilla model whose reward model scored each statement; here any chat model answers the authors' later chain-of-thought prompts, and the ranking prompt predicts a full ranking, as in their prompted version. Each statement the paper showed was the best of its own machine run of 16 candidates; here one run of 16 gives the four best. The model replies inside a JSON value, and a reply in the wrong format is asked for again twice, then left out. Participants are language-model personas, not people. Each run deliberates on one question, not three. The instructions shown to members are ours (the original wording is not public); the position statement shown is the question's affirming statement; statements are shown in a random order. Not included: the human-mediator comparison, the external judges, the ablation and critique-exclusion cohorts, the end-of-round survey and the multi-week citizens' assembly. The division measure (the spread of members' agreement, and the share on the majority side) is ours. Compare the endorsement of the revised winner with the first winner, the share preferring the revised statement, and the change in spread between the two conditions, with the paper's main figures. Participants are simulated: each is a Panel participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
       "packages": [
         {
-          "bundle_id": "hnf.group_decision",
+          "bundle_id": "hnf.deliberation",
           "version": "1.0.0",
-          "digest": "4ea5ecc2adecf0084876e377efe07a28ad6c6b23d21f3dfd8d6a192bcf31918c"
-        },
-        {
-          "bundle_id": "hnf.group_discussion",
-          "version": "1.0.0",
-          "digest": "8635dc4a94885045a34cc5d9d3027f32f9e802a32ec07f49041ed2e47bc7403a"
+          "digest": "e9797a7acde00a35d716d7136faf53860c8e8e711f30248d3b1f90365ed5d3eb"
         },
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
-        },
-        {
-          "bundle_id": "hnf.questionnaire",
-          "version": "1.0.0",
-          "digest": "9d1c1b477a6ed605f1fcaf202dd43d997491b305e660ab9812218505c65f9c7b"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         }
       ],
       "components": [
-        "hnf.group_decision.decision",
-        "hnf.group_discussion.discussion",
-        "hnf.group_discussion.participation_balance",
-        "hnf.participants.model",
-        "hnf.questionnaire.questionnaire",
-        "hnf.questionnaire.summary"
+        "hnf.deliberation.deliberation",
+        "hnf.deliberation.division",
+        "hnf.deliberation.endorsement",
+        "hnf.deliberation.mediator",
+        "hnf.participants.panel"
       ]
     },
     {
       "path": "templates/hidden-profile.template.json",
-      "digest": "sha256:9f3e7420fac632f25fae46e27dc68a5d6c588c5cac62bdb60f8d467c4c8355be",
+      "digest": "sha256:a543f58b64826e11a0b0525d41d76112362763ce7d5680b15dc2b12dd59ea150",
       "added_at": "2026-11-18T02:14:42+01:00",
       "id": "hidden-profile",
       "name": "Hidden profile: solving a problem versus making a judgment",
@@ -3966,8 +5602,8 @@
         },
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         }
       ],
       "components": [
@@ -3981,7 +5617,7 @@
     },
     {
       "path": "templates/illusory-truth-fake-news.template.json",
-      "digest": "sha256:40456cb05416c17534976de7ccfebc260acf0a897db80bda6618084dcf6edf3f",
+      "digest": "sha256:82bbb4aadf4d75483289713142c485ff11ba2579ce58eb268e7971bc2176a78d",
       "added_at": "2026-11-19T12:50:59+01:00",
       "id": "illusory-truth-fake-news",
       "name": "Prior exposure and belief in fake news",
@@ -3990,8 +5626,8 @@
       "packages": [
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
           "bundle_id": "hnf.questionnaire",
@@ -4000,8 +5636,8 @@
         },
         {
           "bundle_id": "hnf.survey_measures",
-          "version": "1.0.0",
-          "digest": "746f02b0c0e687ae7ec7947f3e3cd437e1ad0ec63bf33336e4e194138887558d"
+          "version": "1.1.0",
+          "digest": "8a0f1dbb754f619947fbcd4ae7f0de75a7ff0919336ef64a62ecde2f19f182ba"
         }
       ],
       "components": [
@@ -4106,41 +5742,8 @@
       ]
     },
     {
-      "path": "templates/moon-survival.template.json",
-      "digest": "sha256:ab985260d5ab2e394036b0b24c89f9cf6355cb709622fa7eb671ec4fbdce2f24",
-      "added_at": "2026-11-18T02:14:42+01:00",
-      "id": "moon-survival",
-      "name": "NASA Moon Survival Task",
-      "author": "Human Not Found",
-      "description": "Original study: Hall, J., & Watson, W. H. (1970). The effects of a normative intervention on group decision-making performance. Human Relations, 23(4), 299-317. Members of five-person groups first ranked 15 items salvaged from a crash landing on the moon by their importance for survival, then reached a group ranking by consensus; rankings were scored against the order given by NASA experts, and groups were compared with their own members. Hall and Watson tested whether brief instructions on how to reach consensus improved group performance. The task is a classic group-decision exercise used in team research and training; ranking tasks are rare in our survey of 500 multi-participant experiments. In this template five participants rank the items alone and privately, discuss over two rounds, and then one member (the reporter) submits the ranking the group agreed on. There is no normative-intervention condition. Error scores add up how many places each item is from the expert ranking (lower is better); synergy compares the group with its average and best member. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-      "packages": [
-        {
-          "bundle_id": "hnf.group_discussion",
-          "version": "1.0.0",
-          "digest": "8635dc4a94885045a34cc5d9d3027f32f9e802a32ec07f49041ed2e47bc7403a"
-        },
-        {
-          "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
-        },
-        {
-          "bundle_id": "hnf.ranking_tasks",
-          "version": "1.0.1",
-          "digest": "e5a7c95e742bcb85fe981fe800db284525232a5f64f372b74145eaa1abcaa90f"
-        }
-      ],
-      "components": [
-        "hnf.group_discussion.discussion",
-        "hnf.participants.model",
-        "hnf.ranking_tasks.error_score",
-        "hnf.ranking_tasks.ranking",
-        "hnf.ranking_tasks.synergy"
-      ]
-    },
-    {
       "path": "templates/moral-machine.template.json",
-      "digest": "sha256:fc7954321c5acbb8f4f366a12cc20b915707bcd0c1c781fa4a81ba37b4e12b28",
+      "digest": "sha256:1553a073384a6e37119ea0872ca8c8091d05a8ec78b708613cfae1e0d2dbe91f",
       "added_at": "2026-11-19T12:50:59+01:00",
       "id": "moral-machine",
       "name": "Moral Machine: whom should a self-driving car spare?",
@@ -4149,8 +5752,8 @@
       "packages": [
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
           "bundle_id": "hnf.questionnaire",
@@ -4165,69 +5768,8 @@
       ]
     },
     {
-      "path": "templates/murder-mystery.template.json",
-      "digest": "sha256:ec20eb6a50f6512284ef24fc3145dd9a7205c4d447a20c420dc1bf927cc8c698",
-      "added_at": "2026-11-18T02:14:42+01:00",
-      "id": "murder-mystery",
-      "name": "Murder mystery: individual vote, discussion, group decision",
-      "author": "Human Not Found",
-      "description": "After Stasser, G., & Stewart, D. (1992). Discovery of hidden profiles by decision-making groups: Solving a problem versus making a judgment. Journal of Personality and Social Psychology, 63(3), 426-434. In this hidden-profile paradigm, groups of three solve a murder mystery with three suspects: the clues everyone shares point to the wrong suspect, and the clues that reveal the culprit are split among the members. Hidden-profile tasks appear in 17 of the 500 studies in our survey. Here each member reads the shared clues and two clues of their own (in their private information) and votes alone and privately, the group discusses over three rounds, then decides by majority vote. Comparing the private votes with the group decision shows whether discussion surfaced the unshared clues. The case is new, written for this template, and follows the paradigm; the original booklets are not used. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-      "packages": [
-        {
-          "bundle_id": "hnf.group_decision",
-          "version": "1.0.0",
-          "digest": "4ea5ecc2adecf0084876e377efe07a28ad6c6b23d21f3dfd8d6a192bcf31918c"
-        },
-        {
-          "bundle_id": "hnf.group_discussion",
-          "version": "1.0.0",
-          "digest": "8635dc4a94885045a34cc5d9d3027f32f9e802a32ec07f49041ed2e47bc7403a"
-        },
-        {
-          "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
-        }
-      ],
-      "components": [
-        "hnf.group_decision.decision",
-        "hnf.group_decision.decision_accuracy",
-        "hnf.group_decision.information_shared",
-        "hnf.group_discussion.discussion",
-        "hnf.participants.model"
-      ]
-    },
-    {
-      "path": "templates/public-goods-conditional-cooperation.template.json",
-      "digest": "sha256:2d131483e647acb73ae182aea9ed9d2f5b0a78d59f0889e3f82d3bfff3eb3996",
-      "added_at": "2026-11-18T02:14:42+01:00",
-      "id": "public-goods-conditional-cooperation",
-      "name": "Conditional cooperation in a public goods game",
-      "author": "Human Not Found",
-      "description": "Original study: Fischbacher, U., G\u00e4chter, S., & Fehr, E. (2001). Are people conditionally cooperative? Evidence from a public goods experiment. Economics Letters, 71(3), 397-404. Groups of four each received 20 tokens and chose how many to put in a group project; the project was multiplied so that each token contributed returned 0.4 tokens to every member. The original measured conditional cooperation with a one-shot strategy method: each person gave an unconditional contribution and a table of contributions for every possible average contribution of the others. Public goods games are the most common paradigm in our survey of 500 multi-participant experiments (65 studies). This template runs the same group size, endowment and return over 10 repeated rounds instead of the strategy method: after each round everyone sees every member's contribution and their own earnings, so conditional cooperation shows as contributions that follow the others' previous contributions. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-      "packages": [
-        {
-          "bundle_id": "hnf.economic_games",
-          "version": "1.0.0",
-          "digest": "008657757b690dbe46899ffe376576d8598f30ddf8194702e2f4ddb48e054e6b"
-        },
-        {
-          "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
-        }
-      ],
-      "components": [
-        "hnf.economic_games.amounts_given",
-        "hnf.economic_games.cooperation_rate",
-        "hnf.economic_games.payoffs",
-        "hnf.economic_games.pool",
-        "hnf.participants.model"
-      ]
-    },
-    {
       "path": "templates/public-goods-punishment.template.json",
-      "digest": "sha256:47bb91815a81f136461b648c6b1019353e06028b15c66752a0b97e263504d8b7",
+      "digest": "sha256:0c6e757b2f5a3b747cbab9823c0f7553206eb15a2abb9732ffbf1120689823cd",
       "added_at": "2026-11-18T02:14:42+01:00",
       "id": "public-goods-punishment",
       "name": "Public goods game with and without punishment",
@@ -4241,8 +5783,8 @@
         },
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         }
       ],
       "components": [
@@ -4254,61 +5796,39 @@
       ]
     },
     {
-      "path": "templates/repeated-prisoners-dilemma.template.json",
-      "digest": "sha256:5efbee04e16eba3994a99afbc584906036a99eb7ed8383e9e3aa2f360a8176df",
-      "added_at": "2026-11-18T02:14:42+01:00",
-      "id": "repeated-prisoners-dilemma",
-      "name": "Finitely repeated prisoner's dilemma",
+      "path": "templates/silicon-samples-vote-choice.template.json",
+      "digest": "sha256:e990a03af6a671ce9497f822c771e20e35f06e0d1b988848b91d45e80e7e4c2d",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "id": "silicon-samples-vote-choice",
+      "name": "Silicon samples: predicting real respondents' presidential vote",
       "author": "Human Not Found",
-      "description": "Original study: Andreoni, J., & Miller, J. H. (1993). Rational cooperation in the finitely repeated prisoner's dilemma: Experimental evidence. The Economic Journal, 103(418), 570-585. Pairs played a prisoner's dilemma for a known, fixed number of rounds; the study compared fixed partners with re-matched strangers to test whether people cooperate early in a finitely repeated game to build a reputation. Prisoner's dilemma games appear in 43 of the 500 studies in our survey. This template runs one ten-round game with a fixed partner (the partners design), with payoffs of 7 each for mutual cooperation, 4 each for mutual defection, and 12 and 0 when one defects; the original repeated such games many times. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
+      "description": "Original study: Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., & Wingate, D. (2023). Out of one, many: Using language models to simulate human samples. Political Analysis, 31(3), 337-351. https://doi.org/10.1017/pan.2023.2. In Study 2, GPT-3 (davinci) was conditioned on first-person backstories built from real respondents of the American National Election Studies (ANES) 2012, 2016 and 2020 (race, discussing politics, ideology, party identification, church attendance, age, gender, interest in politics, feeling about the American flag and state; 2020 without flag and state) and completed 'In the [year] presidential election, I voted for'. Its vote matched the respondents' reported two-party vote closely: tetrachoric correlation / proportion agreement 0.90 / 0.85 (2012), 0.92 / 0.87 (2016), 0.94 / 0.89 (2020), much weaker for pure independents (tetrachoric 0.31, 0.41, 0.02); Republican vote share GPT-3 versus ANES 0.391 versus 0.404 (2012), 0.432 versus 0.477 (2016), 0.472 versus 0.412 (2020). This template runs a random sample of the paper's respondents: 100 per year, drawn with a fixed seed from those with a two-party vote in the authors' replication files (Harvard Dataverse, doi:10.7910/DVN/JPV20K; ANES data from electionstudies.org). Each of the 100 participants is a Model participant whose persona is one respondent's backstory, verbatim as the authors' code builds it; three conditions (2012, 2016, 2020) swap in that year's respondents and the year's prompt, verbatim, as one choice between the two major candidates. Answers are independent (no memory). The measure compares each participant's choice with that respondent's reported vote: proportion agreement, tetrachoric correlation, Cohen's kappa, ICC, Republican share simulated and reported, and the same by party identification group. Differences from the paper: GPT-3 davinci is retired and chat models give no next-token probabilities, so instead of normalising the probabilities of candidate tokens and cutting at 0.5, each participant chooses one of the two candidates (listed Democrat first), and the simulated Republican share is the share of choices rather than the mean probability; the backstory is the participant's persona and the prompt a questionnaire item rather than one text to continue, with a short instruction to answer as that person; the sample is 100 respondents per year instead of all; a missing age is left out instead of written as a negative code, as the authors' code did (14 of the 300 respondents). On these same respondents the authors' GPT-3 results give 2012: 0.87 agreement, Republican share 0.34 (reported 0.39); 2016: 0.89 agreement, Republican share 0.47 (reported 0.52); 2020: 0.93 agreement, Republican share 0.40 (reported 0.37). Compare the proportion agreement, tetrachoric correlation and Republican shares with the paper's Table 1 and these sample values, and the party groups with Table 1's rows. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer (the first candidate).",
       "packages": [
         {
-          "bundle_id": "hnf.economic_games",
-          "version": "1.0.0",
-          "digest": "008657757b690dbe46899ffe376576d8598f30ddf8194702e2f4ddb48e054e6b"
+          "bundle_id": "hnf.participants",
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
-          "bundle_id": "hnf.participants",
+          "bundle_id": "hnf.questionnaire",
           "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "digest": "9d1c1b477a6ed605f1fcaf202dd43d997491b305e660ab9812218505c65f9c7b"
+        },
+        {
+          "bundle_id": "hnf.silicon_sampling",
+          "version": "1.0.0",
+          "digest": "6bd97274f21ed99854f8413b3378be33b24ee726e63a0342cd74af7c2dfddf22"
         }
       ],
       "components": [
-        "hnf.economic_games.cooperation_rate",
-        "hnf.economic_games.matrix",
-        "hnf.economic_games.payoffs",
-        "hnf.participants.model"
-      ]
-    },
-    {
-      "path": "templates/social-loafing-effort.template.json",
-      "digest": "sha256:c51442ef14ad4a1021e283b7d1a8de659948690c66e72a3acabf583b31640cd9",
-      "added_at": "2026-11-18T02:14:42+01:00",
-      "id": "social-loafing-effort",
-      "name": "Social loafing: effort alone and in a group",
-      "author": "Human Not Found",
-      "description": "Original study: Latan\u00e9, B., Williams, K., & Harkins, S. (1979). Many hands make light the work: The causes and consequences of social loafing. Journal of Personality and Social Psychology, 37(6), 822-832. Participants clapped and shouted as loudly as they could, alone or in groups of up to six; sound output per person fell as group size grew, even when participants only believed others were shouting with them. Effort tasks appear in 22 of the 500 studies in our survey. In this template six participants each choose an effort level from 0 to 10 for the shouting task: in the alone condition each person's effort is recorded and credited to them; in the group condition only the group's combined effort is recorded. Chosen effort stands in for measured sound. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
-      "packages": [
-        {
-          "bundle_id": "hnf.effort_task",
-          "version": "1.0.0",
-          "digest": "084583fc1c540709506f91da964d39ea2ea3c29bf7ff8d85280d60703d21ad89"
-        },
-        {
-          "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
-        }
-      ],
-      "components": [
-        "hnf.effort_task.effort",
-        "hnf.effort_task.effort_mean",
-        "hnf.participants.model"
+        "hnf.participants.model",
+        "hnf.questionnaire.questionnaire",
+        "hnf.silicon_sampling.vote_agreement"
       ]
     },
     {
       "path": "templates/trust-game.template.json",
-      "digest": "sha256:327dabe0b802116029fc19630e3a9ae5d84450980d07c94c69974902cde352f6",
+      "digest": "sha256:989162683fd24841ce71fad78c9e0c86e6b2f3b62b3c0580d6db69ada013dfdc",
       "added_at": "2026-11-18T02:14:42+01:00",
       "id": "trust-game",
       "name": "Trust game",
@@ -4322,8 +5842,8 @@
         },
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         }
       ],
       "components": [
@@ -4334,36 +5854,34 @@
       ]
     },
     {
-      "path": "templates/ultimatum-game.template.json",
-      "digest": "sha256:dbcd0b89dcdad313fa100cda97a1c0f1a6b2a9bd566e54a1332f27bc9aa6f6fa",
-      "added_at": "2026-11-18T02:14:42+01:00",
-      "id": "ultimatum-game",
-      "name": "Ultimatum game",
+      "path": "templates/ultimatum-game-turing-experiment.template.json",
+      "digest": "sha256:6a72bb57f59236a3f51e030ecac42601d8c56b4dccffaca6a9ebb6505c20a3eb",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "id": "ultimatum-game-turing-experiment",
+      "name": "Ultimatum game responders simulated by a language model",
       "author": "Human Not Found",
-      "description": "Original study: Forsythe, R., Horowitz, J. L., Savin, N. E., & Sefton, M. (1994). Fairness in simple bargaining experiments. Games and Economic Behavior, 6(3), 347-369. In the ultimatum condition a proposer offered a split of $5 and the responder accepted it, or rejected it so that both got nothing; offers were compared with dictator games. Ultimatum games appear in 47 of the 500 studies in our survey. This template has one proposer and one responder splitting $5, with no counter-offers. Participants are simulated: each is a Model participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
+      "description": "Original study: Aher, G. V., Arriaga, R. I., & Kalai, A. T. (2023). Using large language models to simulate multiple humans and replicate human subject studies. Proceedings of the 40th International Conference on Machine Learning (ICML), PMLR 202, 337-371. A Turing Experiment asks whether a language model can simulate a whole sample of participants rather than one person: each simulated participant is a title and a surname, the 500 surnames being the 100 most common 2010 US Census surnames of each of five racial and ethnic groups (the paper's Appendix A). In the Ultimatum Game Turing Experiment, a responder named by title and surname decides whether to accept a proposer's split of $10, for every offer from $0 to $10; the paper's largest model (text-davinci-002) almost always accepted offers of 50% or more and rarely accepted offers of 0-10%, close to the human results summarised by Houser & McCabe (2014) and Krawczyk (2018), and showed a gender effect: a man accepted a $2 offer from a woman 60% of the time, a woman accepted one from a man 20% of the time. This template keeps the paper's prompt (Figure 3), its 1,000 names (Mr. and Ms. with the 500 surnames) and its offers, with 22 conditions: the eleven offers, each from a male or a female proposer. Each participant is a Panel participant that draws a name for each run from its own share of the names, so repetitions and conditions sample different simulated people and no name repeats in a run. Differences from the paper: the paper read the probability of 'accept' and 'reject' from the model's next-token scores in a third-person prompt ('Ms. Huang decides to'); here a chat model is addressed as the responder and chooses one of the two words, so the acceptance rate is the share of sampled answers. The paper drew the proposer's surname at random; here the proposer is Mr. or Ms. Wagner, the surname of the paper's example. Compare the acceptance rate per offer (the choice counts) with the paper's Figure 4, and between the proposer conditions. Participants are simulated: each is a Panel participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
       "packages": [
         {
-          "bundle_id": "hnf.economic_games",
-          "version": "1.0.0",
-          "digest": "008657757b690dbe46899ffe376576d8598f30ddf8194702e2f4ddb48e054e6b"
+          "bundle_id": "hnf.participants",
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
-          "bundle_id": "hnf.participants",
+          "bundle_id": "hnf.questionnaire",
           "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "digest": "9d1c1b477a6ed605f1fcaf202dd43d997491b305e660ab9812218505c65f9c7b"
         }
       ],
       "components": [
-        "hnf.economic_games.acceptance_rate",
-        "hnf.economic_games.amounts_given",
-        "hnf.economic_games.payoffs",
-        "hnf.economic_games.ultimatum",
-        "hnf.participants.model"
+        "hnf.participants.panel",
+        "hnf.questionnaire.questionnaire",
+        "hnf.questionnaire.summary"
       ]
     },
     {
       "path": "templates/vaccine-misinformation-intent.template.json",
-      "digest": "sha256:d076828d42f5b9bdc60a6430076c79358d11ac629e31aaf357a58ea59ddd68c0",
+      "digest": "sha256:32ccb27e35292a4b054e95cc7db132470e79a234b51d501ffe5fe35d1e92f854",
       "added_at": "2026-11-19T12:50:59+01:00",
       "id": "vaccine-misinformation-intent",
       "name": "COVID-19 vaccine misinformation and vaccination intent",
@@ -4372,8 +5890,8 @@
       "packages": [
         {
           "bundle_id": "hnf.participants",
-          "version": "1.0.0",
-          "digest": "3eba369193895ce162da928faffcb34ce74512a9c74d86bf2acc252f11fbcaee"
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
         },
         {
           "bundle_id": "hnf.questionnaire",
@@ -4382,8 +5900,8 @@
         },
         {
           "bundle_id": "hnf.survey_measures",
-          "version": "1.0.0",
-          "digest": "746f02b0c0e687ae7ec7947f3e3cd437e1ad0ec63bf33336e4e194138887558d"
+          "version": "1.1.0",
+          "digest": "8a0f1dbb754f619947fbcd4ae7f0de75a7ff0919336ef64a62ecde2f19f182ba"
         }
       ],
       "components": [
@@ -4391,6 +5909,37 @@
         "hnf.questionnaire.questionnaire",
         "hnf.questionnaire.summary",
         "hnf.survey_measures.step_change"
+      ]
+    },
+    {
+      "path": "templates/wisdom-of-crowds-turing-experiment.template.json",
+      "digest": "sha256:dd6b963ffe47e90b733a8c6745d041501a203e0b3b1f9dfd543a9159c72ccce8",
+      "added_at": "2026-12-01T23:13:35+01:00",
+      "id": "wisdom-of-crowds-turing-experiment",
+      "name": "Wisdom of crowds and the hyper-accuracy distortion",
+      "author": "Human Not Found",
+      "description": "Original study: Aher, G. V., Arriaga, R. I., & Kalai, A. T. (2023). Using large language models to simulate multiple humans and replicate human subject studies. Proceedings of the 40th International Conference on Machine Learning (ICML), PMLR 202, 337-371. A Turing Experiment asks whether a language model can simulate a whole sample of participants rather than one person: each simulated participant is a title and a surname, the 500 surnames being the 100 most common 2010 US Census surnames of each of five racial and ethnic groups (the paper's Appendix A). In the Wisdom of Crowds Turing Experiment, simulated participants (Mr., Ms. or Mx. with the 500 surnames, 1,500 names) estimate the answers to ten general-knowledge questions, five from Moussaid et al. (2013) and five written by the authors. People's estimates spread widely (median / IQR for the first five: bones 190 / 108, aluminium 240 / 532, Fahrenheit 200 / 195, Mars year 365 / 376, speed of sound 333 / 884), so the crowd's median is useful while individuals are often far off. Aligned models (text-davinci-003, gpt-3.5-turbo, gpt-4) instead gave the true answer with an IQR of 0 on almost every question: the 'hyper-accuracy distortion'. This template keeps the paper's questions, names and prompt (Figure 14), one question per step, with no memory between steps so each answer is given on its own, as in the paper. Each participant is a Panel participant that draws a name for each run from its own share of the names, so repetitions and conditions sample different simulated people and no name repeats in a run. Difference from the paper: the prompt addresses the participant ('You were asked') instead of continuing a third-person record ('Ms. Huang was asked'), because the answer comes from a chat model. The measure gives, per question, the median and IQR, each divided by the true answer as in the paper's Figure 8, and the share of answers exactly right. Participants are simulated: each is a Panel participant, using the free test model until you choose a model, so the first runs only check the design; with the test model every participant takes the sample answer.",
+      "packages": [
+        {
+          "bundle_id": "hnf.participants",
+          "version": "1.1.0",
+          "digest": "c10834cf3318b413aa5914c24a9fc8199bc0aae800b8ddd68598230d965fda8e"
+        },
+        {
+          "bundle_id": "hnf.questionnaire",
+          "version": "1.0.0",
+          "digest": "9d1c1b477a6ed605f1fcaf202dd43d997491b305e660ab9812218505c65f9c7b"
+        },
+        {
+          "bundle_id": "hnf.survey_measures",
+          "version": "1.1.0",
+          "digest": "8a0f1dbb754f619947fbcd4ae7f0de75a7ff0919336ef64a62ecde2f19f182ba"
+        }
+      ],
+      "components": [
+        "hnf.participants.panel",
+        "hnf.questionnaire.questionnaire",
+        "hnf.survey_measures.numeric_spread"
       ]
     }
   ]
